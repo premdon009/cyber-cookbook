@@ -11,8 +11,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | Phase | Scope | Status |
 |---|---|---|
 | P0 | Scaffold, catalog, roadmap, home lab, templates, CI | ✅ 2026-11-17 |
-| P1 | `docs/00-foundations/` + `docs/10-linux/` | ⏳ next |
-| P2 | `docs/20-windows/` (incl. Active Directory) | ⏳ |
+| P1 | `docs/00-foundations/` + `docs/10-linux/` (+ searching & locating note) | ✅ 2026-11-30 |
+| P2 | `docs/20-windows/` (incl. Active Directory) | ⏳ next |
 | P3 | `docs/30-red-team/` | ⏳ |
 | P4 | `docs/40-blue-team/` | ⏳ |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ⏳ |
@@ -60,5 +60,10 @@ with `gh run list`.
 - `mkdocs.yml` sets `validation.omitted_files: warn`, so under `--strict` a page in `docs/` must be
   reachable from a `.nav.yml` (folders listed in `docs/.nav.yml` include their pages automatically).
   Keep planning files like `PLAN.md` at the repo root, not in `docs/`.
+- **ATT&CK IDs get renumbered.** The current release moved several Defense Evasion techniques (e.g.
+  T1562.001 → T1685, T1562.004 → T1686, T1070.002 → T1685.006). The old URL still returns 200, but
+  it's only a `meta refresh` redirect page, so `check_links.py` won't flag it. Before landing a phase,
+  fetch each cited technique page and make sure it isn't a redirect. Cite the new ID and write
+  "(formerly T…)" after it.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

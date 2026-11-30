@@ -22,9 +22,15 @@ flowchart LR
 
 ## L0: Foundations
 
-- **Study:** [Foundations](00-foundations/index.md): networking (OSI/TCP/IP, subnetting, DNS,
-  HTTP), how an OS works, the Linux shell, Windows basics, Bash/Python/PowerShell, crypto basics,
-  virtualization.
+- **Study:** [Foundations](00-foundations/index.md):
+  [networking](00-foundations/networking-osi-tcpip.md) (OSI/TCP/IP, subnetting,
+  [DNS/DHCP/ARP](00-foundations/dns-dhcp-arp-icmp.md), [HTTP/TLS](00-foundations/http-tls-sessions.md)),
+  [how an OS works](00-foundations/how-an-os-works.md), the [Linux shell](00-foundations/linux-shell-essentials.md),
+  [Windows basics](00-foundations/windows-essentials.md),
+  [finding files, text, IPs and services](00-foundations/searching-and-locating.md),
+  [Bash](00-foundations/bash-scripting.md) / [Python](00-foundations/python-for-security.md) /
+  [PowerShell](00-foundations/powershell-for-security.md), [crypto basics](00-foundations/crypto-basics.md),
+  [virtualization](00-foundations/virtualization-and-containers.md).
 - **Labs:** OverTheWire *Bandit* 0–20, picoCTF general skills, Linux Journey, TryHackMe free
   "pre-security" rooms 🟡.
 - **Capstone:** build the [home lab](lab/index.md) base: hypervisor, isolated network, Kali VM,
@@ -32,8 +38,11 @@ flowchart LR
 
 ## L1: Linux & Windows admin + networking
 
-- **Study:** [Linux](10-linux/index.md) admin, permissions, systemd, logging; [Windows](20-windows/index.md)
-  internals, registry, services, PowerShell, event logs; Wireshark basics.
+- **Study:** [Linux](10-linux/index.md) admin: [permissions](10-linux/users-permissions-acls.md),
+  [systemd and cron](10-linux/processes-systemd-cron.md), [logging](10-linux/logging-journald-auditd.md),
+  [SSH](10-linux/ssh-hardening.md), [firewalling](10-linux/firewalling-nftables-ufw.md);
+  [Windows](20-windows/index.md) internals, registry, services, PowerShell, event logs;
+  [Wireshark basics](00-foundations/packet-analysis.md).
 - **Labs:** Bandit to the end, OverTheWire *Natas* 0–10, PortSwigger Academy apprentice labs,
   Malware-Traffic-Analysis beginner PCAPs.
 - **Capstone:** write a Bash script and a PowerShell script that each collect a host's users,
@@ -42,9 +51,11 @@ flowchart LR
 
 ## L2: Junior SOC analyst / junior pentester
 
-- **Red:** methodology, recon/OSINT, scanning, the OWASP Top 10, Linux and Windows privesc
-  ([Red team](30-red-team/index.md)).
-- **Blue:** SOC workflow, deploy Wazuh, Sysmon, the alert triage process ([Blue team](40-blue-team/index.md)).
+- **Red:** methodology, recon/OSINT, scanning, the OWASP Top 10,
+  [Linux enumeration](10-linux/enumeration-after-foothold.md) and
+  [privesc](10-linux/privilege-escalation.md), Windows privesc ([Red team](30-red-team/index.md)).
+- **Blue:** SOC workflow, deploy Wazuh, Sysmon, the alert triage process ([Blue team](40-blue-team/index.md)),
+  [Linux hardening with CIS & Lynis](10-linux/hardening-cis-lynis.md).
 - **Labs:** DVWA, Juice Shop, Metasploitable 3, VulnHub easy boxes, HTB Starting Point 🟡,
   Blue Team Labs Online free challenges 🟡, LetsDefend free 🟡.
 - **Capstone:** compromise Metasploitable 3 Windows in your lab **with Wazuh + Sysmon watching**,

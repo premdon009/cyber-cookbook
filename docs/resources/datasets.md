@@ -2,10 +2,12 @@
 
 # Logs, datasets & detection content
 
-6 resources.
+8 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
+| [Wireshark sample captures](https://wiki.wireshark.org/SampleCaptures) | L0 | 🟢 free | any | both | Free PCAPs for almost every protocol; practice Wireshark and tcpdump filters on them. |
+| [Neo23x0 auditd rules](https://github.com/Neo23x0/auditd) 📥 | L1 | 🟢 free | linux | blue | Best-practice auditd ruleset with ATT&CK-tagged keys; the Linux counterpart of sysmon-config. |
 | [Elastic detection rules](https://github.com/elastic/detection-rules) | L3 | 🟢 free | both | blue | Production detection rules with ATT&CK mappings; great to learn rule writing from. |
 | [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) | L3 | 🟢 free | windows | blue | Windows event logs of attack techniques, organised by ATT&CK tactic. |
 | [OTRF Security-Datasets](https://securitydatasets.com/) · [repo](https://github.com/OTRF/Security-Datasets) | L3 | 🟢 free | windows | blue | Recorded attack telemetry (Windows/Linux/cloud) for hunting practice. |

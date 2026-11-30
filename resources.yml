@@ -303,6 +303,16 @@ resources:
     team: both
     clone: false
     note: Free online Python book; the scripting base for both red and blue work.
+  - name: ShellCheck
+    url: https://www.shellcheck.net/
+    repo: https://github.com/koalaman/shellcheck
+    category: reference
+    level: L0
+    cost: free
+    platform: linux
+    team: both
+    clone: false
+    note: Lints shell scripts and explains each bug it finds; run it on every Bash script you write.
   - name: Practical Networking
     url: https://www.practicalnetworking.net/
     category: courses
@@ -749,6 +759,75 @@ resources:
     team: blue
     clone: false
     note: Endpoint visibility and DFIR collection at scale (VQL).
+  - name: UAC (Unix-like Artifacts Collector)
+    url: https://github.com/tclahr/uac
+    repo: https://github.com/tclahr/uac
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Live-response triage collector for Linux/Unix; one script, many artifacts.
+  - name: AVML
+    url: https://github.com/microsoft/avml
+    repo: https://github.com/microsoft/avml
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Linux memory acquisition without a kernel module; pair with Volatility 3.
+  - name: LiME
+    url: https://github.com/504ensicsLabs/LiME
+    repo: https://github.com/504ensicsLabs/LiME
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Loadable kernel module for Linux memory capture; the classic alternative to AVML.
+  - name: The Sleuth Kit
+    url: https://www.sleuthkit.org/
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: any
+    team: blue
+    clone: false
+    note: Disk and filesystem forensics CLI (fls, icat, mactime); Autopsy is its GUI.
+  - name: Plaso (log2timeline)
+    url: https://plaso.readthedocs.io/
+    repo: https://github.com/log2timeline/plaso
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: any
+    team: blue
+    clone: false
+    note: Builds super-timelines from disk images and logs.
+  - name: Falco
+    url: https://falco.org/
+    repo: https://github.com/falcosecurity/falco
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Runtime threat detection for Linux hosts, containers and Kubernetes (syscall rules).
+  - name: docker-bench-security
+    url: https://github.com/docker/docker-bench-security
+    repo: https://github.com/docker/docker-bench-security
+    category: blue-tooling
+    level: L2
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Checks a Docker host against the CIS Docker Benchmark.
   - name: Zeek
     url: https://zeek.org/
     repo: https://github.com/zeek/zeek
@@ -778,6 +857,15 @@ resources:
     team: both
     clone: false
     note: Packet analysis; learn it early.
+  - name: Wireshark sample captures
+    url: https://wiki.wireshark.org/SampleCaptures
+    category: datasets
+    level: L0
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Free PCAPs for almost every protocol; practice Wireshark and tcpdump filters on them.
   - name: Sysmon
     url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
     category: blue-tooling
@@ -807,6 +895,16 @@ resources:
     team: blue
     clone: false
     note: Well-commented starter Sysmon config.
+  - name: Neo23x0 auditd rules
+    url: https://github.com/Neo23x0/auditd
+    repo: https://github.com/Neo23x0/auditd
+    category: datasets
+    level: L1
+    cost: free
+    platform: linux
+    team: blue
+    clone: true
+    note: Best-practice auditd ruleset with ATT&CK-tagged keys; the Linux counterpart of sysmon-config.
   - name: Volatility 3
     url: https://volatilityfoundation.org/
     repo: https://github.com/volatilityfoundation/volatility3
@@ -904,6 +1002,35 @@ resources:
     team: blue
     clone: false
     note: Linux security audit and hardening scanner.
+  - name: OpenSCAP
+    url: https://www.open-scap.org/
+    category: blue-tooling
+    level: L2
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Scans a host against SCAP profiles (CIS, STIG) and can generate remediation scripts.
+  - name: SCAP Security Guide (ComplianceAsCode)
+    url: https://github.com/ComplianceAsCode/content
+    repo: https://github.com/ComplianceAsCode/content
+    category: blue-tooling
+    level: L2
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: The hardening profiles OpenSCAP uses, with Ansible/Bash fixes for each rule.
+  - name: ssh-audit
+    url: https://github.com/jtesta/ssh-audit
+    repo: https://github.com/jtesta/ssh-audit
+    category: blue-tooling
+    level: L1
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Audits SSH server and client config (algorithms, keys, known weaknesses).
 
   # ----------------------------------------------------------------- datasets
   - name: SigmaHQ rules

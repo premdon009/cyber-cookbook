@@ -33,7 +33,7 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | Phase | Scope | Status |
 |---|---|---|
 | P0 | Scaffold, resource catalog, roadmap, home lab, templates, CI | ✅ |
-| P1 | Foundations + Linux | ⏳ |
+| P1 | Foundations + Linux | ✅ |
 | P2 | Windows + Active Directory | ⏳ |
 | P3 | Red team | ⏳ |
 | P4 | Blue team | ⏳ |

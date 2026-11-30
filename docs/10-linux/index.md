@@ -2,25 +2,26 @@
 
 From admin to attacker to forensic analyst on Linux.
 
-!!! info "Status"
-    The notes in this section are written in phase **P1**. Each one uses the
-    [recipe format](../note-templates/recipe.md).
+!!! success "Status"
+    Written in phase **P1**. Each note uses the [recipe format](../note-templates/recipe.md).
+    New to the command line? Start with [Linux shell essentials](../00-foundations/linux-shell-essentials.md)
+    and [Finding things](../00-foundations/searching-and-locating.md).
 
-## Planned notes
+## Notes
 
 | Note | Level | Status |
 |---|---|---|
-| Users, groups, sudo, file permissions, ACLs | L1 | planned |
-| Processes, systemd, cron, services | L1 | planned |
-| Logging: journald, rsyslog, auditd | L1 | planned |
-| SSH: config, keys, hardening | L1 | planned |
-| Firewalling: nftables / ufw | L1 | planned |
-| Hardening with CIS benchmarks & Lynis | L2 | planned |
-| Enumeration after foothold | L2 | planned |
-| Privilege escalation: SUID, sudo, capabilities, cron, kernel | L2 | planned |
-| Persistence techniques & how to find them | L3 | planned |
-| Linux forensics & live response | L3 | planned |
-| Containers from the host's view: namespaces, cgroups | L3 | planned |
+| [Users, groups, sudo, file permissions, ACLs](users-permissions-acls.md) | L1 | ✅ |
+| [Processes, systemd, cron, services](processes-systemd-cron.md) | L1 | ✅ |
+| [Logging: journald, rsyslog, auditd](logging-journald-auditd.md) | L1 | ✅ |
+| [SSH: config, keys, hardening](ssh-hardening.md) | L1 | ✅ |
+| [Firewalling: nftables / ufw](firewalling-nftables-ufw.md) | L1 | ✅ |
+| [Hardening with CIS benchmarks & Lynis](hardening-cis-lynis.md) | L2 | ✅ |
+| [Enumeration after foothold](enumeration-after-foothold.md) | L2 | ✅ |
+| [Privilege escalation: SUID, sudo, capabilities, cron, kernel](privilege-escalation.md) | L2 | ✅ |
+| [Persistence techniques & how to find them](persistence.md) | L3 | ✅ |
+| [Linux forensics & live response](forensics-live-response.md) | L3 | ✅ |
+| [Containers from the host's view: namespaces, cgroups](containers-namespaces-cgroups.md) | L3 | ✅ |
 
 ## Main labs for this section
 

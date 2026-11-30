@@ -2,10 +2,11 @@
 
 # Reference & reading
 
-21 resources.
+22 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
+| [ShellCheck](https://www.shellcheck.net/) · [repo](https://github.com/koalaman/shellcheck) | L0 | 🟢 free | linux | both | Lints shell scripts and explains each bug it finds; run it on every Bash script you write. |
 | [Arch Wiki - Security](https://wiki.archlinux.org/title/Security) | L1 | 🟢 free | linux | blue | Excellent, distro-agnostic Linux hardening reference. |
 | [Microsoft Learn - Security documentation](https://learn.microsoft.com/en-us/security/) | L1 | 🟢 free | windows | blue | Official Windows, Entra ID, Defender and AD hardening docs. |
 | [MITRE ATT&CK](https://attack.mitre.org/) | L1 | 🟢 free | any | both | Adversary tactics and techniques knowledge base; the shared language of red and blue. |

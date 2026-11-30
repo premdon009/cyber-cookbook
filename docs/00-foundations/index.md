@@ -2,26 +2,27 @@
 
 The base everything else stands on. Do these before any hacking.
 
-!!! info "Status"
-    The notes in this section are written in phase **P1**. Each one uses the
-    [recipe format](../note-templates/recipe.md).
+!!! success "Status"
+    Written in phase **P1**. Each note uses the [recipe format](../note-templates/recipe.md):
+    what & why, how it works, Linux / Windows commands, red view, blue view, lab, self-check.
 
-## Planned notes
+## Notes
 
 | Note | Level | Status |
 |---|---|---|
-| Networking: OSI & TCP/IP, subnetting, ports | L0 | planned |
-| DNS, DHCP, ARP, ICMP in practice | L0 | planned |
-| HTTP/HTTPS, TLS, cookies, sessions | L0 | planned |
-| How an OS works: processes, memory, permissions | L0 | planned |
-| Linux shell essentials | L0 | planned |
-| Windows essentials for security people | L0 | planned |
-| Bash scripting for security | L0 | planned |
-| Python for security | L0 | planned |
-| PowerShell for security | L0 | planned |
-| Crypto basics: hashing, symmetric, asymmetric, PKI | L0 | planned |
-| Virtualization & containers | L0 | planned |
-| Packet analysis with Wireshark & tcpdump | L1 | planned |
+| [Networking: OSI & TCP/IP, subnetting, ports](networking-osi-tcpip.md) | L0 | ✅ |
+| [DNS, DHCP, ARP, ICMP in practice](dns-dhcp-arp-icmp.md) | L0 | ✅ |
+| [HTTP/HTTPS, TLS, cookies, sessions](http-tls-sessions.md) | L0 | ✅ |
+| [How an OS works: processes, memory, permissions](how-an-os-works.md) | L0 | ✅ |
+| [Linux shell essentials](linux-shell-essentials.md) | L0 | ✅ |
+| [Windows essentials for security people](windows-essentials.md) | L0 | ✅ |
+| [Finding things: files, text, IPs, services, processes, ports](searching-and-locating.md) | L0 | ✅ |
+| [Bash scripting for security](bash-scripting.md) | L0 | ✅ |
+| [Python for security](python-for-security.md) | L0 | ✅ |
+| [PowerShell for security](powershell-for-security.md) | L0 | ✅ |
+| [Crypto basics: hashing, symmetric, asymmetric, PKI](crypto-basics.md) | L0 | ✅ |
+| [Virtualization & containers](virtualization-and-containers.md) | L0 | ✅ |
+| [Packet analysis with Wireshark & tcpdump](packet-analysis.md) | L1 | ✅ |
 
 ## Main labs for this section
 
