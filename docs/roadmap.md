@@ -41,7 +41,8 @@ flowchart LR
 - **Study:** [Linux](10-linux/index.md) admin: [permissions](10-linux/users-permissions-acls.md),
   [systemd and cron](10-linux/processes-systemd-cron.md), [logging](10-linux/logging-journald-auditd.md),
   [SSH](10-linux/ssh-hardening.md), [firewalling](10-linux/firewalling-nftables-ufw.md);
-  [Windows](20-windows/index.md) internals, registry, services, PowerShell, event logs;
+  [Windows](20-windows/index.md) [internals, registry, services](20-windows/internals-tokens-services-registry.md),
+  PowerShell, [event logs](20-windows/event-logs.md);
   [Wireshark basics](00-foundations/packet-analysis.md).
 - **Labs:** Bandit to the end, OverTheWire *Natas* 0–10, PortSwigger Academy apprentice labs,
   Malware-Traffic-Analysis beginner PCAPs.
@@ -53,8 +54,9 @@ flowchart LR
 
 - **Red:** methodology, recon/OSINT, scanning, the OWASP Top 10,
   [Linux enumeration](10-linux/enumeration-after-foothold.md) and
-  [privesc](10-linux/privilege-escalation.md), Windows privesc ([Red team](30-red-team/index.md)).
-- **Blue:** SOC workflow, deploy Wazuh, Sysmon, the alert triage process ([Blue team](40-blue-team/index.md)),
+  [privesc](10-linux/privilege-escalation.md), [Windows privesc](20-windows/privilege-escalation.md) and
+  [persistence](20-windows/persistence.md), [AD fundamentals](20-windows/ad-fundamentals.md).
+- **Blue:** SOC workflow, deploy Wazuh, [Sysmon](20-windows/sysmon.md), the alert triage process ([Blue team](40-blue-team/index.md)),
   [Linux hardening with CIS & Lynis](10-linux/hardening-cis-lynis.md).
 - **Labs:** DVWA, Juice Shop, Metasploitable 3, VulnHub easy boxes, HTB Starting Point 🟡,
   Blue Team Labs Online free challenges 🟡, LetsDefend free 🟡.
@@ -63,10 +65,11 @@ flowchart LR
 
 ## L3: AD, web and DFIR practitioner
 
-- **Red:** Kerberos/NTLM, AD attack paths (BloodHound-style graph thinking), web deep dives,
-  pivoting.
+- **Red:** [Kerberos/NTLM](20-windows/kerberos-ntlm.md), [AD attack paths](20-windows/ad-attacks.md)
+  (BloodHound-style graph thinking), [lateral movement](20-windows/lateral-movement.md), web deep dives,
+  pivoting. Defend the same paths with [AD hardening](20-windows/ad-hardening.md).
 - **Blue:** detection engineering with Sigma, threat hunting, memory & disk forensics,
-  Velociraptor, Zeek/Suricata.
+  Velociraptor, Zeek/Suricata, [Windows forensics artifacts](20-windows/forensics-artifacts.md).
 - **Labs:** [GOAD](lab/ad-lab.md), PortSwigger practitioner labs, Vulhub CVE environments, OTRF
   Security-Datasets, EVTX-ATTACK-SAMPLES, CyberDefenders free labs 🟡, flAWS 1 & 2.
 - **Capstone:** take GOAD from a low-privilege user to Domain Admin, then write a Sigma rule for

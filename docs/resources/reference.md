@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-22 resources.
+27 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -18,15 +18,20 @@
 | [HackTricks](https://hacktricks.wiki/) · [repo](https://github.com/HackTricks-wiki/hacktricks) 📥 | L2 | 🟢 free | both | red | Huge pentest methodology wiki; Linux/Windows privesc, AD, web, services by port. |
 | [Infosec_Reference](https://github.com/rmusser01/Infosec_Reference) 📥 | L2 | 🟢 free | any | both | Enormous categorised reference of papers, talks and tools. |
 | [LOLBAS](https://lolbas-project.github.io/) · [repo](https://github.com/LOLBAS-Project/LOLBAS) | L2 | 🟢 free | windows | both | Living-off-the-land Windows binaries, scripts and libraries, with detection notes. |
+| [Microsoft Security Compliance Toolkit & baselines](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) | L2 | 🟢 free | windows | blue | Official GPO security baselines plus Policy Analyzer and LGPO for comparing settings. |
 | [OWASP Web Security Testing Guide](https://owasp.org/projects/web-security-testing-guide) · [repo](https://github.com/OWASP/wstg) 📥 | L2 | 🟢 free | web | red | The standard web app testing methodology. |
 | [PayloadsAllTheThings](https://swisskyrepo.github.io/PayloadsAllTheThings/) · [repo](https://github.com/swisskyrepo/PayloadsAllTheThings) 📥 | L2 | 🟢 free | web | red | Per-vulnerability-class payload and bypass references (web, AD, cloud). |
 | [SANS posters & cheat sheets](https://www.sans.org/posters/) | L2 | 🟢 free | both | blue | Hunt Evil, Windows forensic analysis and other free posters (email sign-in may be asked). |
 | [Security engineering notes (gracenolan)](https://github.com/gracenolan/Notes) 📥 | L2 | 🟢 free | any | both | Compact study guide covering networking, OS, web, detection and IR fundamentals. |
 | [Ultimate Windows Security - Event ID encyclopedia](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/) | L2 | 🟢 free | windows | blue | Look up what any Windows Security event ID means and which fields matter. |
+| [Active Directory Security (adsecurity.org)](https://adsecurity.org/) | L3 | 🟢 free | windows | both | Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening. |
 | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) | L3 | 🟢 free | any | purple | Build coverage heatmaps of techniques you can detect or emulate. |
 | [ired.team - Red Teaming Tactics and Techniques](https://www.ired.team/) · [repo](https://github.com/mantvydasb/RedTeaming-Tactics-and-Techniques) 📥 | L3 | 🟢 free | windows | red | Lab-style notes on Windows internals, AD abuse, code injection, mapped to ATT&CK. |
+| [JPCERT - Detecting lateral movement (Tool Analysis Result Sheet)](https://jpcertcc.github.io/ToolAnalysisResultSheet/) | L3 | 🟢 free | windows | blue | What each common lateral-movement tool leaves in event logs, registry and filesystem. |
+| [Microsoft - Privileged access strategy (enterprise access model)](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) | L3 | 🟢 free | windows | blue | Microsoft's successor to the AD tier model: control, management and data planes, PAWs. |
 | [MITRE D3FEND](https://d3fend.mitre.org/) | L3 | 🟢 free | any | blue | Defensive countermeasure knowledge graph mapped against ATT&CK. |
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
 | [The Hacker Recipes](https://www.thehacker.recipes/) · [repo](https://github.com/The-Hacker-Recipes/The-Hacker-Recipes) 📥 | L3 | 🟢 free | windows | red | Best structured AD / Kerberos / NTLM attack reference. |
+| [Certified Pre-Owned (SpecterOps ADCS whitepaper)](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf) | L4 | 🟢 free | windows | both | The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

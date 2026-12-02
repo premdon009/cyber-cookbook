@@ -12,8 +12,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 |---|---|---|
 | P0 | Scaffold, catalog, roadmap, home lab, templates, CI | ✅ 2026-11-17 |
 | P1 | `docs/00-foundations/` + `docs/10-linux/` (+ searching & locating note) | ✅ 2026-11-30 |
-| P2 | `docs/20-windows/` (incl. Active Directory) | ⏳ next |
-| P3 | `docs/30-red-team/` | ⏳ |
+| P2 | `docs/20-windows/` (incl. Active Directory) | ✅ 2026-12-02 |
+| P3 | `docs/30-red-team/` | ⏳ next |
 | P4 | `docs/40-blue-team/` | ⏳ |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ⏳ |
 | P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ⏳ |
@@ -65,5 +65,8 @@ with `gh run list`.
   it's only a `meta refresh` redirect page, so `check_links.py` won't flag it. Before landing a phase,
   fetch each cited technique page and make sure it isn't a redirect. Cite the new ID and write
   "(formerly T…)" after it.
+  More seen in P2: T1070.001 → T1685.005, T1562.002 → T1685.001, T1574.002 → merged into T1574.001.
+  Helper: `~/cyber-cookbook-data/scratch/tools/attack_check.sh T1558.003 …` (or IDs on stdin)
+  prints `OK` or `REDIRECT->newID` for each.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

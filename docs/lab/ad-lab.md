@@ -25,4 +25,6 @@ Follow the official GOAD docs (linked in the [catalog](../resources/self-hosted-
 
 ## What it unlocks
 The **Windows & AD** and **Red team → AD attack paths** recipes (phases P2–P3) map each GOAD
-misconfiguration to the attack, the event IDs it creates, and the fix.
+misconfiguration to the attack, the event IDs it creates, and the fix. Start with
+[AD fundamentals](../20-windows/ad-fundamentals.md), then [AD attacks](../20-windows/ad-attacks.md)
+and [AD hardening](../20-windows/ad-hardening.md).

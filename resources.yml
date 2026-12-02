@@ -22,6 +22,7 @@ categories:
   online-labs: Free online labs & wargames
   self-hosted-labs: Self-hosted vulnerable labs
   blue-tooling: Blue team tooling (open source)
+  ad-tooling: Windows & Active Directory tooling (open source)
   datasets: Logs, datasets & detection content
   re-exploit: Reverse engineering & binary exploitation
   ai: AI - learning, building, securing
@@ -230,6 +231,51 @@ resources:
     clone: false
     note: Excellent, distro-agnostic Linux hardening reference.
 
+  - name: Active Directory Security (adsecurity.org)
+    url: https://adsecurity.org/
+    category: reference
+    level: L3
+    cost: free
+    platform: windows
+    team: both
+    clone: false
+    note: Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening.
+  - name: Certified Pre-Owned (SpecterOps ADCS whitepaper)
+    url: https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
+    category: reference
+    level: L4
+    cost: free
+    platform: windows
+    team: both
+    clone: false
+    note: The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes.
+  - name: JPCERT - Detecting lateral movement (Tool Analysis Result Sheet)
+    url: https://jpcertcc.github.io/ToolAnalysisResultSheet/
+    category: reference
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: What each common lateral-movement tool leaves in event logs, registry and filesystem.
+  - name: Microsoft - Privileged access strategy (enterprise access model)
+    url: https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+    category: reference
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: "Microsoft's successor to the AD tier model: control, management and data planes, PAWs."
+  - name: Microsoft Security Compliance Toolkit & baselines
+    url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+    category: reference
+    level: L2
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: Official GPO security baselines plus Policy Analyzer and LGPO for comparing settings.
   # ------------------------------------------------------------------ courses
   - name: The Linux Command Line (free book)
     url: https://linuxcommand.org/tlcl.php
@@ -323,6 +369,15 @@ resources:
     clone: false
     note: Clear free explanations of packet flow, subnetting, ARP, routing.
 
+  - name: 13Cubed (YouTube)
+    url: https://www.youtube.com/@13Cubed
+    category: courses
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: Short, precise videos on Windows forensic artifacts, memory forensics and DFIR tools.
   # ------------------------------------------------------------------ awesome
   - name: awesome-pentest
     url: https://github.com/enaqx/awesome-pentest
@@ -1032,6 +1087,97 @@ resources:
     clone: false
     note: Audits SSH server and client config (algorithms, keys, known weaknesses).
 
+  # ------------------------------------------------------------- ad-tooling
+  - name: BloodHound Community Edition
+    url: https://bloodhound.specterops.io/
+    repo: https://github.com/SpecterOps/BloodHound
+    category: ad-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: both
+    clone: false
+    note: Graphs AD/Entra attack paths; defenders use it to find and cut paths to Tier 0.
+  - name: Impacket
+    url: https://github.com/fortra/impacket
+    repo: https://github.com/fortra/impacket
+    category: ad-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: red
+    clone: false
+    note: Python implementations of SMB/MSRPC/Kerberos/LDAP; the reference for how Windows protocols are abused.
+  - name: Rubeus
+    url: https://github.com/GhostPack/Rubeus
+    repo: https://github.com/GhostPack/Rubeus
+    category: ad-tooling
+    level: L4
+    cost: free
+    platform: windows
+    team: red
+    clone: false
+    note: C# Kerberos toolkit; read its docs to understand roasting, delegation and ticket abuse.
+  - name: Certipy
+    url: https://github.com/ly4k/Certipy
+    repo: https://github.com/ly4k/Certipy
+    category: ad-tooling
+    level: L4
+    cost: free
+    platform: windows
+    team: both
+    clone: false
+    note: Finds and demonstrates ADCS misconfigurations (ESC1+); its find output doubles as an audit.
+  - name: PrivescCheck
+    url: https://github.com/itm4n/PrivescCheck
+    repo: https://github.com/itm4n/PrivescCheck
+    category: ad-tooling
+    level: L2
+    cost: free
+    platform: windows
+    team: both
+    clone: false
+    note: PowerShell Windows privesc and misconfiguration audit; readable checks, good for defenders too.
+  - name: PEASS-ng (winPEAS / linPEAS)
+    url: https://github.com/peass-ng/PEASS-ng
+    repo: https://github.com/peass-ng/PEASS-ng
+    category: ad-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Local privesc enumeration scripts for Windows and Linux; loud, so also good detection practice.
+  - name: PingCastle
+    url: https://www.pingcastle.com/
+    repo: https://github.com/netwrix/pingcastle
+    category: ad-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: AD health/risk report scored against common attack paths; open source edition free for internal use.
+  - name: Locksmith
+    url: https://github.com/jakehildreth/Locksmith
+    repo: https://github.com/jakehildreth/Locksmith
+    category: ad-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: Finds and fixes ADCS misconfigurations (ESC1-ESC16 class issues) from PowerShell.
+  - name: EnableWindowsLogSettings
+    url: https://github.com/Yamato-Security/EnableWindowsLogSettings
+    repo: https://github.com/Yamato-Security/EnableWindowsLogSettings
+    category: ad-tooling
+    level: L2
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: Scripts and guide to turn on the Windows audit policy and log sizes that detection needs.
   # ----------------------------------------------------------------- datasets
   - name: SigmaHQ rules
     url: https://sigmahq.io/
