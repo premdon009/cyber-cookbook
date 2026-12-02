@@ -94,7 +94,7 @@ Attackers map your logging to find the gaps:
 - **Blind spots are targets.** No command-line auditing, no Sysmon, no NSM, DNS not logged — each is
   a place to operate unseen. Living-off-the-land tools exist partly because built-in binaries are
   less likely to be logged than dropped ones.
-- **Defence evasion against the source**: disabling ETW providers or stopping agents
+- **Defense impairment against the source** ([TA0112](https://attack.mitre.org/tactics/TA0112/)): disabling ETW providers or stopping agents
   ([T1685](https://attack.mitre.org/techniques/T1685/), formerly T1562.001) and clearing logs
   ([T1070](https://attack.mitre.org/techniques/T1070/)). The old "Impair Defenses" (T1562)
   subtechniques were promoted to top-level IDs — [T1562.001 is now T1685](https://attack.mitre.org/techniques/T1685/)
@@ -112,18 +112,93 @@ Attackers map your logging to find the gaps:
 - **D3FEND:** [System Call Analysis](https://d3fend.mitre.org/technique/d3f:SystemCallAnalysis/) and
   platform monitoring techniques depend entirely on having these sources enabled.
 
+### Detection in practice
+Write the source-health detections first, because every other rule depends on the sources being
+alive. These two Sigma rules cover log clearing on Windows and audit tampering on Linux.
+
+```yaml
+title: Windows Security Event Log Cleared
+id: 9770d45e-2846-4689-8b3d-26d8ec042fce
+status: experimental
+description: The Security log was cleared (event 1102). Attackers do this to remove evidence (T1685.005, formerly T1070.001).
+references:
+    - https://attack.mitre.org/techniques/T1685/005/
+author: cyber-cookbook
+date: 2026-12-02
+tags:
+    - attack.defense-impairment
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Documented maintenance by an administrator (rare; check the change ticket)
+level: high
+```
+
+```yaml
+title: Linux Audit Rules Removed or Auditing Disabled
+id: bd9e72e3-659e-4ca6-b97d-bebc67a45e85
+status: experimental
+description: auditd rules were deleted (auditctl -D) or auditing was turned off (auditctl -e 0) (T1685.004).
+references:
+    - https://attack.mitre.org/techniques/T1685/004/
+author: cyber-cookbook
+date: 2026-12-02
+tags:
+    - attack.defense-impairment
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection_remove:
+        type: CONFIG_CHANGE
+        op: remove_rule
+    selection_disable:
+        type: CONFIG_CHANGE
+        audit_enabled: 0
+    condition: 1 of selection_*
+falsepositives:
+    - augenrules --load or a config-management run reloading the rule set
+level: high
+```
+
+Pair each rule with a **heartbeat** check in the SIEM (see the "stopped reporting" search in
+[SOC triage](soc-workflow-triage.md)). The rules catch a noisy clear; the heartbeat catches a
+source that just goes quiet.
+
 ## Lab it
-1. Lab: your home lab with [Wazuh](https://wazuh.com/) collecting from one Linux and one Windows VM.
-2. Attack side: run a small action (new scheduled task, an outbound connection, a login from a new
-   host).
-3. Detection side: find that one action in **every** layer it should appear in (endpoint, identity,
-   network). Note which layers missed it and why — that gap is your next collection task.
+1. **Lab:** your home lab with [Wazuh](https://wazuh.com/) collecting from one Linux and one
+   Windows VM ([SIEM stack](../lab/siem-stack.md)). To explore without running anything, load a
+   recorded dataset from [OTRF Security-Datasets](https://securitydatasets.com/).
+2. **Attack side:** run one small action, such as a new scheduled task, an outbound `curl` to a
+   lab web server, or a login from a second VM.
+3. **Coverage map:** find that one action in **every** layer it should appear in (endpoint,
+   identity, network). Note in a three-column table which layers missed it and why. That gap is
+   your next collection task.
+4. **Tamper test:** on the Windows VM, clear the Security log (`wevtutil cl Security`, lab only).
+   On Linux, run `auditctl -D`. Check that both Sigma rules above fire once converted for your SIEM.
+5. **Expected evidence:**
+
+    ```text
+    Windows: Security 1102  "The audit log was cleared."  SubjectUserName=labadmin
+    Linux:   type=CONFIG_CHANGE msg=audit(...): auid=1000 ses=3 op=remove_rule key="exec" list=4 res=1
+    ```
+
+    Reload your rules afterwards (`augenrules --load`) and confirm that the reload is the one
+    benign match you expected.
 
 ## Check yourself
 1. A host ran `powershell -enc <base64>`. Which log source shows the decoded script, and which only
    shows that *a* PowerShell ran?
 2. Why forward logs off-host, and what attack does that specifically defeat?
 3. You have endpoint and identity logs but no DNS logging. Name one technique you would now miss.
+4. Why should the source-health rules be the first detections you deploy?
+5. The Security log on a server was cleared but the SIEM still holds the events. What made that
+   possible, and which event tells you who cleared it?
 
 ## Go deeper
 - [MITRE ATT&CK data sources](https://attack.mitre.org/datasources/) — the authoritative map of

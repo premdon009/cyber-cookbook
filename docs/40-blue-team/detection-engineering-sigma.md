@@ -30,7 +30,7 @@ A minimal rule — suspicious parent/child (Office spawning a shell):
 
 ```yaml
 title: Office application spawns command shell
-id: 7e1b2c9a-0f3d-4a7e-9c21-office-spawn-shell
+id: 7e1b2c9a-0f3d-4a7e-9c21-5e6f7a8b9c0d
 status: experimental
 logsource:
   category: process_creation
@@ -128,18 +128,78 @@ Only in your own lab; read [Ethics & legal](../ethics-and-legal.md) first.
 - **D3FEND:** the output analytics implement D3FEND *Analyze* techniques such as
   [Process Analysis](https://d3fend.mitre.org/technique/d3f:ProcessAnalysis/).
 
+### Detection in practice
+**Convert.** One rule, many backends. These are real outputs of the office-spawns-shell rule above:
+
+```bash
+# Install sigma-cli and the backends once:
+#   pipx install sigma-cli; sigma plugin install splunk; sigma plugin install elasticsearch
+sigma check rules/                                         # lint before anything else
+sigma convert -t splunk -p sysmon office-spawn-shell.yml
+sigma convert -t lucene -p ecs_windows office-spawn-shell.yml
+```
+
+```text
+# Splunk (sysmon pipeline: process_creation -> EventID=1)
+EventID=1 (ParentImage IN ("*\\winword.exe", "*\\excel.exe", "*\\powerpnt.exe")) (Image IN ("*\\cmd.exe", "*\\powershell.exe", "*\\wscript.exe"))
+
+# Elastic Lucene (ecs_windows pipeline: fields renamed to ECS)
+(process.parent.executable.caseless:(*\\winword.exe OR *\\excel.exe OR *\\powerpnt.exe)) AND (process.executable.caseless:(*\\cmd.exe OR *\\powershell.exe OR *\\wscript.exe))
+```
+
+The pipeline did two jobs. It turned the abstract `process_creation` category into Sysmon
+`EventID=1`, and it renamed `ParentImage` to the ECS field `process.parent.executable`.
+
+**Tune.** Suppose a week of benign data shows one false positive: a signed template macro that
+runs a stamping script from a file share. Exclude **that exact behaviour**, not "anything from
+Word":
+
+```diff
+ detection:
+   selection:
+     ParentImage|endswith: ['\winword.exe', '\excel.exe', '\powerpnt.exe']
+     Image|endswith: ['\cmd.exe', '\powershell.exe', '\wscript.exe']
++  filter_template_stamp:
++    ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'
++    CommandLine|contains: '\\fs01\templates\stamp.cmd'
+-  condition: selection
++  condition: selection and not filter_template_stamp
+ falsepositives:
+-  - Legitimate document automation / add-ins
++  - Template stamping macro (filtered, see TUNING.md, ticket DET-42)
+```
+
+Record the reason and the ticket. A filter nobody can explain is the first thing an attacker hides
+behind.
+
 ## Lab it
-1. Lab: [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) — pre-recorded
-   malicious Windows events, plus a week of your own benign lab logs.
-2. Attack/positive side: run the office-spawn-shell rule (above) against the matching sample with
-   [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw); confirm it fires.
-3. Detection/negative side: run the same rule over your benign logs. Count false positives, then add
-   a path+signature exclusion and re-test. Commit the rule and its FP note to a git repo.
+1. **Lab:** [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES), which holds
+   pre-recorded malicious Windows events, plus a week of your own benign lab logs.
+2. **Lint and convert:** save the rule above as `office-spawn-shell.yml`, run `sigma check`, and
+   convert it for the SIEM you run. Compare the output with the examples above.
+3. **Positive test:** run the rule against the matching sample with
+   [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw)
+   (`chainsaw hunt <evtx-dir> -s rules/ --mapping mappings/sigma-event-logs-all.yml`) and confirm
+   it fires.
+4. **Negative test:** run the same rule over your benign logs. Count the false positives, add a
+   path-plus-signature filter as shown above, and re-test.
+5. **Ship it:** commit the rule, its test fixture and a `TUNING.md` line to a git repo. The
+   evidence you keep looks something like this (illustrative values):
+
+    ```text
+    [+] Detection: Office application spawns command shell   (level: high)
+        timestamp: 2019-03-19T23:18:27  computer: IEWIN7
+        ParentImage: C:\Program Files\Microsoft Office\Office14\WINWORD.EXE
+        Image: C:\Windows\System32\cmd.exe
+    benign week: 1 hit -> filtered (DET-42) -> 0 hits
+    ```
 
 ## Check yourself
 1. Why is a Sigma rule that matches a file hash weaker than one matching parent/child behaviour?
 2. What is a `pipeline` in sigma-cli, and why can't one rule convert cleanly without it?
 3. You wrote a rule but never ran it against benign data. What do you not yet know about it?
+4. The Splunk output says `EventID=1` but the rule never mentions an event ID. Where did it come from?
+5. Why is a filter on `Image` name alone dangerous, and what makes the filter above safer?
 
 ## Go deeper
 - [SigmaHQ rules](https://sigmahq.io/) — thousands of community rules to read, convert and adapt.

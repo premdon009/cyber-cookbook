@@ -108,18 +108,94 @@ The Pyramid of Pain cuts both ways — it is also why attackers invest where the
 - **D3FEND:** intel drives the selection of D3FEND countermeasures, mapping adversary techniques to
   the defences that counter them.
 
+### Detection in practice
+The same incident, written up two ways. First the **tactical IOC**, as a STIX 2.1 indicator you
+would share through MISP/OpenCTI. Note `valid_until`: indicators rot, and a feed with no expiry
+slowly fills your SIEM lookup with false positives.
+
+```json
+{
+  "type": "indicator",
+  "spec_version": "2.1",
+  "id": "indicator--cf7971a3-9053-4fb1-ba6f-db4c806e5c4f",
+  "created": "2026-12-02T10:00:00.000Z",
+  "modified": "2026-12-02T10:00:00.000Z",
+  "name": "Lab loader C2 domain",
+  "indicator_types": ["malicious-activity"],
+  "pattern": "[domain-name:value = 'update-check.example']",
+  "pattern_type": "stix",
+  "valid_from": "2026-12-02T10:00:00Z",
+  "valid_until": "2026-12-16T10:00:00Z"
+}
+```
+
+Then the **operational TTP** from the same report ("the loader runs PowerShell with an encoded
+command", [T1059.001](https://attack.mitre.org/techniques/T1059/001/)), as a Sigma rule. The actor
+changes the domain in an afternoon; changing *how* the loader starts costs them a rebuild.
+
+```yaml
+title: PowerShell Started With an Encoded Command
+id: 0e7a3890-0201-4c4c-ada2-9d214e829dc6
+status: experimental
+description: TTP-level rule from a CTI report. Fires on the behaviour, so it survives new hashes and domains.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: cyber-cookbook lab
+date: 2026-12-02
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_cli:
+        CommandLine|contains|windash:
+            - ' -enc'
+            - ' -ec '
+    condition: all of selection_*
+falsepositives:
+    - Management agents (SCCM, some RMM tools) that wrap their scripts in -EncodedCommand
+level: medium
+```
+
+In MISP, keep both in the **same event**: the indicator as an attribute (with an expiry/decay
+model) and the technique as an ATT&CK galaxy tag. The tag is what lets you ask later "which
+techniques does our intel say matter, and do we detect them?"
+
 ## Lab it
-1. Lab: run [MISP](https://www.misp-project.org/) (or [OpenCTI](https://github.com/OpenCTI-Platform/opencti))
-   in your home lab and load a public feed (e.g. abuse.ch [URLhaus](https://urlhaus.abuse.ch/)).
-2. Enrich: take an incident from an earlier lab, extract its observables, and create a MISP event
-   with the IOCs *and* the ATT&CK techniques observed.
-3. Detection side: export the IOCs as a feed, wire it into your SIEM as a lookup, and write one
-   TTP-level Sigma rule for the same incident. Note which will outlive the other, and why.
+1. **Lab:** run [MISP](https://www.misp-project.org/) (or [OpenCTI](https://github.com/OpenCTI-Platform/opencti))
+   in your home lab via its Docker setup, and enable one free public feed (e.g. abuse.ch
+   [URLhaus](https://urlhaus.abuse.ch/)).
+2. **Model an incident:** take one from an earlier lab (e.g. the [Sysmon](../20-windows/sysmon.md)
+   or [dynamic analysis](malware-analysis-dynamic.md) lab). Create a MISP event with its observables
+   as attributes *and* the ATT&CK techniques you saw as galaxy tags.
+3. **Export the IOCs:** pull the event's indicators as STIX 2.1 or CSV and load them into your SIEM
+   as a lookup table (Wazuh CDB list, Elastic enrich policy, or a Splunk lookup).
+4. **Write the TTP rule:** take the Sigma rule above (or one for your own incident's technique), run
+   `sigma check`, convert it for your SIEM, and replay the behaviour in the lab.
+5. **Compare:** change the lab's "C2" domain and replay again. The IOC lookup goes quiet; the TTP
+   rule still fires (illustrative values):
+
+    ```text
+    rule: PowerShell Started With an Encoded Command   level: medium
+    host: WIN10-LAB   user: LAB\alice   parent: winword.exe
+    CommandLine: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBi...
+    ```
 
 ## Check yourself
 1. Explain the Pyramid of Pain and why detecting TTPs hurts an adversary more than blocking IOCs.
 2. What are STIX and TAXII, and what role does MISP play?
 3. Why is attribution usually less actionable for a SOC than the technique and its detection?
+4. Why does a STIX indicator carry `valid_until`, and what happens to a SIEM lookup fed by IOCs that never expire?
+5. Your TTP rule also fires on the SCCM agent. Why is "fall back to the IOC" the wrong fix, and what would you do instead?
 
 ## Go deeper
 - [MITRE ATT&CK](https://attack.mitre.org/) — the shared language for TTP-centric intel.

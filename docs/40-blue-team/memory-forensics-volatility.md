@@ -106,19 +106,65 @@ Memory forensics exists because so much attacker activity is memory-resident:
 - **D3FEND:** maps to [Process Code Segment Verification](https://d3fend.mitre.org/technique/d3f:ProcessCodeSegmentVerification/)
   and related process-analysis countermeasures.
 
+### Detection in practice
+Memory analysis gets faster when you bring a **YARA rule** and scan process memory with it,
+instead of eyeballing every `malfind` hit. In the lab, use a benign marker string that your test
+program carries. For real cases, use your team's family rules.
+
+```yara
+rule lab_injected_marker
+{
+    meta:
+        description = "Benign lab marker carried by the cyber-cookbook injection test program"
+        author = "cyber-cookbook"
+    strings:
+        $marker = "CYBERCOOKBOOK-LAB-MARKER" ascii wide
+    condition:
+        $marker
+}
+```
+
+```bash
+# Scan every process's private memory regions (VADs) with the rule
+vol -f mem.raw windows.vadyarascan --yara-file lab_marker.yar
+# Then confirm with malfind: private, executable, not backed by a file on disk
+vol -f mem.raw windows.malfind --pid 1337
+```
+
+What a real `malfind` hit looks like (illustrative):
+
+```text
+PID   Process      Start VPN   End VPN     Tag   Protection               PrivateMemory
+1337  notepad.exe  0x1c0000    0x1c0fff    VadS  PAGE_EXECUTE_READWRITE   1
+4d 5a 90 00 03 00 00 00 04 00 00 00 ff ff 00 00   MZ..............
+```
+
+Three things make this suspicious: the memory is **private** (`VadS`, `PrivateMemory 1`), it is
+**RWX**, and it starts with an `MZ` header that no file mapping explains. JIT engines (.NET,
+browsers) also make RWX regions, so the `MZ` header and the host process are what decide it.
+
 ## Lab it
-1. Lab: snapshot a lab VM's memory (`.vmem`), or acquire with
-   [AVML](https://github.com/microsoft/avml) / WinPmem.
-2. Attack side: in your lab, run an in-memory technique (e.g. a benign injected test process, or a
-   provided sample in an isolated VM).
-3. Detection side: with [Volatility 3](https://volatilityfoundation.org/), find the injected process
-   with `malfind`, confirm it is absent from `pslist` but present in `psscan` if hidden, and recover
-   its command line. Show the plugin output.
+1. **Lab:** snapshot a lab VM's memory (`.vmem`), or acquire with
+   [AVML](https://github.com/microsoft/avml) or WinPmem. Hash the image before you touch it.
+2. **Attack side:** in your lab, run a benign in-memory test: a small program of your own that
+   holds the `CYBERCOOKBOOK-LAB-MARKER` string, or an
+   [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) T1055 test whose cleanup step
+   you have read.
+3. **Find it:** with [Volatility 3](https://volatilityfoundation.org/), run `windows.vadyarascan`
+   with the rule above to find the PID, then `malfind` on that PID.
+4. **Corroborate:** compare `pslist` with `psscan` (hidden or exited?), pull `cmdline` and
+   `netscan` for the PID, and dump the region with `windows.dumpfiles` or `malfind --dump` for
+   static analysis.
+5. **Expected evidence:** a `vadyarascan` hit naming the rule and PID, and a `malfind` row like
+   the one above with `PAGE_EXECUTE_READWRITE` and private memory.
 
 ## Check yourself
 1. Why must memory be captured before powering off or isolating a host?
 2. What does a process appearing in `psscan` but not `pslist` suggest?
 3. What kind of attack does memory forensics catch that disk forensics usually misses?
+4. `malfind` flags a region in a browser process. Which two details decide whether it is JIT code
+   or injection?
+5. Why scan with a YARA rule across all processes before reading `malfind` output one PID at a time?
 
 ## Go deeper
 - [Volatility 3 documentation](https://volatilityfoundation.org/) — plugin reference and symbol/ISF

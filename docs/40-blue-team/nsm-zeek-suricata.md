@@ -102,18 +102,71 @@ Only in your own lab; read [Ethics & legal](../ethics-and-legal.md) first.
 - **D3FEND:** maps to [Network Traffic Analysis](https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/)
   and related network countermeasures.
 
+### Detection in practice
+One Suricata rule for a known pattern and one Zeek script for a behaviour, both safe to trigger
+yourself in the lab.
+
+```text
+# /etc/suricata/rules/local.rules (add "local.rules" to rule-files in suricata.yaml)
+# 1) DNS lookup of your lab "exfil" test domain
+alert dns $HOME_NET any -> any any (msg:"LAB DNS query for exfil test domain"; \
+    dns.query; content:"exfil-test.lab"; nocase; endswith; \
+    classtype:policy-violation; sid:1000001; rev:1;)
+
+# 2) A command-line HTTP client talking to the outside (tune for your build servers)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB curl user-agent to external host"; \
+    flow:established,to_server; http.user_agent; content:"curl/"; startswith; \
+    classtype:policy-violation; sid:1000002; rev:1;)
+```
+
+```zeek
+# long-dns.zeek: raise a notice for unusually long DNS names (tunnelling / exfil, T1071.004)
+@load base/frameworks/notice
+
+module LabDNS;
+
+export {
+    redef enum Notice::Type += { Long_Query };
+    const max_len = 60 &redef;
+}
+
+event DNS::log_dns(rec: DNS::Info)
+    {
+    if ( rec?$query && |rec$query| > max_len )
+        NOTICE([$note=Long_Query, $uid=rec$uid, $id=rec$id,
+                $msg=fmt("Long DNS query (%d chars): %s", |rec$query|, rec$query)]);
+    }
+```
+
+Test both offline before deploying: `suricata -T -S local.rules` checks the syntax, and
+`zeek -r capture.pcap long-dns.zeek` writes any hits to `notice.log`. Local rules use SIDs from
+1000000 upward, so they never clash with ET Open.
+
 ## Lab it
-1. Lab: a PCAP from [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html)
-   (real, documented malicious traffic, safe to analyse — it is capture, not live malware).
-2. Analyse: run both [Zeek](https://zeek.org/) and [Suricata](https://suricata.io/) over it.
-3. Detection side: from Suricata's alert, pivot into Zeek's `conn.log`/`http.log`/`dns.log` to tell
-   the full story — which host, which C2, what was retrieved. Show the Suricata signature and the
-   matching Zeek connection.
+1. **Lab:** a PCAP from [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html).
+   It is real, documented malicious traffic and safe to analyse, because it is a capture, not live
+   malware.
+2. **Analyse:** run both [Zeek](https://zeek.org/) and [Suricata](https://suricata.io/) over it.
+   From Suricata's alert, pivot into Zeek's `conn.log`, `http.log` and `dns.log` to tell the full
+   story: which host, which C2, what was retrieved.
+3. **Your own rules:** add `local.rules` and `long-dns.zeek` above. Capture traffic on your lab
+   network while you run `dig $(head -c 40 /dev/urandom | base32 | tr -d '=').exfil-test.lab` and
+   `curl http://<lab web server>`.
+4. **Replay:** run Suricata and Zeek over that capture.
+5. **Expected evidence** (illustrative):
+
+    ```text
+    eve.json   {"event_type":"alert","alert":{"signature":"LAB DNS query for exfil test domain","signature_id":1000001},"src_ip":"10.10.10.21",...}
+    notice.log LabDNS::Long_Query  Long DNS query (77 chars): MFRGG...ZDF.exfil-test.lab
+    ```
 
 ## Check yourself
 1. What does Zeek give you that Suricata does not, and vice versa?
 2. With TLS everywhere, name three things the network still reveals about a C2 channel.
 3. Why can internal, peer-to-peer lateral movement evade a single perimeter sensor?
+4. Rule 2 will fire on your own build server. Name two ways to tune it without deleting it.
+5. Why is a length threshold on DNS names a behaviour detection rather than an IOC, and what
+   would an attacker change to get under it?
 
 ## Go deeper
 - [Zeek documentation](https://zeek.org/) — the log reference and scripting model.

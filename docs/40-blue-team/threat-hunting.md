@@ -108,21 +108,106 @@ the attacker do that *cannot* be made invisible?
 - **Prevention / hardening:** a hunt that finds a recurring benign anomaly often also finds a
   hardening opportunity (an over-permissive service account, an unneeded LOLBin). Feed those back.
 - **D3FEND:** hunting exercises the *Analyze* countermeasures — e.g.
-  [Connection Attempt Analysis](https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/) and
+  [Network Traffic Analysis](https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/) and
   process analysis — against hypotheses rather than fixed rules.
 
+### Detection in practice
+Three hunts written out in full, then the Sigma rule that turns the first finding into an alert.
+
+=== "Rare parent/child (SPL)"
+
+    ```text
+    index=sysmon EventCode=1 earliest=-30d
+    | stats count dc(host) as hosts values(host) as where by ParentImage, Image
+    | where count < 5
+    | sort count
+    ```
+
+    Stack counting finds pairs that happened only a handful of times across the whole estate.
+    Most are benign one-offs; the ones you can't explain are the hunt.
+
+=== "Beaconing (SPL over Zeek conn.log)"
+
+    ```text
+    index=zeek sourcetype=zeek_conn earliest=-24h
+    | sort 0 _time
+    | streamstats current=f last(_time) as prev by id.orig_h, id.resp_h
+    | eval gap=_time-prev
+    | stats count avg(gap) as avg_gap stdev(gap) as sd_gap by id.orig_h, id.resp_h
+    | where count > 50 AND sd_gap < 0.1*avg_gap
+    | sort - count
+    ```
+
+    Humans are irregular and implants are regular. A low standard deviation of the gap between
+    connections, over many connections, is a beacon candidate. NTP, update checkers and monitoring
+    agents will show up too, so allow-list them once and the list gets short.
+
+=== "rundll32 with no arguments (SPL)"
+
+    ```text
+    index=sysmon EventCode=1 Image="*\\rundll32.exe" earliest=-30d
+    | where NOT like(CommandLine, "%,%")
+    | stats count values(host) as hosts by ParentImage, CommandLine
+    ```
+
+    Normal `rundll32` names a DLL and an export (`rundll32.exe shell32.dll,Control_RunDLL`). With
+    no arguments at all it is often a process that was started only so code could be injected
+    into it.
+
+The hunt became a rule:
+
+```yaml
+title: Rundll32 Started Without Arguments
+id: 49bab448-9a7d-424b-9af3-93ff0cea910b
+status: experimental
+description: rundll32.exe with no DLL/export on the command line, often a sacrificial process for injection (T1218.011).
+references:
+    - https://attack.mitre.org/techniques/T1218/011/
+author: cyber-cookbook
+date: 2026-12-02
+tags:
+    - attack.t1218.011
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\rundll32.exe'
+        CommandLine|endswith:
+            - '\rundll32.exe'
+            - '\rundll32.exe"'
+            - 'rundll32'
+    condition: selection
+falsepositives:
+    - Rare; some installers. Verify the parent process.
+level: high
+```
+
 ## Lab it
-1. Lab: load [OTRF Security-Datasets](https://securitydatasets.com/) or the
-   [BOTS v3](https://github.com/splunk/botsv3) dataset.
-2. Hypothesis: write one sentence — e.g. "an adversary used `rundll32` to proxy execution; I will
-   find `rundll32.exe` with no DLL argument or an unusual export."
-3. Hunt + convert: run the query, record what you found (or the baseline you learned), then write a
-   Sigma rule that would alert on it next time. Show the rule and the matching event.
+1. **Lab:** load [OTRF Security-Datasets](https://securitydatasets.com/) or the
+   [BOTS v3](https://github.com/splunk/botsv3) dataset into your SIEM.
+2. **Hypothesis:** write one sentence, for example: "an adversary used `rundll32` to proxy
+   execution; I will find `rundll32.exe` with no DLL argument or an unusual export." Name the data
+   source you need (Sysmon 1 or 4688 with command line).
+3. **Hunt:** run the matching query above and record the baseline: how many hits, on which hosts,
+   from which parents.
+4. **Beacon pass:** run the beaconing query over a day of Zeek data. Allow-list the explainable
+   periodic traffic (NTP, updates, your SIEM agent), and look hard at what is left.
+5. **Convert:** write the Sigma rule, `sigma check` it, and fire it against your finding. Keep the
+   hunt log entry:
+
+    ```text
+    HUNT-007  2026-12-02  H: rundll32 w/o args as injection host (T1218.011)
+    data: Sysmon 1, 30d, 41 hosts   result: 1 hit, ws07, parent=winword.exe -> escalated IR-19
+    output: rule "Rundll32 Started Without Arguments" (status: test), baseline saved
+    ```
 
 ## Check yourself
 1. What is the difference between threat hunting and alert triage?
 2. Why is "we hunted and found nothing" still a useful, documentable result?
 3. Give a stack-counting hunt you could run with only process-creation data.
+4. Why does the beaconing query use the standard deviation of the gaps, not just the count?
+5. You found nothing on a hunt. What do you write down, and what do you keep for next time?
 
 ## Go deeper
 - [MITRE ATT&CK](https://attack.mitre.org/) — pick a technique, read its procedure examples, and

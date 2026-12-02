@@ -107,20 +107,80 @@ Knowing the attacker's levers tells a defender what to inspect:
   [Sender Reputation Analysis](https://d3fend.mitre.org/technique/d3f:SenderReputationAnalysis/) and
   message/URL analysis countermeasures.
 
+### Detection in practice
+**Read the verdict the receiving server already wrote.** The `Authentication-Results:` header
+records SPF, DKIM and DMARC; start there before tracing `Received:` hops.
+
+```bash
+# Pull the auth and identity headers from a saved .eml (headers can wrap onto the next line)
+grep -iE -A2 '^(Authentication-Results|Received-SPF|From|Return-Path|Reply-To):' sample.eml
+
+# A spoofed lookalike typically reads like this (documentation addresses):
+# Authentication-Results: mx.example.org; spf=fail (sender IP is 203.0.113.45)
+#   smtp.mailfrom=payro1l-example.com; dkim=none; dmarc=fail action=quarantine
+#   header.from=example.com
+```
+
+Three things to read: did **DMARC** pass for the visible `From:` domain, does `Return-Path` /
+`smtp.mailfrom` belong to the same organisation, and does `Reply-To` quietly point elsewhere.
+
+**Hunt for what happens after the click.** A common next step once a mailbox is phished is a hidden
+inbox rule that forwards, deletes or buries replies so the victim never sees the fraud
+([T1564.008](https://attack.mitre.org/techniques/T1564/008/) Email Hiding Rules,
+[T1114.003](https://attack.mitre.org/techniques/T1114/003/) Email Forwarding Rule). If your
+Microsoft 365 audit log lands in Sentinel:
+
+```kql
+OfficeActivity
+| where TimeGenerated > ago(7d)
+| where Operation in~ ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend p = tostring(Parameters)
+| where p has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo", "DeleteMessage")
+     or p has_any ("RSS Feeds", "Conversation History", "Archive")
+| project TimeGenerated, UserId, ClientIP, Operation, p
+```
+
+Without a SIEM, sweep every mailbox directly with the Exchange Online PowerShell module:
+
+```powershell
+Get-Mailbox -ResultSize Unlimited | ForEach-Object {
+    Get-InboxRule -Mailbox $_.UserPrincipalName
+} | Where-Object {
+    $_.ForwardTo -or $_.RedirectTo -or $_.ForwardAsAttachmentTo -or $_.DeleteMessage -or
+    ($_.MoveToFolder -match 'RSS|Conversation History|Archive')
+} | Select-Object MailboxOwnerId, Name, ForwardTo, RedirectTo, DeleteMessage, MoveToFolder
+```
+
+Pair either one with the sign-in log for the same user: a new rule minutes after a sign-in from an
+unfamiliar IP is the pattern to escalate.
+
 ## Lab it
-1. Lab: [PhishTool](https://www.phishtool.com/) (free community tier) with a sample `.eml`, or the
+1. **Lab:** [PhishTool](https://www.phishtool.com/) (free community tier) with a sample `.eml`, or the
    phishing-analysis challenges on [Blue Team Labs Online](https://blueteamlabs.online/) /
-   [CyberDefenders](https://cyberdefenders.org/).
-2. Analyse: trace the headers, judge SPF/DKIM/DMARC, expand and scan the URL in
-   [urlscan.io](https://urlscan.io/), and statically examine any attachment.
-3. Detection side: write the verdict with every defanged IOC, map it to ATT&CK
-   [T1566](https://attack.mitre.org/techniques/T1566/), and state how you'd scope the campaign across
-   all mailboxes. Show the header trace and the auth-result line.
+   [CyberDefenders](https://cyberdefenders.org/). Work on a copy; never open attachments on your host.
+2. **Headers:** run the `grep` above, read the `Received:` chain bottom-up, and record the SPF,
+   DKIM and DMARC results and the true sending IP.
+3. **Content:** defang every URL (`hxxps://`), expand and scan it in [urlscan.io](https://urlscan.io/),
+   and hash any attachment; examine it statically only (see [static analysis](malware-analysis-static.md)).
+4. **Scope:** write how you would find every recipient of the same campaign (sender, subject,
+   URL) and which mailboxes clicked. If you have a test tenant, run the inbox-rule sweep above.
+5. **Report:** write the verdict with every defanged IOC, map it to
+   [T1566](https://attack.mitre.org/techniques/T1566/), and quote the auth-result line, e.g.
+   (illustrative values):
+
+    ```text
+    Verdict: malicious (credential phish, T1566.002)
+    Auth: spf=fail (203.0.113.45) dkim=none dmarc=fail header.from=example.com
+    IOCs: hxxps://login-example[.]net/owa, 203.0.113[.]45
+    Scope: 37 recipients, 2 clicks; purge after evidence is preserved
+    ```
 
 ## Check yourself
 1. Reading `Received:` headers, how do you find the true origin, and why read them bottom-up?
 2. Why does a message passing SPF, DKIM and DMARC still potentially warrant suspicion?
 3. Before blocking and purging, what must you do first, and why?
+4. In `Authentication-Results:`, which result tells you whether the visible `From:` domain was spoofed, and why isn't SPF alone enough?
+5. Why do attackers who phish a mailbox often create an inbox rule next, and what makes such a rule suspicious?
 
 ## Go deeper
 - [Google Admin Toolbox Messageheader](https://toolbox.googleapps.com/apps/messageheader/) — fast,

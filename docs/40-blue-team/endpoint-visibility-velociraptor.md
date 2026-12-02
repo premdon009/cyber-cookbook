@@ -99,17 +99,66 @@ Only in your own lab; read [Ethics & legal](../ethics-and-legal.md) first.
 - **D3FEND:** supports the *Detect* and *Isolate* tactics — e.g.
   [Process Analysis](https://d3fend.mitre.org/technique/d3f:ProcessAnalysis/) and host isolation.
 
+### Detection in practice
+A custom artifact is a YAML file holding VQL. This one lists Run-key persistence for the machine
+and every loaded user hive, plus recently changed systemd units on Linux. Upload it in the GUI
+(**View Artifacts → Add an Artifact**) and run it as a hunt.
+
+```yaml
+name: Custom.Persistence.RunKeysAndUnits
+description: |
+  Run/RunOnce values (Windows) and systemd units changed in the last N days (Linux).
+  Hunt across the fleet; the odd host out is the lead.
+type: CLIENT
+parameters:
+  - name: Days
+    type: int
+    default: 7
+sources:
+  - name: WindowsRunKeys
+    precondition: SELECT OS FROM info() WHERE OS = 'windows'
+    query: |
+      SELECT OSPath AS Key, Name, Data.value AS Command, Mtime AS KeyModified
+      FROM glob(accessor="registry", globs=[
+          "HKEY_LOCAL_MACHINE/Software/Microsoft/Windows/CurrentVersion/Run*/*",
+          "HKEY_USERS/*/Software/Microsoft/Windows/CurrentVersion/Run*/*"])
+  - name: LinuxSystemdUnits
+    precondition: SELECT OS FROM info() WHERE OS = 'linux'
+    query: |
+      SELECT OSPath, Mtime, Size
+      FROM glob(globs=["/etc/systemd/system/**/*.service",
+                       "/home/*/.config/systemd/user/**/*.service"])
+      WHERE Mtime > timestamp(epoch=now() - Days * 86400)
+```
+
+To make it continuous rather than on demand, enable the built-in **client event** artifact
+`Windows.Events.ProcessCreation` (or `Linux.Events.ProcessExecutions`). Then watch the stream in
+the GUI or forward it to your SIEM.
+
 ## Lab it
-1. Lab: run the [Velociraptor](https://docs.velociraptor.app/) server and enrol your lab Linux and
-   Windows VMs as clients.
-2. Attack side: create a persistence mechanism on one VM (a Run key or a scheduled task).
-3. Detection side: run a hunt across both clients for that artifact (autoruns / startup items) and
-   confirm it finds the host you planted it on and clears the other. Show the hunt result.
+1. **Lab:** run the [Velociraptor](https://docs.velociraptor.app/) server and enrol your lab Linux
+   and Windows VMs as clients.
+2. **Attack side:** create a persistence mechanism on one VM of each OS. On Windows, add a Run key
+   (`reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v Updater /d C:\lab\updater.exe`).
+   On Linux, add a user systemd unit.
+3. **Hunt:** add the custom artifact above, run it as a hunt across all clients, and open the
+   notebook view. Sort by `KeyModified` / `Mtime`.
+4. **Compare:** in the notebook, stack-count `Command` across hosts. The value that appears on only
+   one host is your plant.
+5. **Expected result** (illustrative), and then remove the persistence and re-run the hunt to
+   confirm it is clean:
+
+    ```text
+    ClientId     Key                                                    Name     Command
+    C.4f2a…      HKEY_USERS/S-1-5-21-…/…/CurrentVersion/Run/Updater     Updater  C:\lab\updater.exe
+    ```
 
 ## Check yourself
 1. What does a fleet-wide hunt give you that single-host imaging does not, and vice versa?
 2. What is VQL, and what kind of data sources can it query?
 3. Why should the Velociraptor server be treated as a Tier 0 asset?
+4. Why does the artifact use `precondition`, and what would happen on a mixed fleet without it?
+5. What is the difference between a CLIENT artifact run as a hunt and a CLIENT_EVENT artifact?
 
 ## Go deeper
 - [Velociraptor documentation](https://docs.velociraptor.app/) — VQL reference, artifact library and

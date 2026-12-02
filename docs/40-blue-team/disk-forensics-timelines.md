@@ -109,18 +109,71 @@ Understanding anti-forensics tells you which evidence to trust:
 - **D3FEND:** maps to [File Analysis](https://d3fend.mitre.org/technique/d3f:FileAnalysis/) and
   system artifact analysis countermeasures.
 
+### Detection in practice
+A super-timeline holds millions of rows, and the skill is in cutting it down. Three filters do most
+of the work: a **time window** around the known event, **artifact types that prove execution or
+persistence**, and **timestamp anomalies**.
+
+=== "Plaso / psort"
+
+    ```bash
+    # Only the window around the alert (UTC), written to a smaller CSV
+    psort.py -o l2tcsv -w window.csv case.plaso \
+      "date > DATETIME('2026-12-02T09:00:00') AND date < DATETIME('2026-12-02T12:00:00')"
+
+    # Or: 30 minutes either side of one moment
+    psort.py -o l2tcsv -w slice.csv --slice 2026-12-02T09:14:00 --slice_size 30 case.plaso
+    ```
+
+=== "Timesketch"
+
+    ```text
+    # Execution and persistence evidence only
+    data_type:"windows:prefetch:execution" OR (data_type:"windows:evtx:record" AND event_identifier:7045)
+
+    # Everything that touched one suspicious path
+    filename:*\\AppData\\Roaming\\* AND message:*updater.exe*
+    ```
+
+    Tag the hits (`execution`, `persistence`, `staging`) and star the three rows that tell the story.
+    The starred rows become the report timeline.
+
+=== "Timestomping (MFTECmd CSV)"
+
+    ```powershell
+    # $STANDARD_INFORMATION created earlier than $FILE_NAME created = likely timestomped (T1070.006)
+    Import-Csv .\out\mft.csv | Where-Object { $_.'SI<FN' -eq 'True' } |
+      Select-Object ParentPath, FileName, Created0x10, Created0x30 | Format-Table
+    ```
+
+    `Created0x10` is `$STANDARD_INFORMATION` (easy to change from user mode) and `Created0x30` is
+    `$FILE_NAME` (kernel-maintained). The mismatch is the tell; see
+    [T1070.006](https://attack.mitre.org/techniques/T1070/006/).
+
 ## Lab it
-1. Lab: image a VM you compromised in your lab (or use a provided image from
-   [CyberDefenders](https://cyberdefenders.org/)).
-2. Attack side: you already have the attack; note the real times so you can grade your timeline.
-3. Detection side: build a super-timeline with [Plaso](https://plaso.readthedocs.io/), load it into
-   [Timesketch](https://timesketch.org/) or open the image in [Autopsy](https://www.autopsy.com/),
-   and reconstruct the drop → execute → persist sequence. Show the three key rows.
+1. **Lab:** image a VM you compromised in your lab, or use a provided image from
+   [CyberDefenders](https://cyberdefenders.org/).
+2. **Attack side:** you already have the attack, so write down the real times of drop, execute and
+   persist. They are your answer key.
+3. **Timeline:** acquire and hash the image, then build a super-timeline with
+   [Plaso](https://plaso.readthedocs.io/). Load it into [Timesketch](https://timesketch.org/), or
+   open the image in [Autopsy](https://www.autopsy.com/).
+4. **Cut it down:** apply the time-window filter, then the execution and persistence query, then
+   the timestomp check. Note how many rows each filter left.
+5. **Show the three key rows** and grade them against your answer key (illustrative values):
+
+    ```text
+    2026-12-02T09:14:03Z  FILE   $MFT  created  \Users\lab\AppData\Roaming\updater.exe
+    2026-12-02T09:14:09Z  EXEC   Prefetch  UPDATER.EXE-1A2B3C4D.pf  run count 1
+    2026-12-02T09:14:15Z  PERSIST  System 7045  service "UpdaterSvc" -> ...\updater.exe
+    ```
 
 ## Check yourself
 1. Why work from a hashed image copy instead of the live disk, and what does re-hashing prove?
 2. What is a super-timeline, and which tool builds one from many artifact types?
 3. How does `$FILENAME` vs `$STDINFO` expose timestomping?
+4. Your super-timeline has 4 million rows. Name the three filters you apply first.
+5. Which artifact proves a program *ran*, as opposed to just being present on disk?
 
 ## Go deeper
 - [The Sleuth Kit](https://www.sleuthkit.org/) + [Autopsy](https://www.autopsy.com/) — the open

@@ -105,19 +105,69 @@ Attackers study the SOC as much as the SOC studies them. What raises or lowers y
 - **D3FEND:** the triage discipline maps loosely to the *Detect → Analyze* tactics of
   [D3FEND](https://d3fend.mitre.org/); specific countermeasures live in the technique notes.
 
+### Detection in practice
+Triage is a fixed set of pivots: from the alert to the **host**, then to the **user**, then to
+**what else happened in that time window**. Save these as named searches so Tier 1 runs them in
+seconds instead of rebuilding them each time.
+
+=== "Wazuh / Elastic (KQL)"
+
+    ```text
+    # Pivot 1: everything the alerting host sent in the window (set the time picker to ±1 h)
+    agent.name : "ws01"
+
+    # Pivot 2: where else did this user log on? (Windows Security 4624)
+    data.win.system.eventID : "4624" and data.win.eventdata.targetUserName : "jdoe"
+
+    # Pivot 3: did anything else on this host alert at medium or above?
+    agent.name : "ws01" and rule.level >= 7
+    ```
+
+=== "Splunk (SPL)"
+
+    ```text
+    index=wineventlog host=ws01 earliest=-1h@h latest=+1h@h
+    | stats count by sourcetype, EventCode | sort - count
+
+    index=wineventlog EventCode=4624 TargetUserName=jdoe earliest=-24h
+    | stats count values(IpAddress) as src by host, LogonType
+
+    # Silence is a signal: hosts that stopped sending events in the last hour
+    | tstats latest(_time) as last_seen where index=* by host
+    | where last_seen < relative_time(now(), "-60m")
+    | eval last_seen=strftime(last_seen, "%F %T")
+    ```
+
+The last search answers question 3 below: a SOC should alert on a source that has gone quiet.
+
 ## Lab it
-1. Lab: [LetsDefend](https://letsdefend.io/) or [Blue Team Labs Online](https://blueteamlabs.online/)
-   free tier — both hand you a realistic alert queue.
-2. Attack side: in your own lab, run a benign-but-noisy action (a port scan, a scheduled task
-   creation, a `whoami`/`net group` burst) so you know what *you* generated.
-3. Detection side: open the alert it produced, walk the six triage questions, and write a closing
-   note a teammate could act on. Note the MTTD from event time to your decision.
+1. **Lab:** [LetsDefend](https://letsdefend.io/) or [Blue Team Labs Online](https://blueteamlabs.online/)
+   free tier, which both give you a realistic alert queue. Then repeat the exercise in your own
+   [SIEM stack](../lab/siem-stack.md), so you know where every field comes from.
+2. **Attack side:** in your lab, run a benign but noisy burst on a Windows VM so you know exactly
+   what *you* generated, for example `whoami /all`, `net group "Domain Admins" /domain`, then a
+   new scheduled task.
+3. **Triage:** open the alert it produced and run the three saved pivots above (host, user,
+   window). Walk the six triage questions and write down your answer to each.
+4. **Silence test:** stop the agent on one VM (`Stop-Service WazuhSvc`, or `systemctl stop
+   wazuh-agent`) and confirm that the "stopped reporting" search lists it within the hour.
+5. **Close it out:** write a closing note a teammate could act on. A good one reads like this:
+
+    ```text
+    ALERT  Discovery burst (net group / whoami) on ws01, 09:14 UTC
+    VERDICT  Benign true positive. Lab exercise by jdoe, change ticket LAB-12.
+    EVIDENCE  4688/Sysmon 1 x6 from explorer.exe > cmd.exe, no network egress, no new logons
+    ACTION   none; tuned rule to exclude LAB-* hosts during exercise windows
+    MTTD     4 min (event 09:14, decision 09:18)
+    ```
 
 ## Check yourself
 1. An alert says "suspicious PowerShell". What do you check before deciding true vs false positive?
 2. Why is "benign true positive" a different outcome from "false positive", and why record which?
 3. Your EDR agent on a server stopped sending events an hour ago and no alert fired. What is wrong
    with the SOC, and what detection would you add?
+4. Which three pivots do you run on every alert, and why in that order?
+5. What makes a closing note useful to the next analyst, and what would make you reopen a case?
 
 ## Go deeper
 - [MITRE ATT&CK](https://attack.mitre.org/) — map every confirmed alert to a technique so coverage

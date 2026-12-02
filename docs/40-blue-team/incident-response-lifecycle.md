@@ -108,18 +108,68 @@ Attackers plan for your response, so IR must assume an adversary who is watching
   [Isolate](https://d3fend.mitre.org/tactic/d3f:Isolate/) and
   [Evict](https://d3fend.mitre.org/tactic/d3f:Evict/) tactics.
 
+### Detection in practice
+Scoping is where IR uses detections hardest. Once you have one confirmed indicator, run two
+questions across the whole estate: **"who else ran this?"** and **"who else talked to that?"**
+Only then contain.
+
+=== "Elastic (ES|QL)"
+
+    ```text
+    FROM logs-*
+    | WHERE process.hash.sha256 == "<sha256 from the first host>"
+         OR destination.ip == TO_IP("203.0.113.50")
+    | STATS first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), events = COUNT(*)
+          BY host.name
+    | SORT first_seen
+    ```
+
+=== "Velociraptor (VQL)"
+
+    ```sql
+    -- Run as a hunt across all clients: anything currently connected to the C2 address?
+    SELECT Pid, Name, Laddr.IP AS LocalIP, Raddr.IP AS RemoteIP, Raddr.Port AS RemotePort
+    FROM netstat()
+    WHERE Raddr.IP = "203.0.113.50"
+
+    -- And the file, wherever it landed (scope the glob: hashing a whole disk is slow)
+    SELECT OSPath, Size, hash(path=OSPath).SHA256 AS SHA256
+    FROM glob(globs="C:/Users/*/AppData/**/*.exe")
+    WHERE SHA256 = "<sha256 from the first host>"
+    ```
+
+The `first_seen` column of the first query gives your patient zero and the start of the timeline.
+The host list is your containment set, and you isolate every host on it at the same time.
+`203.0.113.50` is a documentation address (RFC 5737); swap in the real indicator.
+
 ## Lab it
-1. Lab: stand up [DFIR-IRIS](https://www.dfir-iris.org/) or [TheHive](https://docs.strangebee.com/thehive/)
+1. **Lab:** stand up [DFIR-IRIS](https://www.dfir-iris.org/) or [TheHive](https://docs.strangebee.com/thehive/)
    as your case manager, or work a full incident on [CyberDefenders](https://cyberdefenders.org/).
-2. Run the loop: take an incident you generated in your lab (e.g. the Metasploitable 3 capstone),
-   and walk all four phases — capture volatile evidence, contain, eradicate persistence, recover.
-3. Produce the artifact: a case in IRIS/TheHive with a timeline, the containment decision and its
-   rationale, and at least one new detection. Show the timeline.
+2. **Incident:** take an incident you generated in your lab, for example the Metasploitable 3
+   capstone, or drop a harmless renamed binary into two VMs' `AppData` and have it connect to a
+   lab web server.
+3. **Preserve, then scope:** capture volatile evidence on the first host
+   ([memory](memory-forensics-volatility.md), `netstat`, process list). Then run both scoping
+   queries above. Write the host list into the case *before* containing anything.
+4. **Contain, eradicate, recover:** isolate the whole set at once (Velociraptor quarantine or a
+   VLAN move), remove the persistence, and restore. Re-run the scoping queries to prove a clean
+   state: zero hits.
+5. **Close:** the case holds a timeline, the containment decision with its rationale, and at least
+   one new detection. A timeline row looks like this (illustrative values):
+
+    ```text
+    2026-12-02 09:02Z  ws03  first_seen  updater.exe sha256=9f2c…  (patient zero, via phishing IR-18)
+    2026-12-02 09:40Z  ws07  first_seen  same hash, lateral via SMB from ws03
+    2026-12-02 11:15Z  ALL   contained   ws03+ws07 quarantined together (scope query = 2 hosts)
+    ```
 
 ## Check yourself
 1. Why capture memory and network state *before* isolating or powering off a host?
 2. Why is "scope fully, then contain everything at once" better than containing the first host you find?
 3. What belongs in the post-incident phase that, if skipped, guarantees a repeat?
+4. Your scoping query returns three hosts but you only knew about one. What changes in your
+   containment plan?
+5. Why re-run the scoping queries after eradication, and what result do you need?
 
 ## Go deeper
 - [NIST SP 800-61r2](https://csrc.nist.gov/pubs/sp/800/61/r2/final) — the incident-handling guide the
