@@ -34,7 +34,7 @@ flowchart TB
 | 3 | L2 | Docker host for DVWA, Juice Shop and Vulhub CVE environments | [Web & CVE targets](web-and-cve-targets.md) |
 | 4 | L3 | GOAD Active Directory lab | [AD lab (GOAD)](ad-lab.md) |
 | 5 | L4 | Atomic Red Team / Caldera for purple-team exercises | covered in [Purple team](../50-purple-team/index.md) |
-| 6 | AI track | Ollama + Open WebUI + LiteLLM gateway + a toy MCP server | written in phase P6 |
+| 6 | AI track | Ollama + LiteLLM gateway + Open WebUI + a toy MCP server | [AI lab](ai-lab.md) |
 
 ## Hardware guide
 

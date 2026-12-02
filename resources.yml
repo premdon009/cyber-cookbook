@@ -2332,8 +2332,8 @@ resources:
     clone: false
     note: LLM vulnerability scanner (prompt injection, jailbreaks, leakage probes).
   - name: PyRIT
-    url: https://github.com/Azure/PyRIT
-    repo: https://github.com/Azure/PyRIT
+    url: https://github.com/microsoft/PyRIT
+    repo: https://github.com/microsoft/PyRIT
     category: ai
     level: L4
     cost: free
@@ -2370,7 +2370,7 @@ resources:
     platform: any
     team: ai
     clone: false
-    note: Scanners for prompt injection, PII and secrets in LLM input/output.
+    note: "Scanners for prompt injection, PII and secrets in LLM input/output. Archived (read-only) in July 2026: study its design, don't build new production on it."
   - name: LiteLLM proxy
     url: https://docs.litellm.ai/
     repo: https://github.com/BerriAI/litellm
@@ -2429,6 +2429,114 @@ resources:
     team: ai
     clone: false
     note: Free labs on LLM API abuse and indirect prompt injection.
+  - name: llama.cpp
+    url: https://github.com/ggml-org/llama.cpp
+    repo: https://github.com/ggml-org/llama.cpp
+    category: ai
+    level: L2
+    cost: self-hosted
+    platform: any
+    team: ai
+    clone: false
+    note: C/C++ inference engine behind many local runners; llama-server gives an OpenAI-compatible API over GGUF models.
+  - name: MCP Python SDK
+    url: https://github.com/modelcontextprotocol/python-sdk
+    repo: https://github.com/modelcontextprotocol/python-sdk
+    category: ai
+    level: L2
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: Official Python SDK; the toy MCP server in the AI lab is built with it.
+  - name: MCP Inspector
+    url: https://github.com/modelcontextprotocol/inspector
+    repo: https://github.com/modelcontextprotocol/inspector
+    category: ai
+    level: L2
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: Browser tool to list and call an MCP server's tools, resources and prompts by hand.
+  - name: picklescan
+    url: https://github.com/mmaitre314/picklescan
+    repo: https://github.com/mmaitre314/picklescan
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: Scans pickle-based model files for dangerous imports before you load them.
+  - name: ModelScan
+    url: https://github.com/protectai/modelscan
+    repo: https://github.com/protectai/modelscan
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: Scans model files (pickle, PyTorch, Keras, TensorFlow) for unsafe code; JSON report for CI.
+  - name: safetensors
+    url: https://github.com/safetensors/safetensors
+    repo: https://github.com/safetensors/safetensors
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: Weights format that stores only tensors, so loading a model cannot run code.
+  - name: Microsoft Presidio
+    url: https://github.com/data-privacy-stack/presidio
+    repo: https://github.com/data-privacy-stack/presidio
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: false
+    note: PII detection and masking; LiteLLM and other gateways can call it as a guardrail.
+  - name: bubblewrap
+    url: https://github.com/containers/bubblewrap
+    repo: https://github.com/containers/bubblewrap
+    category: ai
+    level: L3
+    cost: free
+    platform: linux
+    team: ai
+    clone: false
+    note: Unprivileged namespace sandbox (bwrap); a light way to fence in an agent's shell tool.
+  - name: gVisor
+    url: https://gvisor.dev/
+    repo: https://github.com/gvisor/gvisor
+    category: ai
+    level: L3
+    cost: free
+    platform: linux
+    team: ai
+    clone: false
+    note: User-space kernel (runsc) for containers that run untrusted, model-generated code.
+  - name: EU AI Act - Commission overview
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    category: ai
+    level: L3
+    cost: free
+    platform: web
+    team: ai
+    clone: false
+    note: The Commission's own page for the AI Act, with the application dates as amended by the 2026 Digital Omnibus.
+  - name: NIST AI 600-1 Generative AI Profile
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+    category: ai
+    level: L3
+    cost: free
+    platform: web
+    team: ai
+    clone: false
+    note: The AI RMF applied to generative AI - twelve GenAI risks and the actions that address them.
 
   # ------------------------------------------------------------- case-sources
   - name: CISA Known Exploited Vulnerabilities catalog

@@ -16,8 +16,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P3 | `docs/30-red-team/` | ✅ 2026-12-02 |
 | P4 | `docs/40-blue-team/` | ✅ 2026-12-02 |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ✅ 2026-12-02 |
-| P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ⏳ next |
-| P7 | `docs/90-case-studies/` (+ web research for 2025–26 incidents) | ⏳ |
+| P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ✅ 2026-12-02 |
+| P7 | `docs/90-case-studies/` (+ web research for 2025–26 incidents) | ⏳ next (P7a, then P7b) |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.
@@ -123,6 +123,32 @@ with `gh run list`.
   T1562.007 → T1686.001. The audit also added Semgrep CE, Gitleaks, TruffleHog, dnstwist,
   Canarytokens, testssl.sh, sslscan and checksec to the catalog. Running downloaded release binaries
   (e.g. Chainsaw) is blocked by the session's auto-mode classifier — verify CLIs from READMEs instead.
+- **P6 (AI track) lessons.**
+  - **ATLAS:** the site is a SPA, so cite `AML.T…` IDs as plain text. Verify each against the release
+    YAML (`mitre-atlas/atlas-data` `dist/v6/`; the old `dist/ATLAS.yaml` is deprecated) with
+    `uvx --with pyyaml python -I ~/cyber-cookbook-data/scratch/tools/atlas_check.py ATLAS.yaml FILES`.
+    AML.T0056/T0057 are absent in 2026.11; the OWASP/ATLAS note cites them on purpose as stale examples.
+  - **Offline ATT&CK renames:** `tools/build_attack_ids.py enterprise-attack.json` (from
+    `mitre-attack/attack-stix-data`) prints ID, status and replacement via `revoked-by`.
+  - **Tool facts that changed:**
+    - garak 0.17 uses `--spec probes.<family>`; `--probes` is deprecated. There is no `--system_prompt`
+      flag (set `run.system_prompt` in a config YAML). Reports go to `~/.local/share/garak/garak_runs/`.
+      Install a CPU torch first.
+    - promptfoo generates red-team tests remotely by default; set
+      `PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`. Its JSON schema doesn't check plugin IDs,
+      and it needs Node 22.22+ or 24.15+ (Node isn't installed here).
+    - LLM Guard has been archived since July 2026.
+    - Llama Guard 3 on Ollama has categories S1–S13 and detects content harm, not injection.
+    - MCP spec 2026-07-28 is stateless.
+    - PyTorch 2.6 defaults to `weights_only=True`.
+    - Open WebUI defaults to `0.0.0.0` and `FORWARDED_ALLOW_IPS=*`.
+  - **Testing without a model:** stub Ollama's `/api/chat` with a small `http.server`
+    (`scratch/2026-12-02-p6/n16/stub_ollama.py`). Test PS 5.1 by copying to `/mnt/c/Users/Public/<dir>`
+    and running `powershell.exe -NoProfile -ExecutionPolicy Bypass`; Windows reaches WSL's
+    `127.0.0.1:11434`. Docker is unavailable in this WSL.
+  - **Other gotchas:**
+    - DuckDB shows timestamps in local time (IST) unless you `SET TimeZone = 'UTC'`.
+    - `genai.owasp.org` returns 403 to `check_links.py` (WARN) but is live in a browser.
 - **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

@@ -18,7 +18,7 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 | [Windows & Active Directory tooling (open source)](ad-tooling.md) | 9 |
 | [Logs, datasets & detection content](datasets.md) | 10 |
 | [Reverse engineering & binary exploitation](re-exploit.md) | 10 |
-| [AI - learning, building, securing](ai.md) | 21 |
+| [AI - learning, building, securing](ai.md) | 32 |
 | [Vulnerability & incident sources](case-sources.md) | 5 |
 
-**Total:** 257
+**Total:** 268

@@ -2,7 +2,7 @@
 
 # AI - learning, building, securing
 
-21 resources.
+32 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -14,18 +14,29 @@
 | [Neural Networks - Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) | L1 | 🟢 free | any | ai | Build neural nets and a GPT from scratch; the best way to learn how LLMs work. |
 | [Ollama](https://ollama.com/) · [repo](https://github.com/ollama/ollama) | L1 | 🔵 self-hosted | any | ai | Run open-weight models locally; the base of the AI lab. |
 | [LiteLLM proxy](https://docs.litellm.ai/) · [repo](https://github.com/BerriAI/litellm) | L2 | 🔵 self-hosted | any | ai | AI gateway - virtual keys, per-user budgets, rate limits, model allow-lists, logging. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | L2 | 🔵 self-hosted | any | ai | C/C++ inference engine behind many local runners; llama-server gives an OpenAI-compatible API over GGUF models. |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | L2 | 🟢 free | any | ai | Browser tool to list and call an MCP server's tools, resources and prompts by hand. |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | L2 | 🟢 free | any | ai | Official Python SDK; the toy MCP server in the AI lab is built with it. |
 | [MCP reference servers](https://github.com/modelcontextprotocol/servers) | L2 | 🟢 free | any | ai | Example MCP servers to read and run in the AI lab. |
 | [Model Context Protocol](https://modelcontextprotocol.io/) | L2 | 🟢 free | any | ai | Spec and guides for connecting models to tools and data. |
 | [Open WebUI](https://docs.openwebui.com/) · [repo](https://github.com/open-webui/open-webui) | L2 | 🔵 self-hosted | any | ai | Self-hosted chat UI with users, groups and per-model access control. |
 | [OWASP GenAI Security Project (LLM Top 10)](https://genai.owasp.org/) | L2 | 🟢 free | any | ai | Top 10 risks for LLM apps and agentic AI, with mitigations. |
 | [PortSwigger - Web LLM attacks](https://portswigger.net/web-security/llm-attacks) | L2 | 🟢 free | web | ai | Free labs on LLM API abuse and indirect prompt injection. |
 | [promptfoo](https://www.promptfoo.dev/) · [repo](https://github.com/promptfoo/promptfoo) | L2 | 🟢 free | any | ai | Evals and red-team test runner for prompts, RAG and agents. |
+| [bubblewrap](https://github.com/containers/bubblewrap) | L3 | 🟢 free | linux | ai | Unprivileged namespace sandbox (bwrap); a light way to fence in an agent's shell tool. |
 | [Damn Vulnerable LLM Agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent) | L3 | 🔵 self-hosted | any | ai | Deliberately vulnerable ReAct agent for practising indirect prompt injection. |
+| [EU AI Act - Commission overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) | L3 | 🟢 free | web | ai | The Commission's own page for the AI Act, with the application dates as amended by the 2026 Digital Omnibus. |
 | [garak](https://github.com/NVIDIA/garak) | L3 | 🟢 free | any | ai | LLM vulnerability scanner (prompt injection, jailbreaks, leakage probes). |
-| [LLM Guard](https://github.com/protectai/llm-guard) | L3 | 🟢 free | any | ai | Scanners for prompt injection, PII and secrets in LLM input/output. |
+| [gVisor](https://gvisor.dev/) · [repo](https://github.com/gvisor/gvisor) | L3 | 🟢 free | linux | ai | User-space kernel (runsc) for containers that run untrusted, model-generated code. |
+| [LLM Guard](https://github.com/protectai/llm-guard) | L3 | 🟢 free | any | ai | Scanners for prompt injection, PII and secrets in LLM input/output. Archived (read-only) in July 2026: study its design, don't build new production on it. |
+| [Microsoft Presidio](https://github.com/data-privacy-stack/presidio) | L3 | 🟢 free | any | ai | PII detection and masking; LiteLLM and other gateways can call it as a guardrail. |
 | [MITRE ATLAS](https://atlas.mitre.org/) | L3 | 🟢 free | any | ai | ATT&CK-style knowledge base of attacks on AI systems, with case studies. |
+| [ModelScan](https://github.com/protectai/modelscan) | L3 | 🟢 free | any | ai | Scans model files (pickle, PyTorch, Keras, TensorFlow) for unsafe code; JSON report for CI. |
 | [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | L3 | 🟢 free | any | ai | Programmable input/output rails for LLM apps. |
+| [NIST AI 600-1 Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | L3 | 🟢 free | web | ai | The AI RMF applied to generative AI - twelve GenAI risks and the actions that address them. |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | L3 | 🟢 free | any | ai | Governance framework for managing AI risk in an organisation. |
-| [PyRIT](https://github.com/Azure/PyRIT) | L4 | 🟢 free | any | ai | Microsoft's Python Risk Identification Toolkit for red-teaming generative AI. |
+| [picklescan](https://github.com/mmaitre314/picklescan) | L3 | 🟢 free | any | ai | Scans pickle-based model files for dangerous imports before you load them. |
+| [safetensors](https://github.com/safetensors/safetensors) | L3 | 🟢 free | any | ai | Weights format that stores only tensors, so loading a model cannot run code. |
+| [PyRIT](https://github.com/microsoft/PyRIT) | L4 | 🟢 free | any | ai | Microsoft's Python Risk Identification Toolkit for red-teaming generative AI. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

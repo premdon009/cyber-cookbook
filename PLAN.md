@@ -81,7 +81,7 @@ A parallel track that runs alongside L1–L5, in five sub-sections:
    ISO 42001 overview, EU AI Act basics).
 5. **AI security, red and blue**: OWASP Top 10 for LLM Applications, MITRE ATLAS, prompt injection
    (direct and indirect), jailbreaks, insecure output handling, tool/agent abuse, data and model
-   poisoning, supply chain (model files, pickles); defences: guardrails (NeMo Guardrails, LLM Guard),
+   poisoning, supply chain (model files, pickles); defences: guardrails (NeMo Guardrails; LLM Guard, archived July 2026),
    input/output filtering, monitoring; offensive testing tools (garak, PyRIT, promptfoo); and AI used
    *for* security (SOC triage, detection writing, log summarisation) along with its limits.
 
@@ -158,7 +158,7 @@ checked during the build; any that turns out to be paywalled or dead is dropped)
 - **AI**: Karpathy "Neural Networks: Zero to Hero", Hugging Face courses (LLM, agents), fast.ai,
   anthropics/courses + prompt-engineering tutorial, MCP specification + modelcontextprotocol/servers,
   OWASP GenAI / LLM Top 10, MITRE ATLAS, NIST AI RMF, garak, PyRIT, promptfoo, NeMo Guardrails,
-  LLM Guard, LiteLLM, Ollama, Open WebUI, Lakera Gandalf, Damn Vulnerable LLM Agent
+  LLM Guard (archived; design reference), LiteLLM, Ollama, Open WebUI, Lakera Gandalf, Damn Vulnerable LLM Agent
 
 `clone: true` is set only for text-heavy repos worth reading offline (cheat sheets, awesome lists,
 Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
@@ -174,7 +174,8 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
 - **P5 Purple, cloud/containers, specialties** (50, 60, 70) ✅ DONE 2026-12-02
 - **P5 audit fix-up** ✅ DONE 2026-12-02: deepened the P4 + P5 notes (concrete detection rule/query in every
   Blue view, real Windows tabs, fuller labs, 5 check questions); linked 12 notes missing from the roadmap
-- **P6 AI track** (80 + `lab/ai-lab.md`)
+- **P6 AI track** (80 + `lab/ai-lab.md`) ✅ DONE 2026-12-02: 18 notes + the AI lab; ATLAS IDs checked
+  against the release YAML, every script and rule tested (stubbed Ollama where no model was needed)
 - **P7 Case studies** (90), split into **P7a** (the 36 planned cases) and **P7b** (2025–26
   research + final cross-link pass): all the cases above, plus newly researched 2025–2026 incidents; each case
   links back to its topic notes (e.g. Zerologon → Windows/AD auth), then a final roadmap cross-link pass

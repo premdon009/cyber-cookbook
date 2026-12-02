@@ -129,8 +129,24 @@ flowchart LR
 ## AI track (parallel)
 
 Start at L2 and grow with it: [how models work → using them → tools and MCP → restricting access →
-AI security](80-ai/index.md). Capstone: a self-hosted AI gateway with per-user keys and model
-allow-lists, attacked with garak and defended with guardrails.
+AI security](80-ai/index.md). Build the [AI lab](lab/ai-lab.md) first; everything runs locally.
+
+- **Foundations:** [how models work](80-ai/how-models-work.md),
+  [training & model types](80-ai/training-and-model-types.md),
+  [using models & prompting](80-ai/using-models-prompting.md),
+  [running local models](80-ai/running-local-models.md).
+- **Building with AI:** [RAG](80-ai/rag-retrieval.md), [tool calling & agents](80-ai/tool-calling-agents.md),
+  [MCP](80-ai/mcp-model-context-protocol.md), [sandboxing & human-in-the-loop](80-ai/sandboxing-hitl.md).
+- **Restricting and governing:** [AI gateways](80-ai/ai-gateways-access-control.md),
+  [RBAC, secrets & audit](80-ai/rbac-secrets-audit.md), [governance](80-ai/ai-governance.md).
+- **Attack and defend:** [OWASP LLM & ATLAS](80-ai/owasp-llm-atlas.md),
+  [prompt injection](80-ai/prompt-injection.md),
+  [agent & tool abuse](80-ai/agent-tool-abuse-output-handling.md),
+  [model supply chain](80-ai/model-supply-chain.md), [guardrails](80-ai/ai-defences-guardrails.md),
+  [red-teaming AI](80-ai/red-teaming-ai-tools.md),
+  [AI for security work](80-ai/ai-for-security-work.md).
+- **Capstone:** a self-hosted AI gateway with per-user keys and model allow-lists, attacked with
+  garak and defended with guardrails.
 
 ## Cert syllabi as checklists (optional)
 
