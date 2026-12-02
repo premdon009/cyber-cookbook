@@ -55,15 +55,18 @@ flowchart LR
 - **Red:** [methodology & scoping](30-red-team/methodology-scoping-roe.md),
   [recon/OSINT](30-red-team/osint-recon.md), [scanning](30-red-team/scanning-enumeration.md),
   the [OWASP Top 10](30-red-team/web-owasp-top10.md), [password attacks](30-red-team/password-attacks.md),
+  [reporting that people act on](30-red-team/reporting.md),
   [Linux enumeration](10-linux/enumeration-after-foothold.md) and
   [privesc](10-linux/privilege-escalation.md), [Windows privesc](20-windows/privilege-escalation.md) and
-  [persistence](20-windows/persistence.md), [AD fundamentals](20-windows/ad-fundamentals.md).
+  [persistence](20-windows/persistence.md), [credential storage](20-windows/credential-storage.md),
+  [AD fundamentals](20-windows/ad-fundamentals.md).
 - **Blue:** the [SOC workflow & alert triage](40-blue-team/soc-workflow-triage.md),
   [log sources](40-blue-team/log-sources.md), a [SIEM](40-blue-team/siem-wazuh-elastic-splunk.md)
   (Wazuh/Elastic/Splunk) with [Sysmon](20-windows/sysmon.md), the
   [incident response lifecycle](40-blue-team/incident-response-lifecycle.md),
   [email & phishing analysis](40-blue-team/email-phishing-analysis.md), and
-  [Linux hardening with CIS & Lynis](10-linux/hardening-cis-lynis.md).
+  [Linux hardening with CIS & Lynis](10-linux/hardening-cis-lynis.md), and
+  [cloud shared responsibility & IAM](60-cloud-containers/shared-responsibility-iam.md).
 - **Labs:** DVWA, Juice Shop, Metasploitable 3, VulnHub easy boxes, HTB Starting Point 🟡,
   Blue Team Labs Online free challenges 🟡, LetsDefend free 🟡.
 - **Capstone:** compromise Metasploitable 3 Windows in your lab **with Wazuh + Sysmon watching**,
@@ -75,14 +78,22 @@ flowchart LR
   [AD attack paths & graph thinking](30-red-team/ad-attack-paths.md) (on top of the
   [AD attacks](20-windows/ad-attacks.md) techniques), [lateral movement](20-windows/lateral-movement.md),
   [web deep dives](30-red-team/web-deep-dives.md), [network attacks](30-red-team/network-attacks.md),
-  [pivoting](30-red-team/pivoting-tunnelling.md). Defend the same paths with [AD hardening](20-windows/ad-hardening.md).
+  [pivoting](30-red-team/pivoting-tunnelling.md), [Linux persistence](10-linux/persistence.md),
+  [OSINT deep dive](70-specialties/osint-deep-dive.md),
+  [Android app security](70-specialties/android-app-security.md). Defend the same paths with
+  [AD hardening](20-windows/ad-hardening.md).
 - **Blue:** [detection engineering with Sigma](40-blue-team/detection-engineering-sigma.md),
   [threat hunting](40-blue-team/threat-hunting.md), [disk](40-blue-team/disk-forensics-timelines.md)
   & [memory forensics](40-blue-team/memory-forensics-volatility.md),
   [Velociraptor](40-blue-team/endpoint-visibility-velociraptor.md),
   [Zeek/Suricata NSM](40-blue-team/nsm-zeek-suricata.md),
-  [threat intelligence](40-blue-team/threat-intelligence.md), and
-  [Windows forensics artifacts](20-windows/forensics-artifacts.md).
+  [threat intelligence](40-blue-team/threat-intelligence.md),
+  [Windows forensics artifacts](20-windows/forensics-artifacts.md),
+  [Linux forensics & live response](10-linux/forensics-live-response.md), and
+  [containers from the host's view](10-linux/containers-namespaces-cgroups.md).
+- **Cloud:** [AWS](60-cloud-containers/aws-security.md), [Azure / Entra ID](60-cloud-containers/azure-entra.md),
+  [GCP](60-cloud-containers/gcp-security.md) and [Docker](60-cloud-containers/docker-security.md):
+  attack and detect in free-tier accounts and local containers you own.
 - **Labs:** [GOAD](lab/ad-lab.md), PortSwigger practitioner labs, Vulhub CVE environments, OTRF
   Security-Datasets, EVTX-ATTACK-SAMPLES, CyberDefenders free labs 🟡, flAWS 1 & 2.
 - **Capstone:** take GOAD from a low-privilege user to Domain Admin, then write a Sigma rule for

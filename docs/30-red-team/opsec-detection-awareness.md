@@ -1,6 +1,6 @@
 # OPSEC & detection awareness
 
-**Level:** L4 · **Platforms:** any · **ATT&CK:** [TA0005](https://attack.mitre.org/tactics/TA0005/) (Defense Evasion, as the thing defenders watch for) · **Lab:** GOAD + a SIEM
+**Level:** L4 · **Platforms:** any · **ATT&CK:** [TA0005](https://attack.mitre.org/tactics/TA0005/) Stealth (formerly Defense Evasion) and [TA0112](https://attack.mitre.org/tactics/TA0112/) Defense Impairment, as the things defenders watch for · **Lab:** GOAD + a SIEM
 
 ## What & why
 Every action on a system can leave a trace. **Operational security** for a red teamer means
@@ -129,7 +129,8 @@ Only in a lab or an authorised engagement; read [Ethics & legal](../ethics-and-l
 5. How does an ATT&CK Navigator coverage layer make the value of a test visible to management?
 
 ## Go deeper
-- [MITRE ATT&CK - Defense Evasion](https://attack.mitre.org/tactics/TA0005/): what defenders map detections against.
+- [MITRE ATT&CK - Stealth (TA0005, formerly Defense Evasion)](https://attack.mitre.org/tactics/TA0005/) and
+  [Defense Impairment (TA0112)](https://attack.mitre.org/tactics/TA0112/): what defenders map detections against.
 - [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/): build coverage layers.
 - [The DFIR Report](https://thedfirreport.com/): see which traces actually revealed real intrusions.
 - [SigmaHQ](https://sigmahq.io/): the detections you'll write to close the gaps.

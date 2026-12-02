@@ -167,13 +167,16 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
 - **P0 Scaffold** ✅ DONE 2026-11-17: repo, uv project, mkdocs.yml, the 3 scripts, `resources.yml`
   with the full verified catalog, generated catalog pages, roadmap, ethics page, templates,
   lab-setup section, both workflows, README. Create the GitHub repo, push, enable Pages.
-- **P1 Foundations + Linux** (00, 10)
-- **P2 Windows + Active Directory** (20)
-- **P3 Red team** (30)
-- **P4 Blue team** (40)
-- **P5 Purple, cloud/containers, specialties** (50, 60, 70)
+- **P1 Foundations + Linux** (00, 10) ✅ DONE 2026-11-30
+- **P2 Windows + Active Directory** (20) ✅ DONE 2026-12-02
+- **P3 Red team** (30) ✅ DONE 2026-12-02
+- **P4 Blue team** (40) ✅ DONE 2026-12-02
+- **P5 Purple, cloud/containers, specialties** (50, 60, 70) ✅ DONE 2026-12-02
+- **P5 audit fix-up** ✅ DONE 2026-12-02: deepened the P4 + P5 notes (concrete detection rule/query in every
+  Blue view, real Windows tabs, fuller labs, 5 check questions); linked 12 notes missing from the roadmap
 - **P6 AI track** (80 + `lab/ai-lab.md`)
-- **P7 Case studies** (90): all the cases above, plus newly researched 2025–2026 incidents; each case
+- **P7 Case studies** (90), split into **P7a** (the 36 planned cases) and **P7b** (2025–26
+  research + final cross-link pass): all the cases above, plus newly researched 2025–2026 incidents; each case
   links back to its topic notes (e.g. Zerologon → Windows/AD auth), then a final roadmap cross-link pass
 
 The case-study template and `watchlist.md` ship in P0, so the earlier phases can already link
