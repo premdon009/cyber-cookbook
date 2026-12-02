@@ -8,17 +8,17 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 
 | Category | Count |
 |---|---|
-| [Reference & reading](reference.md) | 44 |
-| [Free courses & books](courses.md) | 10 |
+| [Reference & reading](reference.md) | 46 |
+| [Free courses & books](courses.md) | 11 |
 | [Awesome lists & link hubs](awesome.md) | 11 |
 | [Free online labs & wargames](online-labs.md) | 17 |
 | [Self-hosted vulnerable labs](self-hosted-labs.md) | 12 |
-| [Blue team tooling (open source)](blue-tooling.md) | 53 |
-| [Red team tooling (open source)](red-tooling.md) | 34 |
+| [Blue team tooling (open source)](blue-tooling.md) | 58 |
+| [Red team tooling (open source)](red-tooling.md) | 40 |
 | [Windows & Active Directory tooling (open source)](ad-tooling.md) | 9 |
 | [Logs, datasets & detection content](datasets.md) | 10 |
-| [Reverse engineering & binary exploitation](re-exploit.md) | 5 |
+| [Reverse engineering & binary exploitation](re-exploit.md) | 9 |
 | [AI - learning, building, securing](ai.md) | 21 |
 | [Vulnerability & incident sources](case-sources.md) | 5 |
 
-**Total:** 231
+**Total:** 249

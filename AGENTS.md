@@ -15,8 +15,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P2 | `docs/20-windows/` (incl. Active Directory) | ✅ 2026-12-02 |
 | P3 | `docs/30-red-team/` | ✅ 2026-12-02 |
 | P4 | `docs/40-blue-team/` | ✅ 2026-12-02 |
-| P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ⏳ next |
-| P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ⏳ |
+| P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ✅ 2026-12-02 |
+| P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ⏳ next |
 | P7 | `docs/90-case-studies/` (+ web research for 2025–26 incidents) | ⏳ |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
@@ -92,5 +92,22 @@ with `gh run list`.
   sample-source link (MalwareBazaar, URLhaus, CAPEv2) carries an isolated-lab `!!! danger` warning box.
   Forensics notes are cross-OS *method* and link `10-linux/forensics-live-response.md` +
   `20-windows/forensics-artifacts.md` for per-OS artifacts.
+- **P5 added cloud/container/OSINT/mobile tooling** across `reference`/`courses`/`blue-tooling`/
+  `red-tooling`/`re-exploit` (18 entries): Hacking the Cloud, OWASP MAS, OST2; Prowler, ScoutSuite,
+  Trivy, kube-bench, VECTR (purple, self-hosted); Pacu, stratus-red-team, ROADtools, recon-ng,
+  Sherlock, Maltego CE 🟡; MobSF, apktool, jadx, Frida. All 34 cited ATT&CK IDs checked OK (no P5
+  renames); the Android note cites **Mobile** ATT&CK (T1444, T1409) — a separate matrix, URLs verified
+  by hand. Exploitation notes (stack/ROP, heap) are concepts + CTF practice only (ROP Emporium,
+  how2heap, Exploit Education) — no working exploits; cloud notes use free-tier + `!!! warning` cost
+  boxes; Docker/K8s link `10-linux/containers-namespaces-cgroups.md`. New valid D3FEND IDs used:
+  `Multi-factorAuthentication` (**note the hyphen** — `MultifactorAuthentication` is INVALID),
+  `SystemCallFiltering`, `ProcessSegmentExecutionPrevention`, `StackFrameCanaryValidation`,
+  `Hardware-basedProcessIsolation`, `ExecutableAllowlisting`, `CredentialRotation`, `AccountLocking`,
+  `UserAccountPermissions`, `SystemConfigurationPermissions`, `NetworkTrafficFiltering`,
+  `MessageEncryption`, `CertificatePinning`, `CredentialTransmissionScoping`,
+  `ApplicationConfigurationHardening`. INVALID (do not use): `MandatoryAccessControl`, `StrongCryptography`.
+- **check_links.py counts a connection-reset as FAIL, not WARN.** `https://frida.re/` resets the
+  checker's connection (bot-block) though it's live in a browser, so it catalogs as
+  `https://github.com/frida/frida` instead. If a site resets only the checker, prefer its GitHub repo URL.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-44 resources.
+46 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@
 | [Ultimate Windows Security - Event ID encyclopedia](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/) | L2 | 🟢 free | windows | blue | Look up what any Windows Security event ID means and which fields matter. |
 | [Active Directory Security (adsecurity.org)](https://adsecurity.org/) | L3 | 🟢 free | windows | both | Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening. |
 | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) | L3 | 🟢 free | any | purple | Build coverage heatmaps of techniques you can detect or emulate. |
+| [Hacking the Cloud](https://hackingthe.cloud/) | L3 | 🟢 free | cloud | red | Encyclopedia of cloud (AWS/Azure/GCP) attack techniques, each with a detection note. |
 | [InternalAllTheThings](https://swisskyrepo.github.io/InternalAllTheThings/) · [repo](https://github.com/swisskyrepo/InternalAllTheThings) 📥 | L3 | 🟢 free | both | red | Sister of PayloadsAllTheThings for internal networks, AD, pivoting and C2 concepts. |
 | [ired.team - Red Teaming Tactics and Techniques](https://www.ired.team/) · [repo](https://github.com/mantvydasb/RedTeaming-Tactics-and-Techniques) 📥 | L3 | 🟢 free | windows | red | Lab-style notes on Windows internals, AD abuse, code injection, mapped to ATT&CK. |
 | [JPCERT - Detecting lateral movement (Tool Analysis Result Sheet)](https://jpcertcc.github.io/ToolAnalysisResultSheet/) | L3 | 🟢 free | windows | blue | What each common lateral-movement tool leaves in event logs, registry and filesystem. |
@@ -45,6 +46,7 @@
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
 | [OSSTMM 3 (ISECOM)](https://www.isecom.org/OSSTMM.3.pdf) | L3 | 🟢 free | any | both | Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics. |
 | [OWASP ASVS](https://asvs.owasp.org/) | L3 | 🟢 free | web | blue | Application Security Verification Standard; turns web findings into testable requirements. |
+| [OWASP Mobile Application Security (MAS)](https://mas.owasp.org/) | L3 | 🟢 free | both | both | The MASVS standard and MASTG testing guide for mobile apps. |
 | [Red Team Guide (redteam.guide)](https://redteam.guide/) | L3 | 🟢 free | any | red | Free red team methodology with rules-of-engagement, plan and report templates. |
 | [The Hacker Recipes](https://www.thehacker.recipes/) · [repo](https://github.com/The-Hacker-Recipes/The-Hacker-Recipes) 📥 | L3 | 🟢 free | windows | red | Best structured AD / Kerberos / NTLM attack reference. |
 | [Certified Pre-Owned (SpecterOps ADCS whitepaper)](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf) | L4 | 🟢 free | windows | both | The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes. |

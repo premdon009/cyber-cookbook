@@ -2,20 +2,22 @@
 
 Identity is the new perimeter.
 
-!!! info "Status"
-    The notes in this section are written in phase **P5**. Each one uses the
-    [recipe format](../note-templates/recipe.md).
+!!! success "Status"
+    Written in phase **P5**. Each note uses the [recipe format](../note-templates/recipe.md). Hands-on
+    cloud work uses **accounts you own on the free tier** with a billing alarm; vulnerable labs
+    (CloudGoat, Kubernetes Goat) run isolated and are torn down afterwards. Container attacks stay at
+    concepts and the controls that stop them.
 
-## Planned notes
+## Notes
 
 | Note | Level | Status |
 |---|---|---|
-| Cloud shared-responsibility & IAM basics | L2 | planned |
-| AWS: IAM, S3, CloudTrail, attack & detect | L3 | planned |
-| Azure / Entra ID: identities, roles, sign-in logs | L3 | planned |
-| GCP security essentials | L3 | planned |
-| Docker security: images, sockets, escapes | L3 | planned |
-| Kubernetes security: RBAC, pods, network policies | L4 | planned |
+| [Cloud shared-responsibility & IAM basics](shared-responsibility-iam.md) | L2 | ✅ |
+| [AWS: IAM, S3, CloudTrail — attack & detect](aws-security.md) | L3 | ✅ |
+| [Azure / Entra ID: identities, roles, sign-in logs](azure-entra.md) | L3 | ✅ |
+| [GCP security essentials](gcp-security.md) | L3 | ✅ |
+| [Docker security: images, sockets, escapes](docker-security.md) | L3 | ✅ |
+| [Kubernetes security: RBAC, pods, network policies](kubernetes-security.md) | L4 | ✅ |
 
 ## Main labs for this section
 

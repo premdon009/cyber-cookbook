@@ -2,7 +2,7 @@
 
 # Red team tooling (open source)
 
-34 resources.
+40 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -15,7 +15,9 @@
 | [Metasploit Framework docs](https://docs.metasploit.com/) · [repo](https://github.com/rapid7/metasploit-framework) | L2 | 🟢 free | both | red | Open-source exploitation framework; the docs cover modules, payloads and the database. |
 | [Nuclei](https://docs.projectdiscovery.io/home) · [repo](https://github.com/projectdiscovery/nuclei) | L2 | 🟢 free | both | both | Template-based scanner for known CVEs and misconfigurations; defenders use it to check exposure. |
 | [OWASP Amass](https://github.com/owasp-amass/amass) | L2 | 🟢 free | both | both | Attack-surface mapping and subdomain enumeration; defenders run it on their own domains. |
+| [recon-ng](https://github.com/lanmaster53/recon-ng) | L2 | 🟢 free | web | red | Modular OSINT reconnaissance framework with a metasploit-style workflow. |
 | [SecLists](https://github.com/danielmiessler/SecLists) | L2 | 🟢 free | any | red | The standard wordlists (paths, usernames, passwords, fuzzing payloads); big, so not cloned. |
+| [Sherlock](https://github.com/sherlock-project/sherlock) | L2 | 🟢 free | web | red | Hunts a username across hundreds of social networks for OSINT. |
 | [Shodan](https://www.shodan.io/) | L2 | 🟡 freemium | web | both | Search engine for internet-facing services; the free tier shows what your org exposes. |
 | [SpiderFoot](https://github.com/smicallef/spiderfoot) | L2 | 🟢 free | both | both | Self-hosted OSINT automation with 200+ modules and a web UI. |
 | [sqlmap](https://github.com/sqlmapproject/sqlmap) | L2 | 🟢 free | both | red | Automates SQL injection detection and exploitation; learn the manual way first. |
@@ -28,14 +30,18 @@
 | [GEF (GDB Enhanced Features)](https://github.com/hugsy/gef) | L3 | 🟢 free | linux | red | Single-file GDB extension for exploit development and RE. |
 | [Ghostwriter](https://github.com/GhostManager/Ghostwriter) | L3 | 🔵 self-hosted | any | red | Open-source engagement management and reporting platform by SpecterOps. |
 | [Ligolo-ng](https://github.com/nicocha30/ligolo-ng) | L3 | 🟢 free | both | red | Tunnelling via a TUN interface, so pivoted networks behave like a routed subnet. |
+| [Maltego Community Edition](https://www.maltego.com/) | L3 | 🟡 freemium | web | red | Link-analysis graphing for OSINT; the free CE tier is enough to learn the workflow. |
 | [masscan](https://github.com/robertdavidgraham/masscan) | L3 | 🟢 free | both | red | Very fast asynchronous port scanner for large ranges; pair with Nmap for detail. |
 | [mitm6](https://github.com/dirkjanm/mitm6) | L3 | 🟢 free | linux | red | Abuses default Windows IPv6 (DHCPv6) to become the DNS server; shows why to disable it. |
 | [NetExec](https://www.netexec.wiki/) · [repo](https://github.com/Pennyw0rth/NetExec) | L3 | 🟢 free | linux | red | Successor to CrackMapExec; checks credentials and SMB signing across a network. |
+| [Pacu](https://github.com/RhinoSecurityLabs/pacu) | L3 | 🟢 free | cloud | red | AWS exploitation framework for testing an account you own (lab only). |
 | [pwndbg](https://github.com/pwndbg/pwndbg) | L3 | 🟢 free | linux | red | GDB plugin that shows registers, stack and heap as you step; GEF is the alternative. |
 | [pwntools](https://docs.pwntools.com/en/latest/) · [repo](https://github.com/Gallopsled/pwntools) | L3 | 🟢 free | linux | red | Python CTF framework for talking to binaries, packing addresses and building ROP chains. |
 | [Responder](https://github.com/lgandx/Responder) | L3 | 🟢 free | linux | red | LLMNR/NBT-NS/mDNS poisoner that captures NTLM challenge-responses in a lab network. |
 | [RITA (Real Intelligence Threat Analytics)](https://github.com/activecm/rita) | L3 | 🟢 free | linux | blue | Finds beaconing, long connections and DNS tunnelling in Zeek logs; the C2 counterweight. |
+| [ROADtools](https://github.com/dirkjanm/ROADtools) | L3 | 🟢 free | cloud | red | Framework to enumerate and explore Entra ID (Azure AD) - roles, apps, identities. |
 | [sshuttle](https://github.com/sshuttle/sshuttle) | L3 | 🟢 free | linux | red | A 'poor man's VPN' over plain SSH; no admin rights needed on the pivot host. |
+| [stratus-red-team](https://github.com/DataDog/stratus-red-team) | L3 | 🟢 free | cloud | purple | Self-contained cloud attack techniques mapped to ATT&CK, with built-in cleanup. |
 | [JA4+ fingerprints](https://github.com/FoxIO-LLC/ja4) | L4 | 🟢 free | any | blue | TLS/HTTP/SSH client fingerprints for spotting tools and C2 by how they connect. |
 | [Mythic](https://docs.mythic-c2.net/version-4.0/home) | L4 | 🟢 free | both | red | Modular open-source C2 with a web UI; its docs explain C2 architecture well. |
 | [Sliver](https://sliver.sh/) · [repo](https://github.com/BishopFox/sliver) | L4 | 🟢 free | both | red | Open-source C2 framework; run it in the lab to learn beacons, listeners and what they leave. |

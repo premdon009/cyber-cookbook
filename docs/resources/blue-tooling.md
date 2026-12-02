@@ -2,7 +2,7 @@
 
 # Blue team tooling (open source)
 
-53 resources.
+58 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -43,21 +43,26 @@
 | [oletools](https://github.com/decalage2/oletools) | L3 | 🟢 free | both | blue | Parses Office/OLE files (olevba, oleid, rtfobj) to pull macros and indicators from maldocs statically. |
 | [OpenCTI](https://github.com/OpenCTI-Platform/opencti) | L3 | 🔵 self-hosted | web | blue | Knowledge graph for CTI structured in STIX 2.1; links actors, TTPs, infrastructure and observables. |
 | [Plaso (log2timeline)](https://plaso.readthedocs.io/) · [repo](https://github.com/log2timeline/plaso) | L3 | 🟢 free | any | blue | Builds super-timelines from disk images and logs. |
+| [Prowler](https://github.com/prowler-cloud/prowler) | L3 | 🟢 free | cloud | blue | Security assessment for AWS, Azure, GCP and Kubernetes (CIS and hundreds of checks). |
 | [RegRipper 4.0](https://github.com/keydet89/RegRipper4.0) | L3 | 🟢 free | windows | blue | Plugin-driven Windows registry parser; pulls autoruns, USB history, user and system artefacts fast. |
 | [REMnux](https://remnux.org/) | L3 | 🟢 free | linux | blue | Linux toolkit distro for malware analysis. |
+| [ScoutSuite](https://github.com/nccgroup/ScoutSuite) | L3 | 🟢 free | cloud | blue | Multi-cloud auditing tool that reports risky configuration from the provider APIs. |
 | [Security Onion](https://securityonionsolutions.com/software) · [repo](https://github.com/Security-Onion-Solutions/securityonion) | L3 | 🔵 self-hosted | linux | blue | NSM + SIEM distro (Zeek, Suricata, Elastic) for network-centric monitoring. |
 | [sigma-cli](https://github.com/SigmaHQ/sigma-cli) | L3 | 🟢 free | both | blue | Converts Sigma rules into backend queries (Splunk, Elastic, Microsoft, ...) from the command line. |
 | [The Sleuth Kit](https://www.sleuthkit.org/) | L3 | 🟢 free | any | blue | Disk and filesystem forensics CLI (fls, icat, mactime); Autopsy is its GUI. |
 | [TheHive](https://docs.strangebee.com/thehive/) · [repo](https://github.com/TheHive-Project/TheHive) | L3 | 🔵 self-hosted | web | blue | Case-management and SOAR-style alert handling; pairs with MISP for intel-driven response. |
 | [Timesketch](https://timesketch.org/) · [repo](https://github.com/google/timesketch) | L3 | 🟢 free | both | blue | Collaborative timeline analysis; ingests Plaso output so a team can pivot a super-timeline together. |
+| [Trivy](https://github.com/aquasecurity/trivy) | L3 | 🟢 free | both | blue | Scans container images, filesystems and IaC for CVEs, misconfigs and secrets. |
 | [UAC (Unix-like Artifacts Collector)](https://github.com/tclahr/uac) | L3 | 🟢 free | linux | blue | Live-response triage collector for Linux/Unix; one script, many artifacts. |
 | [Velociraptor](https://docs.velociraptor.app/) · [repo](https://github.com/Velocidex/velociraptor) | L3 | 🔵 self-hosted | both | blue | Endpoint visibility and DFIR collection at scale (VQL). |
 | [Volatility 3](https://volatilityfoundation.org/) · [repo](https://github.com/volatilityfoundation/volatility3) | L3 | 🟢 free | any | blue | Memory forensics framework for Windows, Linux and macOS images. |
 | [YARA](https://virustotal.github.io/yara/) · [repo](https://github.com/VirusTotal/yara) | L3 | 🟢 free | both | blue | Pattern-matching engine for classifying files and memory by rule; the lingua franca of malware triage. |
 | [Zeek](https://zeek.org/) · [repo](https://github.com/zeek/zeek) | L3 | 🔵 self-hosted | linux | blue | Network security monitor that turns traffic into rich logs. |
 | [CAPEv2](https://github.com/kevoreilly/CAPEv2) | L4 | 🔵 self-hosted | both | blue | Self-hosted automated malware sandbox (Cuckoo successor) with config extraction; run only in an isolated analysis network. |
+| [kube-bench](https://github.com/aquasecurity/kube-bench) | L4 | 🟢 free | linux | blue | Checks a Kubernetes cluster against the CIS Kubernetes Benchmark. |
 | [LiME](https://github.com/504ensicsLabs/LiME) | L4 | 🟢 free | linux | blue | Loadable kernel module for Linux memory capture; the classic alternative to AVML. |
 | [MITRE Caldera](https://caldera.mitre.org/) · [repo](https://github.com/apache/caldera) | L4 | 🔵 self-hosted | both | purple | Automated adversary emulation platform. |
 | [pySigma](https://github.com/SigmaHQ/pySigma) | L4 | 🟢 free | both | blue | The library behind sigma-cli; write pipelines and backends to compile Sigma to your own SIEM. |
+| [VECTR](https://github.com/SecurityRiskAdvisors/VECTR) | L4 | 🔵 self-hosted | web | purple | Self-hosted platform for planning purple-team exercises and tracking detection coverage. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

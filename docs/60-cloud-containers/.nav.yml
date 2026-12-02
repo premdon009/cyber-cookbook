@@ -1,0 +1,8 @@
+nav:
+  - index.md
+  - shared-responsibility-iam.md
+  - aws-security.md
+  - azure-entra.md
+  - gcp-security.md
+  - docker-security.md
+  - kubernetes-security.md

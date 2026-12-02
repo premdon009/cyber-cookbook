@@ -1,0 +1,7 @@
+nav:
+  - index.md
+  - exercise-design.md
+  - atomic-red-team.md
+  - caldera.md
+  - attack-navigator-coverage.md
+  - detection-as-code.md

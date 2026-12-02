@@ -433,6 +433,24 @@ resources:
     team: blue
     clone: false
     note: Pastes a raw email header and shows the delivery hops, SPF/DKIM/DMARC results and delays; free phishing-triage helper.
+  - name: Hacking the Cloud
+    url: https://hackingthe.cloud/
+    category: reference
+    level: L3
+    cost: free
+    platform: cloud
+    team: red
+    clone: false
+    note: Encyclopedia of cloud (AWS/Azure/GCP) attack techniques, each with a detection note.
+  - name: OWASP Mobile Application Security (MAS)
+    url: https://mas.owasp.org/
+    category: reference
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: The MASVS standard and MASTG testing guide for mobile apps.
   # ------------------------------------------------------------------ courses
   - name: The Linux Command Line (free book)
     url: https://linuxcommand.org/tlcl.php
@@ -535,6 +553,15 @@ resources:
     team: blue
     clone: false
     note: Short, precise videos on Windows forensic artifacts, memory forensics and DFIR tools.
+  - name: OST2 (Open Security Training 2)
+    url: https://ost2.fyi/
+    category: courses
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Free university-grade courses on architecture, RE, exploitation and vuln research.
   # ------------------------------------------------------------------ awesome
   - name: awesome-pentest
     url: https://github.com/enaqx/awesome-pentest
@@ -1459,6 +1486,51 @@ resources:
     clone: false
     note: Email-analysis workbench; parses headers and artefacts and maps a phish to ATT&CK. Free community tier.
 
+  - name: Prowler
+    url: https://github.com/prowler-cloud/prowler
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: cloud
+    team: blue
+    clone: false
+    note: Security assessment for AWS, Azure, GCP and Kubernetes (CIS and hundreds of checks).
+  - name: ScoutSuite
+    url: https://github.com/nccgroup/ScoutSuite
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: cloud
+    team: blue
+    clone: false
+    note: Multi-cloud auditing tool that reports risky configuration from the provider APIs.
+  - name: Trivy
+    url: https://github.com/aquasecurity/trivy
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Scans container images, filesystems and IaC for CVEs, misconfigs and secrets.
+  - name: kube-bench
+    url: https://github.com/aquasecurity/kube-bench
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Checks a Kubernetes cluster against the CIS Kubernetes Benchmark.
+  - name: VECTR
+    url: https://github.com/SecurityRiskAdvisors/VECTR
+    category: blue-tooling
+    level: L4
+    cost: self-hosted
+    platform: web
+    team: purple
+    clone: false
+    note: Self-hosted platform for planning purple-team exercises and tracking detection coverage.
   # ------------------------------------------------------------- ad-tooling
   - name: BloodHound Community Edition
     url: https://bloodhound.specterops.io/
@@ -1863,6 +1935,60 @@ resources:
     team: red
     clone: false
     note: Open-source engagement management and reporting platform by SpecterOps.
+  - name: Pacu
+    url: https://github.com/RhinoSecurityLabs/pacu
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: cloud
+    team: red
+    clone: false
+    note: AWS exploitation framework for testing an account you own (lab only).
+  - name: stratus-red-team
+    url: https://github.com/DataDog/stratus-red-team
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: cloud
+    team: purple
+    clone: false
+    note: Self-contained cloud attack techniques mapped to ATT&CK, with built-in cleanup.
+  - name: ROADtools
+    url: https://github.com/dirkjanm/ROADtools
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: cloud
+    team: red
+    clone: false
+    note: Framework to enumerate and explore Entra ID (Azure AD) - roles, apps, identities.
+  - name: recon-ng
+    url: https://github.com/lanmaster53/recon-ng
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: web
+    team: red
+    clone: false
+    note: Modular OSINT reconnaissance framework with a metasploit-style workflow.
+  - name: Sherlock
+    url: https://github.com/sherlock-project/sherlock
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: web
+    team: red
+    clone: false
+    note: Hunts a username across hundreds of social networks for OSINT.
+  - name: Maltego Community Edition
+    url: https://www.maltego.com/
+    category: red-tooling
+    level: L3
+    cost: freemium
+    platform: web
+    team: red
+    clone: false
+    note: Link-analysis graphing for OSINT; the free CE tier is enough to learn the workflow.
   # ----------------------------------------------------------------- datasets
   - name: SigmaHQ rules
     url: https://sigmahq.io/
@@ -1993,6 +2119,42 @@ resources:
     clone: false
     note: Free RE101/RE102 workshops.
 
+  - name: MobSF (Mobile Security Framework)
+    url: https://github.com/MobSF/Mobile-Security-Framework-MobSF
+    category: re-exploit
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Automated static and dynamic analysis for Android and iOS apps.
+  - name: apktool
+    url: https://apktool.org/
+    category: re-exploit
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Decodes and rebuilds Android APK resources and smali for analysis.
+  - name: jadx
+    url: https://github.com/skylot/jadx
+    category: re-exploit
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Decompiles Android DEX/APK to readable Java source.
+  - name: Frida
+    url: https://github.com/frida/frida
+    category: re-exploit
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Dynamic instrumentation toolkit for hooking apps at runtime (mobile and desktop).
   # ----------------------------------------------------------------------- ai
   - name: Neural Networks - Zero to Hero (Karpathy)
     url: https://karpathy.ai/zero-to-hero.html

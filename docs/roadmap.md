@@ -91,12 +91,15 @@ flowchart LR
 ## L4: Detection engineer / red-team operator
 
 - **Red:** [C2 concepts](30-red-team/c2-concepts.md), [OPSEC & detection awareness](30-red-team/opsec-detection-awareness.md),
-  [binary exploitation](30-red-team/binary-exploitation-intro.md) and ROP, cloud and Kubernetes attacks.
-- **Blue:** detection-as-code and ATT&CK coverage tracking (building on
+  [binary exploitation](30-red-team/binary-exploitation-intro.md) and [ROP](70-specialties/stack-exploitation-rop.md),
+  [cloud](60-cloud-containers/index.md) and [Kubernetes](60-cloud-containers/kubernetes-security.md) attacks.
+- **Blue:** [detection-as-code](50-purple-team/detection-as-code.md) and
+  [ATT&CK coverage tracking](50-purple-team/attack-navigator-coverage.md) (building on
   [detection engineering](40-blue-team/detection-engineering-sigma.md)), malware analysis —
   [static](40-blue-team/malware-analysis-static.md) and
   [dynamic & sandboxing](40-blue-team/malware-analysis-dynamic.md).
-- **Purple:** [emulate → detect → tune](50-purple-team/index.md) with Atomic Red Team and Caldera.
+- **Purple:** [emulate → detect → tune](50-purple-team/exercise-design.md) with
+  [Atomic Red Team](50-purple-team/atomic-red-team.md) and [Caldera](50-purple-team/caldera.md).
 - **Labs:** Splunk Attack Range, BOTS v3, ROP Emporium, Exploit Education Phoenix, CloudGoat,
   Kubernetes Goat.
 - **Capstone:** a purple-team exercise covering 20 ATT&CK techniques with an ATT&CK Navigator
@@ -104,7 +107,8 @@ flowchart LR
 
 ## L5: Expert
 
-- **Study:** [Specialties](70-specialties/index.md) (RE, heap exploitation, crypto attacks),
+- **Study:** [Specialties](70-specialties/index.md) ([RE with Ghidra](70-specialties/assembly-re-ghidra.md),
+  [heap exploitation](70-specialties/heap-exploitation.md), [crypto attacks](70-specialties/applied-crypto-attacks.md)),
   [case studies](90-case-studies/index.md) written in your own words, the AI security track.
 - **Labs:** how2heap, pwn.college advanced dojos, OST2 deep courses, reproducing CVEs in Vulhub
   and writing the detection for each.
