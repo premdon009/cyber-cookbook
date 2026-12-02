@@ -52,7 +52,9 @@ flowchart LR
 
 ## L2: Junior SOC analyst / junior pentester
 
-- **Red:** methodology, recon/OSINT, scanning, the OWASP Top 10,
+- **Red:** [methodology & scoping](30-red-team/methodology-scoping-roe.md),
+  [recon/OSINT](30-red-team/osint-recon.md), [scanning](30-red-team/scanning-enumeration.md),
+  the [OWASP Top 10](30-red-team/web-owasp-top10.md), [password attacks](30-red-team/password-attacks.md),
   [Linux enumeration](10-linux/enumeration-after-foothold.md) and
   [privesc](10-linux/privilege-escalation.md), [Windows privesc](20-windows/privilege-escalation.md) and
   [persistence](20-windows/persistence.md), [AD fundamentals](20-windows/ad-fundamentals.md).
@@ -65,9 +67,11 @@ flowchart LR
 
 ## L3: AD, web and DFIR practitioner
 
-- **Red:** [Kerberos/NTLM](20-windows/kerberos-ntlm.md), [AD attack paths](20-windows/ad-attacks.md)
-  (BloodHound-style graph thinking), [lateral movement](20-windows/lateral-movement.md), web deep dives,
-  pivoting. Defend the same paths with [AD hardening](20-windows/ad-hardening.md).
+- **Red:** [Kerberos/NTLM](20-windows/kerberos-ntlm.md),
+  [AD attack paths & graph thinking](30-red-team/ad-attack-paths.md) (on top of the
+  [AD attacks](20-windows/ad-attacks.md) techniques), [lateral movement](20-windows/lateral-movement.md),
+  [web deep dives](30-red-team/web-deep-dives.md), [network attacks](30-red-team/network-attacks.md),
+  [pivoting](30-red-team/pivoting-tunnelling.md). Defend the same paths with [AD hardening](20-windows/ad-hardening.md).
 - **Blue:** detection engineering with Sigma, threat hunting, memory & disk forensics,
   Velociraptor, Zeek/Suricata, [Windows forensics artifacts](20-windows/forensics-artifacts.md).
 - **Labs:** [GOAD](lab/ad-lab.md), PortSwigger practitioner labs, Vulhub CVE environments, OTRF
@@ -77,7 +81,8 @@ flowchart LR
 
 ## L4: Detection engineer / red-team operator
 
-- **Red:** C2 concepts, OPSEC, ROP and basic exploit development, cloud and Kubernetes attacks.
+- **Red:** [C2 concepts](30-red-team/c2-concepts.md), [OPSEC & detection awareness](30-red-team/opsec-detection-awareness.md),
+  [binary exploitation](30-red-team/binary-exploitation-intro.md) and ROP, cloud and Kubernetes attacks.
 - **Blue:** detection-as-code, ATT&CK coverage tracking, malware analysis (static and dynamic), threat intel.
 - **Purple:** [emulate → detect → tune](50-purple-team/index.md) with Atomic Red Team and Caldera.
 - **Labs:** Splunk Attack Range, BOTS v3, ROP Emporium, Exploit Education Phoenix, CloudGoat,

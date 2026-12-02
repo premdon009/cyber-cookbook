@@ -1,0 +1,15 @@
+nav:
+  - index.md
+  - methodology-scoping-roe.md
+  - osint-recon.md
+  - scanning-enumeration.md
+  - web-owasp-top10.md
+  - web-deep-dives.md
+  - password-attacks.md
+  - network-attacks.md
+  - ad-attack-paths.md
+  - pivoting-tunnelling.md
+  - binary-exploitation-intro.md
+  - c2-concepts.md
+  - opsec-detection-awareness.md
+  - reporting.md

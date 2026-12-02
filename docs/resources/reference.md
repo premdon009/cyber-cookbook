@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-27 resources.
+41 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -14,24 +14,38 @@
 | [OWASP Top 10](https://owasp.org/projects/top-ten) | L1 | 🟢 free | web | both | The most critical web application risk categories. |
 | [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/) | L1 | 🟢 free | windows | both | Process Explorer, Autoruns, Procmon, Sysmon - essential Windows inspection tools. |
 | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | L2 | 🟢 free | both | blue | Hardening baselines for Linux distros, Windows, cloud; PDFs free after a form. |
+| [Exploit Database & Google Hacking Database](https://www.exploit-db.com/) | L2 | 🟢 free | any | red | Public exploit archive (searchsploit offline) and the GHDB of search-engine dorks. |
+| [FIRST CVSS](https://www.first.org/cvss/) | L2 | 🟢 free | any | both | CVSS v4.0 / v3.1 specification and calculator for rating findings consistently. |
 | [GTFOBins](https://gtfobins.org/) · [repo](https://github.com/GTFOBins/GTFOBins.github.io) | L2 | 🟢 free | linux | both | Unix binaries that can bypass local restrictions (sudo, SUID, capabilities). |
 | [HackTricks](https://hacktricks.wiki/) · [repo](https://github.com/HackTricks-wiki/hacktricks) 📥 | L2 | 🟢 free | both | red | Huge pentest methodology wiki; Linux/Windows privesc, AD, web, services by port. |
+| [Have I Been Pwned - Pwned Passwords](https://haveibeenpwned.com/Passwords) | L2 | 🟢 free | web | blue | Breached-password corpus with a k-anonymity API; block known-breached passwords at set time. |
 | [Infosec_Reference](https://github.com/rmusser01/Infosec_Reference) 📥 | L2 | 🟢 free | any | both | Enormous categorised reference of papers, talks and tools. |
 | [LOLBAS](https://lolbas-project.github.io/) · [repo](https://github.com/LOLBAS-Project/LOLBAS) | L2 | 🟢 free | windows | both | Living-off-the-land Windows binaries, scripts and libraries, with detection notes. |
 | [Microsoft Security Compliance Toolkit & baselines](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) | L2 | 🟢 free | windows | blue | Official GPO security baselines plus Policy Analyzer and LGPO for comparing settings. |
+| [NIST SP 800-115 - Technical Guide to Information Security Testing](https://csrc.nist.gov/pubs/sp/800/115/final) | L2 | 🟢 free | any | both | The classic public methodology for planning, running and reporting a security test. |
+| [NIST SP 800-63B - Authentication guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) | L2 | 🟢 free | any | blue | Modern password rules (length over complexity, breached-password checks, no forced rotation). |
+| [OSINT Framework](https://osintframework.com/) | L2 | 🟢 free | web | red | Clickable tree of OSINT sources by data type (domains, people, images, ...). |
+| [OWASP API Security Top 10](https://api-security.owasp.org/) | L2 | 🟢 free | web | both | The API-specific risk list (BOLA, broken auth, SSRF, ...) with examples and fixes. |
 | [OWASP Web Security Testing Guide](https://owasp.org/projects/web-security-testing-guide) · [repo](https://github.com/OWASP/wstg) 📥 | L2 | 🟢 free | web | red | The standard web app testing methodology. |
 | [PayloadsAllTheThings](https://swisskyrepo.github.io/PayloadsAllTheThings/) · [repo](https://github.com/swisskyrepo/PayloadsAllTheThings) 📥 | L2 | 🟢 free | web | red | Per-vulnerability-class payload and bypass references (web, AD, cloud). |
+| [Public pentesting reports](https://github.com/juliocesarfort/public-pentesting-reports) | L2 | 🟢 free | any | both | Real published pentest and audit reports from many firms; read them before writing your own. |
 | [SANS posters & cheat sheets](https://www.sans.org/posters/) | L2 | 🟢 free | both | blue | Hunt Evil, Windows forensic analysis and other free posters (email sign-in may be asked). |
 | [Security engineering notes (gracenolan)](https://github.com/gracenolan/Notes) 📥 | L2 | 🟢 free | any | both | Compact study guide covering networking, OS, web, detection and IR fundamentals. |
 | [Ultimate Windows Security - Event ID encyclopedia](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/) | L2 | 🟢 free | windows | blue | Look up what any Windows Security event ID means and which fields matter. |
 | [Active Directory Security (adsecurity.org)](https://adsecurity.org/) | L3 | 🟢 free | windows | both | Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening. |
 | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) | L3 | 🟢 free | any | purple | Build coverage heatmaps of techniques you can detect or emulate. |
+| [InternalAllTheThings](https://swisskyrepo.github.io/InternalAllTheThings/) · [repo](https://github.com/swisskyrepo/InternalAllTheThings) 📥 | L3 | 🟢 free | both | red | Sister of PayloadsAllTheThings for internal networks, AD, pivoting and C2 concepts. |
 | [ired.team - Red Teaming Tactics and Techniques](https://www.ired.team/) · [repo](https://github.com/mantvydasb/RedTeaming-Tactics-and-Techniques) 📥 | L3 | 🟢 free | windows | red | Lab-style notes on Windows internals, AD abuse, code injection, mapped to ATT&CK. |
 | [JPCERT - Detecting lateral movement (Tool Analysis Result Sheet)](https://jpcertcc.github.io/ToolAnalysisResultSheet/) | L3 | 🟢 free | windows | blue | What each common lateral-movement tool leaves in event logs, registry and filesystem. |
 | [Microsoft - Privileged access strategy (enterprise access model)](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) | L3 | 🟢 free | windows | blue | Microsoft's successor to the AD tier model: control, management and data planes, PAWs. |
 | [MITRE D3FEND](https://d3fend.mitre.org/) | L3 | 🟢 free | any | blue | Defensive countermeasure knowledge graph mapped against ATT&CK. |
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
+| [OSSTMM 3 (ISECOM)](https://www.isecom.org/OSSTMM.3.pdf) | L3 | 🟢 free | any | both | Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics. |
+| [OWASP ASVS](https://asvs.owasp.org/) | L3 | 🟢 free | web | blue | Application Security Verification Standard; turns web findings into testable requirements. |
+| [Red Team Guide (redteam.guide)](https://redteam.guide/) | L3 | 🟢 free | any | red | Free red team methodology with rules-of-engagement, plan and report templates. |
 | [The Hacker Recipes](https://www.thehacker.recipes/) · [repo](https://github.com/The-Hacker-Recipes/The-Hacker-Recipes) 📥 | L3 | 🟢 free | windows | red | Best structured AD / Kerberos / NTLM attack reference. |
 | [Certified Pre-Owned (SpecterOps ADCS whitepaper)](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf) | L4 | 🟢 free | windows | both | The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes. |
+| [MITRE CTID Adversary Emulation Library](https://github.com/center-for-threat-informed-defense/adversary_emulation_library) | L4 | 🟢 free | both | purple | Full emulation plans of real groups (APT29, FIN6, ...), step by step with ATT&CK IDs. |
+| [TIBER-EU framework (ECB)](https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html) | L4 | 🟢 free | any | both | How regulators run intelligence-led red team tests; good model for scoping and control teams. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

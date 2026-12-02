@@ -22,6 +22,7 @@ categories:
   online-labs: Free online labs & wargames
   self-hosted-labs: Self-hosted vulnerable labs
   blue-tooling: Blue team tooling (open source)
+  red-tooling: Red team tooling (open source)
   ad-tooling: Windows & Active Directory tooling (open source)
   datasets: Logs, datasets & detection content
   re-exploit: Reverse engineering & binary exploitation
@@ -276,6 +277,135 @@ resources:
     team: blue
     clone: false
     note: Official GPO security baselines plus Policy Analyzer and LGPO for comparing settings.
+  - name: NIST SP 800-115 - Technical Guide to Information Security Testing
+    url: https://csrc.nist.gov/pubs/sp/800/115/final
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: The classic public methodology for planning, running and reporting a security test.
+  - name: Red Team Guide (redteam.guide)
+    url: https://redteam.guide/
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: red
+    clone: false
+    note: Free red team methodology with rules-of-engagement, plan and report templates.
+  - name: TIBER-EU framework (ECB)
+    url: https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html
+    category: reference
+    level: L4
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: How regulators run intelligence-led red team tests; good model for scoping and control teams.
+  - name: OSSTMM 3 (ISECOM)
+    url: https://www.isecom.org/OSSTMM.3.pdf
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics.
+  - name: OWASP API Security Top 10
+    url: https://api-security.owasp.org/
+    category: reference
+    level: L2
+    cost: free
+    platform: web
+    team: both
+    clone: false
+    note: The API-specific risk list (BOLA, broken auth, SSRF, ...) with examples and fixes.
+  - name: OWASP ASVS
+    url: https://asvs.owasp.org/
+    category: reference
+    level: L3
+    cost: free
+    platform: web
+    team: blue
+    clone: false
+    note: Application Security Verification Standard; turns web findings into testable requirements.
+  - name: NIST SP 800-63B - Authentication guidelines
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: blue
+    clone: false
+    note: Modern password rules (length over complexity, breached-password checks, no forced rotation).
+  - name: Have I Been Pwned - Pwned Passwords
+    url: https://haveibeenpwned.com/Passwords
+    category: reference
+    level: L2
+    cost: free
+    platform: web
+    team: blue
+    clone: false
+    note: Breached-password corpus with a k-anonymity API; block known-breached passwords at set time.
+  - name: InternalAllTheThings
+    url: https://swisskyrepo.github.io/InternalAllTheThings/
+    repo: https://github.com/swisskyrepo/InternalAllTheThings
+    category: reference
+    level: L3
+    cost: free
+    platform: both
+    team: red
+    clone: true
+    note: Sister of PayloadsAllTheThings for internal networks, AD, pivoting and C2 concepts.
+  - name: OSINT Framework
+    url: https://osintframework.com/
+    category: reference
+    level: L2
+    cost: free
+    platform: web
+    team: red
+    clone: false
+    note: Clickable tree of OSINT sources by data type (domains, people, images, ...).
+  - name: Exploit Database & Google Hacking Database
+    url: https://www.exploit-db.com/
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: red
+    clone: false
+    note: Public exploit archive (searchsploit offline) and the GHDB of search-engine dorks.
+  - name: FIRST CVSS
+    url: https://www.first.org/cvss/
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: CVSS v4.0 / v3.1 specification and calculator for rating findings consistently.
+  - name: Public pentesting reports
+    url: https://github.com/juliocesarfort/public-pentesting-reports
+    repo: https://github.com/juliocesarfort/public-pentesting-reports
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Real published pentest and audit reports from many firms; read them before writing your own.
+  - name: MITRE CTID Adversary Emulation Library
+    url: https://github.com/center-for-threat-informed-defense/adversary_emulation_library
+    repo: https://github.com/center-for-threat-informed-defense/adversary_emulation_library
+    category: reference
+    level: L4
+    cost: free
+    platform: both
+    team: purple
+    clone: false
+    note: Full emulation plans of real groups (APT29, FIN6, ...), step by step with ATT&CK IDs.
   # ------------------------------------------------------------------ courses
   - name: The Linux Command Line (free book)
     url: https://linuxcommand.org/tlcl.php
@@ -1178,6 +1308,319 @@ resources:
     team: blue
     clone: false
     note: Scripts and guide to turn on the Windows audit policy and log sizes that detection needs.
+  # -------------------------------------------------------------- red-tooling
+  - name: Nmap (and the free Nmap book)
+    url: https://nmap.org/book/
+    category: red-tooling
+    level: L1
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: The port scanner; the online book explains every scan type, timing and NSE.
+  - name: masscan
+    url: https://github.com/robertdavidgraham/masscan
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Very fast asynchronous port scanner for large ranges; pair with Nmap for detail.
+  - name: ffuf
+    url: https://github.com/ffuf/ffuf
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Fast web fuzzer for content discovery, virtual hosts and parameters.
+  - name: SecLists
+    url: https://github.com/danielmiessler/SecLists
+    repo: https://github.com/danielmiessler/SecLists
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: any
+    team: red
+    clone: false
+    note: The standard wordlists (paths, usernames, passwords, fuzzing payloads); big, so not cloned.
+  - name: Nuclei
+    url: https://docs.projectdiscovery.io/home
+    repo: https://github.com/projectdiscovery/nuclei
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Template-based scanner for known CVEs and misconfigurations; defenders use it to check exposure.
+  - name: Burp Suite Community Edition
+    url: https://portswigger.net/burp/communitydownload
+    category: red-tooling
+    level: L2
+    cost: freemium
+    platform: both
+    team: red
+    clone: false
+    note: The intercepting proxy used with PortSwigger Academy; the free edition is enough to learn.
+  - name: ZAP (Zed Attack Proxy)
+    url: https://www.zaproxy.org/
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Fully open-source intercepting proxy and DAST scanner; easy to run in CI.
+  - name: sqlmap
+    url: https://github.com/sqlmapproject/sqlmap
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Automates SQL injection detection and exploitation; learn the manual way first.
+  - name: Hashcat (wiki and example hashes)
+    url: https://hashcat.net/wiki/
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: GPU password cracker; the wiki's example-hashes page identifies hash modes.
+  - name: John the Ripper
+    url: https://www.openwall.com/john/
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: CPU cracker with the *2john extractors for archives, keys and documents.
+  - name: THC Hydra
+    url: https://github.com/vanhauser-thc/thc-hydra
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Online password guessing against many protocols; only against your own lab services.
+  - name: Responder
+    url: https://github.com/lgandx/Responder
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: LLMNR/NBT-NS/mDNS poisoner that captures NTLM challenge-responses in a lab network.
+  - name: mitm6
+    url: https://github.com/dirkjanm/mitm6
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Abuses default Windows IPv6 (DHCPv6) to become the DNS server; shows why to disable it.
+  - name: NetExec
+    url: https://www.netexec.wiki/
+    repo: https://github.com/Pennyw0rth/NetExec
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Successor to CrackMapExec; checks credentials and SMB signing across a network.
+  - name: bettercap
+    url: https://www.bettercap.org/
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Network attack framework for ARP/DNS spoofing and recon on a lab LAN.
+  - name: Ligolo-ng
+    url: https://github.com/nicocha30/ligolo-ng
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Tunnelling via a TUN interface, so pivoted networks behave like a routed subnet.
+  - name: Chisel
+    url: https://github.com/jpillora/chisel
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: TCP/UDP tunnels over HTTP with SOCKS5 support; a single binary.
+  - name: sshuttle
+    url: https://github.com/sshuttle/sshuttle
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: "A 'poor man's VPN' over plain SSH; no admin rights needed on the pivot host."
+  - name: Sliver
+    url: https://sliver.sh/
+    repo: https://github.com/BishopFox/sliver
+    category: red-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Open-source C2 framework; run it in the lab to learn beacons, listeners and what they leave.
+  - name: Mythic
+    url: https://docs.mythic-c2.net/version-4.0/home
+    category: red-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Modular open-source C2 with a web UI; its docs explain C2 architecture well.
+  - name: The C2 Matrix
+    url: https://howto.thec2matrix.com/
+    category: red-tooling
+    level: L4
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Compares C2 frameworks by feature; useful for scoping what a lab emulation needs.
+  - name: RITA (Real Intelligence Threat Analytics)
+    url: https://github.com/activecm/rita
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Finds beaconing, long connections and DNS tunnelling in Zeek logs; the C2 counterweight.
+  - name: JA4+ fingerprints
+    url: https://github.com/FoxIO-LLC/ja4
+    category: red-tooling
+    level: L4
+    cost: free
+    platform: any
+    team: blue
+    clone: false
+    note: TLS/HTTP/SSH client fingerprints for spotting tools and C2 by how they connect.
+  - name: Metasploit Framework docs
+    url: https://docs.metasploit.com/
+    repo: https://github.com/rapid7/metasploit-framework
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Open-source exploitation framework; the docs cover modules, payloads and the database.
+  - name: pwntools
+    url: https://docs.pwntools.com/en/latest/
+    repo: https://github.com/Gallopsled/pwntools
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Python CTF framework for talking to binaries, packing addresses and building ROP chains.
+  - name: pwndbg
+    url: https://github.com/pwndbg/pwndbg
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: GDB plugin that shows registers, stack and heap as you step; GEF is the alternative.
+  - name: GEF (GDB Enhanced Features)
+    url: https://github.com/hugsy/gef
+    category: red-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Single-file GDB extension for exploit development and RE.
+  - name: theHarvester
+    url: https://github.com/laramies/theHarvester
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: linux
+    team: red
+    clone: false
+    note: Collects subdomains, hosts and emails for a domain from public sources.
+  - name: OWASP Amass
+    url: https://github.com/owasp-amass/amass
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Attack-surface mapping and subdomain enumeration; defenders run it on their own domains.
+  - name: SpiderFoot
+    url: https://github.com/smicallef/spiderfoot
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Self-hosted OSINT automation with 200+ modules and a web UI.
+  - name: crt.sh certificate search
+    url: https://crt.sh/
+    category: red-tooling
+    level: L2
+    cost: free
+    platform: web
+    team: both
+    clone: false
+    note: Searches Certificate Transparency logs; finds subdomains from issued certificates.
+  - name: Shodan
+    url: https://www.shodan.io/
+    category: red-tooling
+    level: L2
+    cost: freemium
+    platform: web
+    team: both
+    clone: false
+    note: Search engine for internet-facing services; the free tier shows what your org exposes.
+  - name: SysReptor
+    url: https://docs.sysreptor.com/
+    category: red-tooling
+    level: L2
+    cost: freemium
+    platform: any
+    team: red
+    clone: false
+    note: Self-hosted pentest reporting (Markdown to PDF); the free Community edition is enough.
+  - name: Ghostwriter
+    url: https://github.com/GhostManager/Ghostwriter
+    category: red-tooling
+    level: L3
+    cost: self-hosted
+    platform: any
+    team: red
+    clone: false
+    note: Open-source engagement management and reporting platform by SpecterOps.
   # ----------------------------------------------------------------- datasets
   - name: SigmaHQ rules
     url: https://sigmahq.io/

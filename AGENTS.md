@@ -13,8 +13,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P0 | Scaffold, catalog, roadmap, home lab, templates, CI | ✅ 2026-11-17 |
 | P1 | `docs/00-foundations/` + `docs/10-linux/` (+ searching & locating note) | ✅ 2026-11-30 |
 | P2 | `docs/20-windows/` (incl. Active Directory) | ✅ 2026-12-02 |
-| P3 | `docs/30-red-team/` | ⏳ next |
-| P4 | `docs/40-blue-team/` | ⏳ |
+| P3 | `docs/30-red-team/` | ✅ 2026-12-02 |
+| P4 | `docs/40-blue-team/` | ⏳ next |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ⏳ |
 | P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ⏳ |
 | P7 | `docs/90-case-studies/` (+ web research for 2025–26 incidents) | ⏳ |
@@ -68,5 +68,13 @@ with `gh run list`.
   More seen in P2: T1070.001 → T1685.005, T1562.002 → T1685.001, T1574.002 → merged into T1574.001.
   Helper: `~/cyber-cookbook-data/scratch/tools/attack_check.sh T1558.003 …` (or IDs on stdin)
   prints `OK` or `REDIRECT->newID` for each.
+  P3 added no new renames: all 41 cited IDs checked OK.
+- **P3 added a `red-tooling` catalog category** (scanners, web proxies, crackers, relay/poisoning,
+  tunnelling, C2 + its detection, OSINT, reporting). The red-team guardrails in content rule 2 held:
+  C2 and binary exploitation stay at concepts, architecture and detection only — no implant config,
+  no product-evasion, no working exploits. Keep offensive notes framed defender-first (explain why
+  each control works, keep hands-on steps lab-scoped), which is also how the recipe template reads.
+- **OWASP Top 10:2025 is the current release** (list at https://top10.owasp.org/2025; `owasp.org/Top10/2025/`
+  308-redirects to it). A03 is now *Software Supply Chain Failures*; use 2025 names in later phases.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.
