@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-41 resources.
+44 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | L2 | 🟢 free | both | blue | Hardening baselines for Linux distros, Windows, cloud; PDFs free after a form. |
 | [Exploit Database & Google Hacking Database](https://www.exploit-db.com/) | L2 | 🟢 free | any | red | Public exploit archive (searchsploit offline) and the GHDB of search-engine dorks. |
 | [FIRST CVSS](https://www.first.org/cvss/) | L2 | 🟢 free | any | both | CVSS v4.0 / v3.1 specification and calculator for rating findings consistently. |
+| [Google Admin Toolbox Messageheader](https://toolbox.googleapps.com/apps/messageheader/) | L2 | 🟢 free | web | blue | Pastes a raw email header and shows the delivery hops, SPF/DKIM/DMARC results and delays; free phishing-triage helper. |
 | [GTFOBins](https://gtfobins.org/) · [repo](https://github.com/GTFOBins/GTFOBins.github.io) | L2 | 🟢 free | linux | both | Unix binaries that can bypass local restrictions (sudo, SUID, capabilities). |
 | [HackTricks](https://hacktricks.wiki/) · [repo](https://github.com/HackTricks-wiki/hacktricks) 📥 | L2 | 🟢 free | both | red | Huge pentest methodology wiki; Linux/Windows privesc, AD, web, services by port. |
 | [Have I Been Pwned - Pwned Passwords](https://haveibeenpwned.com/Passwords) | L2 | 🟢 free | web | blue | Breached-password corpus with a k-anonymity API; block known-breached passwords at set time. |
@@ -23,6 +24,7 @@
 | [LOLBAS](https://lolbas-project.github.io/) · [repo](https://github.com/LOLBAS-Project/LOLBAS) | L2 | 🟢 free | windows | both | Living-off-the-land Windows binaries, scripts and libraries, with detection notes. |
 | [Microsoft Security Compliance Toolkit & baselines](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) | L2 | 🟢 free | windows | blue | Official GPO security baselines plus Policy Analyzer and LGPO for comparing settings. |
 | [NIST SP 800-115 - Technical Guide to Information Security Testing](https://csrc.nist.gov/pubs/sp/800/115/final) | L2 | 🟢 free | any | both | The classic public methodology for planning, running and reporting a security test. |
+| [NIST SP 800-61r2 Computer Security Incident Handling Guide](https://csrc.nist.gov/pubs/sp/800/61/r2/final) | L2 | 🟢 free | any | blue | The incident-response lifecycle (prepare, detect/analyse, contain/eradicate/recover, post-incident) most IR playbooks are built on. |
 | [NIST SP 800-63B - Authentication guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) | L2 | 🟢 free | any | blue | Modern password rules (length over complexity, breached-password checks, no forced rotation). |
 | [OSINT Framework](https://osintframework.com/) | L2 | 🟢 free | web | red | Clickable tree of OSINT sources by data type (domains, people, images, ...). |
 | [OWASP API Security Top 10](https://api-security.owasp.org/) | L2 | 🟢 free | web | both | The API-specific risk list (BOLA, broken auth, SSRF, ...) with examples and fixes. |
@@ -38,6 +40,7 @@
 | [ired.team - Red Teaming Tactics and Techniques](https://www.ired.team/) · [repo](https://github.com/mantvydasb/RedTeaming-Tactics-and-Techniques) 📥 | L3 | 🟢 free | windows | red | Lab-style notes on Windows internals, AD abuse, code injection, mapped to ATT&CK. |
 | [JPCERT - Detecting lateral movement (Tool Analysis Result Sheet)](https://jpcertcc.github.io/ToolAnalysisResultSheet/) | L3 | 🟢 free | windows | blue | What each common lateral-movement tool leaves in event logs, registry and filesystem. |
 | [Microsoft - Privileged access strategy (enterprise access model)](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) | L3 | 🟢 free | windows | blue | Microsoft's successor to the AD tier model: control, management and data planes, PAWs. |
+| [MITRE Cyber Analytics Repository (CAR)](https://car.mitre.org/) | L3 | 🟢 free | both | blue | Analytics mapped to ATT&CK with pseudocode and Sigma/EQL; a starting library for detection engineering. |
 | [MITRE D3FEND](https://d3fend.mitre.org/) | L3 | 🟢 free | any | blue | Defensive countermeasure knowledge graph mapped against ATT&CK. |
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
 | [OSSTMM 3 (ISECOM)](https://www.isecom.org/OSSTMM.3.pdf) | L3 | 🟢 free | any | both | Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics. |

@@ -406,6 +406,33 @@ resources:
     team: purple
     clone: false
     note: Full emulation plans of real groups (APT29, FIN6, ...), step by step with ATT&CK IDs.
+  - name: NIST SP 800-61r2 Computer Security Incident Handling Guide
+    url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    category: reference
+    level: L2
+    cost: free
+    platform: any
+    team: blue
+    clone: false
+    note: The incident-response lifecycle (prepare, detect/analyse, contain/eradicate/recover, post-incident) most IR playbooks are built on.
+  - name: MITRE Cyber Analytics Repository (CAR)
+    url: https://car.mitre.org/
+    category: reference
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Analytics mapped to ATT&CK with pseudocode and Sigma/EQL; a starting library for detection engineering.
+  - name: Google Admin Toolbox Messageheader
+    url: https://toolbox.googleapps.com/apps/messageheader/
+    category: reference
+    level: L2
+    cost: free
+    platform: web
+    team: blue
+    clone: false
+    note: Pastes a raw email header and shows the delivery hops, SPF/DKIM/DMARC results and delays; free phishing-triage helper.
   # ------------------------------------------------------------------ courses
   - name: The Linux Command Line (free book)
     url: https://linuxcommand.org/tlcl.php
@@ -1216,6 +1243,221 @@ resources:
     team: blue
     clone: false
     note: Audits SSH server and client config (algorithms, keys, known weaknesses).
+  - name: YARA
+    url: https://virustotal.github.io/yara/
+    repo: https://github.com/VirusTotal/yara
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Pattern-matching engine for classifying files and memory by rule; the lingua franca of malware triage.
+  - name: capa
+    url: https://github.com/mandiant/capa
+    repo: https://github.com/mandiant/capa
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Identifies capabilities in executables and maps them to ATT&CK/MBC without running the sample.
+  - name: oletools
+    url: https://github.com/decalage2/oletools
+    repo: https://github.com/decalage2/oletools
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Parses Office/OLE files (olevba, oleid, rtfobj) to pull macros and indicators from maldocs statically.
+  - name: Didier Stevens Suite
+    url: https://github.com/DidierStevens/DidierStevensSuite
+    repo: https://github.com/DidierStevens/DidierStevensSuite
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: pdf-parser, pdfid, oledump and more for dissecting malicious PDFs and documents by hand.
+  - name: CyberChef
+    url: https://gchq.github.io/CyberChef/
+    repo: https://github.com/gchq/CyberChef
+    category: blue-tooling
+    level: L2
+    cost: free
+    platform: web
+    team: both
+    clone: true
+    note: "The analyst's Swiss-army knife: decode, deobfuscate, decrypt and extract in a drag-and-drop recipe; runs fully offline."
+  - name: Autopsy
+    url: https://www.autopsy.com/
+    repo: https://github.com/sleuthkit/autopsy
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: GUI disk-forensics platform over The Sleuth Kit; timelines, keyword search, file carving, web/registry artefacts.
+  - name: Timesketch
+    url: https://timesketch.org/
+    repo: https://github.com/google/timesketch
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Collaborative timeline analysis; ingests Plaso output so a team can pivot a super-timeline together.
+  - name: RegRipper 4.0
+    url: https://github.com/keydet89/RegRipper4.0
+    repo: https://github.com/keydet89/RegRipper4.0
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: windows
+    team: blue
+    clone: false
+    note: Plugin-driven Windows registry parser; pulls autoruns, USB history, user and system artefacts fast.
+  - name: Arkime
+    url: https://arkime.com/
+    repo: https://github.com/arkime/arkime
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: linux
+    team: blue
+    clone: false
+    note: Full-packet-capture indexing and search at scale; sits alongside Zeek/Suricata for NSM.
+  - name: NetworkMiner
+    url: https://www.netresec.com/?page=NetworkMiner
+    category: blue-tooling
+    level: L2
+    cost: freemium
+    platform: windows
+    team: blue
+    clone: false
+    note: PCAP carver that extracts files, credentials, hosts and sessions; free edition is enough for lab analysis.
+  - name: MISP
+    url: https://www.misp-project.org/
+    repo: https://github.com/MISP/MISP
+    category: blue-tooling
+    level: L3
+    cost: self-hosted
+    platform: web
+    team: blue
+    clone: false
+    note: Threat-intelligence sharing platform; store, correlate and export IOCs as feeds for your detections.
+  - name: OpenCTI
+    url: https://github.com/OpenCTI-Platform/opencti
+    repo: https://github.com/OpenCTI-Platform/opencti
+    category: blue-tooling
+    level: L3
+    cost: self-hosted
+    platform: web
+    team: blue
+    clone: false
+    note: Knowledge graph for CTI structured in STIX 2.1; links actors, TTPs, infrastructure and observables.
+  - name: DFIR-IRIS
+    url: https://www.dfir-iris.org/
+    repo: https://github.com/dfir-iris/iris-web
+    category: blue-tooling
+    level: L3
+    cost: self-hosted
+    platform: web
+    team: blue
+    clone: false
+    note: Collaborative incident-response case-management platform; track evidence, timelines and tasks across a team.
+  - name: TheHive
+    url: https://docs.strangebee.com/thehive/
+    repo: https://github.com/TheHive-Project/TheHive
+    category: blue-tooling
+    level: L3
+    cost: self-hosted
+    platform: web
+    team: blue
+    clone: false
+    note: Case-management and SOAR-style alert handling; pairs with MISP for intel-driven response.
+  - name: Loki
+    url: https://github.com/Neo23x0/Loki
+    repo: https://github.com/Neo23x0/Loki
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Simple IOC and YARA scanner for compromise assessment on a single host.
+  - name: CAPEv2
+    url: https://github.com/kevoreilly/CAPEv2
+    repo: https://github.com/kevoreilly/CAPEv2
+    category: blue-tooling
+    level: L4
+    cost: self-hosted
+    platform: both
+    team: blue
+    clone: false
+    note: Self-hosted automated malware sandbox (Cuckoo successor) with config extraction; run only in an isolated analysis network.
+  - name: sigma-cli
+    url: https://github.com/SigmaHQ/sigma-cli
+    repo: https://github.com/SigmaHQ/sigma-cli
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Converts Sigma rules into backend queries (Splunk, Elastic, Microsoft, ...) from the command line.
+  - name: pySigma
+    url: https://github.com/SigmaHQ/pySigma
+    repo: https://github.com/SigmaHQ/pySigma
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: The library behind sigma-cli; write pipelines and backends to compile Sigma to your own SIEM.
+  - name: VirusTotal
+    url: https://www.virustotal.com/gui/
+    category: blue-tooling
+    level: L2
+    cost: freemium
+    platform: web
+    team: blue
+    clone: false
+    note: Multi-engine file/URL reputation and relationships; free tier for lookups. Never upload confidential or sample-with-secrets files.
+  - name: Hybrid Analysis
+    url: https://hybrid-analysis.com/
+    category: blue-tooling
+    level: L3
+    cost: freemium
+    platform: web
+    team: blue
+    clone: false
+    note: Free online sandbox (Falcon Sandbox) with behavioural reports; submissions are shared with the community.
+  - name: urlscan.io
+    url: https://urlscan.io/
+    category: blue-tooling
+    level: L2
+    cost: freemium
+    platform: web
+    team: blue
+    clone: false
+    note: Loads a URL in a sandboxed browser and reports DOM, requests, screenshots; keep scans private to avoid tipping off operators.
+  - name: PhishTool
+    url: https://www.phishtool.com/
+    category: blue-tooling
+    level: L2
+    cost: freemium
+    platform: web
+    team: blue
+    clone: false
+    note: Email-analysis workbench; parses headers and artefacts and maps a phish to ATT&CK. Free community tier.
 
   # ------------------------------------------------------------- ad-tooling
   - name: BloodHound Community Edition
@@ -1681,6 +1923,24 @@ resources:
     team: blue
     clone: false
     note: Known vulnerable / malicious Windows drivers with detections.
+  - name: MalwareBazaar
+    url: https://bazaar.abuse.ch/
+    category: datasets
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: abuse.ch repository of live malware samples and IOCs. Download only into an isolated analysis lab, never a normal workstation.
+  - name: URLhaus
+    url: https://urlhaus.abuse.ch/
+    category: datasets
+    level: L2
+    cost: free
+    platform: web
+    team: blue
+    clone: false
+    note: abuse.ch feed of malware-distribution URLs with payload hashes; good IOC source for detections and phishing triage.
 
   # --------------------------------------------------------------- re-exploit
   - name: Ghidra

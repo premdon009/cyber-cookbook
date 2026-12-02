@@ -2,7 +2,7 @@
 
 # Blue team tooling (open source)
 
-31 resources.
+53 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -10,32 +10,54 @@
 | [Kali Linux](https://www.kali.org/) | L1 | 🟢 free | linux | red | The attacker VM for the home lab (tools pre-installed). |
 | [Lynis](https://cisofy.com/lynis/) · [repo](https://github.com/CISOfy/lynis) | L1 | 🟢 free | linux | blue | Linux security audit and hardening scanner. |
 | [ssh-audit](https://github.com/jtesta/ssh-audit) | L1 | 🟢 free | linux | blue | Audits SSH server and client config (algorithms, keys, known weaknesses). |
+| [CyberChef](https://gchq.github.io/CyberChef/) · [repo](https://github.com/gchq/CyberChef) 📥 | L2 | 🟢 free | web | both | The analyst's Swiss-army knife: decode, deobfuscate, decrypt and extract in a drag-and-drop recipe; runs fully offline. |
 | [docker-bench-security](https://github.com/docker/docker-bench-security) | L2 | 🟢 free | linux | blue | Checks a Docker host against the CIS Docker Benchmark. |
 | [Elastic Stack](https://www.elastic.co/docs) | L2 | 🔵 self-hosted | any | blue | Elasticsearch + Kibana; free self-managed tier includes the detection engine. |
+| [NetworkMiner](https://www.netresec.com/?page=NetworkMiner) | L2 | 🟡 freemium | windows | blue | PCAP carver that extracts files, credentials, hosts and sessions; free edition is enough for lab analysis. |
 | [OpenSCAP](https://www.open-scap.org/) | L2 | 🟢 free | linux | blue | Scans a host against SCAP profiles (CIS, STIG) and can generate remediation scripts. |
+| [PhishTool](https://www.phishtool.com/) | L2 | 🟡 freemium | web | blue | Email-analysis workbench; parses headers and artefacts and maps a phish to ATT&CK. Free community tier. |
 | [SCAP Security Guide (ComplianceAsCode)](https://github.com/ComplianceAsCode/content) | L2 | 🟢 free | linux | blue | The hardening profiles OpenSCAP uses, with Ansible/Bash fixes for each rule. |
 | [Splunk Free](https://www.splunk.com/en_us/download/splunk-enterprise.html) | L2 | 🟡 freemium | any | blue | Splunk Enterprise trial converts to Free (500 MB/day); needed for BOTS datasets. |
 | [Suricata](https://suricata.io/) · [repo](https://github.com/OISF/suricata) | L2 | 🔵 self-hosted | linux | blue | IDS/IPS with signature rules and protocol logging. |
 | [SwiftOnSecurity sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config) | L2 | 🟢 free | windows | blue | Well-commented starter Sysmon config. |
 | [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) | L2 | 🟢 free | windows | blue | Rich Windows process / network / file telemetry (also Sysmon for Linux). |
 | [sysmon-modular](https://github.com/olafhartong/sysmon-modular) 📥 | L2 | 🟢 free | windows | blue | ATT&CK-mapped modular Sysmon configuration. |
+| [urlscan.io](https://urlscan.io/) | L2 | 🟡 freemium | web | blue | Loads a URL in a sandboxed browser and reports DOM, requests, screenshots; keep scans private to avoid tipping off operators. |
+| [VirusTotal](https://www.virustotal.com/gui/) | L2 | 🟡 freemium | web | blue | Multi-engine file/URL reputation and relationships; free tier for lookups. Never upload confidential or sample-with-secrets files. |
 | [Wazuh](https://wazuh.com/) · [repo](https://github.com/wazuh/wazuh) | L2 | 🔵 self-hosted | both | blue | Open source SIEM/XDR - agents for Linux and Windows, FIM, rules. Home-lab SIEM pick. |
+| [Arkime](https://arkime.com/) · [repo](https://github.com/arkime/arkime) | L3 | 🟢 free | linux | blue | Full-packet-capture indexing and search at scale; sits alongside Zeek/Suricata for NSM. |
 | [Atomic Red Team](https://www.atomicredteam.io/) · [repo](https://github.com/redcanaryco/atomic-red-team) 📥 | L3 | 🟢 free | both | purple | Small ATT&CK-mapped tests to validate detections. |
+| [Autopsy](https://www.autopsy.com/) · [repo](https://github.com/sleuthkit/autopsy) | L3 | 🟢 free | windows | blue | GUI disk-forensics platform over The Sleuth Kit; timelines, keyword search, file carving, web/registry artefacts. |
 | [AVML](https://github.com/microsoft/avml) | L3 | 🟢 free | linux | blue | Linux memory acquisition without a kernel module; pair with Volatility 3. |
+| [capa](https://github.com/mandiant/capa) | L3 | 🟢 free | both | blue | Identifies capabilities in executables and maps them to ATT&CK/MBC without running the sample. |
 | [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | L3 | 🟢 free | windows | blue | Fast hunting over EVTX with Sigma rules. |
+| [DFIR-IRIS](https://www.dfir-iris.org/) · [repo](https://github.com/dfir-iris/iris-web) | L3 | 🔵 self-hosted | web | blue | Collaborative incident-response case-management platform; track evidence, timelines and tasks across a team. |
+| [Didier Stevens Suite](https://github.com/DidierStevens/DidierStevensSuite) | L3 | 🟢 free | both | blue | pdf-parser, pdfid, oledump and more for dissecting malicious PDFs and documents by hand. |
 | [Eric Zimmerman's tools](https://ericzimmerman.github.io/) | L3 | 🟢 free | windows | blue | Windows forensic artifact parsers (MFT, registry, prefetch, event logs). |
 | [Falco](https://falco.org/) · [repo](https://github.com/falcosecurity/falco) | L3 | 🟢 free | linux | blue | Runtime threat detection for Linux hosts, containers and Kubernetes (syscall rules). |
 | [FLARE-VM](https://github.com/mandiant/flare-vm) | L3 | 🟢 free | windows | blue | Windows malware analysis VM installer. |
 | [Hayabusa](https://github.com/Yamato-Security/hayabusa) | L3 | 🟢 free | windows | blue | Windows event log fast forensics timeline generator using Sigma. |
+| [Hybrid Analysis](https://hybrid-analysis.com/) | L3 | 🟡 freemium | web | blue | Free online sandbox (Falcon Sandbox) with behavioural reports; submissions are shared with the community. |
+| [Loki](https://github.com/Neo23x0/Loki) | L3 | 🟢 free | both | blue | Simple IOC and YARA scanner for compromise assessment on a single host. |
+| [MISP](https://www.misp-project.org/) · [repo](https://github.com/MISP/MISP) | L3 | 🔵 self-hosted | web | blue | Threat-intelligence sharing platform; store, correlate and export IOCs as feeds for your detections. |
+| [oletools](https://github.com/decalage2/oletools) | L3 | 🟢 free | both | blue | Parses Office/OLE files (olevba, oleid, rtfobj) to pull macros and indicators from maldocs statically. |
+| [OpenCTI](https://github.com/OpenCTI-Platform/opencti) | L3 | 🔵 self-hosted | web | blue | Knowledge graph for CTI structured in STIX 2.1; links actors, TTPs, infrastructure and observables. |
 | [Plaso (log2timeline)](https://plaso.readthedocs.io/) · [repo](https://github.com/log2timeline/plaso) | L3 | 🟢 free | any | blue | Builds super-timelines from disk images and logs. |
+| [RegRipper 4.0](https://github.com/keydet89/RegRipper4.0) | L3 | 🟢 free | windows | blue | Plugin-driven Windows registry parser; pulls autoruns, USB history, user and system artefacts fast. |
 | [REMnux](https://remnux.org/) | L3 | 🟢 free | linux | blue | Linux toolkit distro for malware analysis. |
 | [Security Onion](https://securityonionsolutions.com/software) · [repo](https://github.com/Security-Onion-Solutions/securityonion) | L3 | 🔵 self-hosted | linux | blue | NSM + SIEM distro (Zeek, Suricata, Elastic) for network-centric monitoring. |
+| [sigma-cli](https://github.com/SigmaHQ/sigma-cli) | L3 | 🟢 free | both | blue | Converts Sigma rules into backend queries (Splunk, Elastic, Microsoft, ...) from the command line. |
 | [The Sleuth Kit](https://www.sleuthkit.org/) | L3 | 🟢 free | any | blue | Disk and filesystem forensics CLI (fls, icat, mactime); Autopsy is its GUI. |
+| [TheHive](https://docs.strangebee.com/thehive/) · [repo](https://github.com/TheHive-Project/TheHive) | L3 | 🔵 self-hosted | web | blue | Case-management and SOAR-style alert handling; pairs with MISP for intel-driven response. |
+| [Timesketch](https://timesketch.org/) · [repo](https://github.com/google/timesketch) | L3 | 🟢 free | both | blue | Collaborative timeline analysis; ingests Plaso output so a team can pivot a super-timeline together. |
 | [UAC (Unix-like Artifacts Collector)](https://github.com/tclahr/uac) | L3 | 🟢 free | linux | blue | Live-response triage collector for Linux/Unix; one script, many artifacts. |
 | [Velociraptor](https://docs.velociraptor.app/) · [repo](https://github.com/Velocidex/velociraptor) | L3 | 🔵 self-hosted | both | blue | Endpoint visibility and DFIR collection at scale (VQL). |
 | [Volatility 3](https://volatilityfoundation.org/) · [repo](https://github.com/volatilityfoundation/volatility3) | L3 | 🟢 free | any | blue | Memory forensics framework for Windows, Linux and macOS images. |
+| [YARA](https://virustotal.github.io/yara/) · [repo](https://github.com/VirusTotal/yara) | L3 | 🟢 free | both | blue | Pattern-matching engine for classifying files and memory by rule; the lingua franca of malware triage. |
 | [Zeek](https://zeek.org/) · [repo](https://github.com/zeek/zeek) | L3 | 🔵 self-hosted | linux | blue | Network security monitor that turns traffic into rich logs. |
+| [CAPEv2](https://github.com/kevoreilly/CAPEv2) | L4 | 🔵 self-hosted | both | blue | Self-hosted automated malware sandbox (Cuckoo successor) with config extraction; run only in an isolated analysis network. |
 | [LiME](https://github.com/504ensicsLabs/LiME) | L4 | 🟢 free | linux | blue | Loadable kernel module for Linux memory capture; the classic alternative to AVML. |
 | [MITRE Caldera](https://caldera.mitre.org/) · [repo](https://github.com/apache/caldera) | L4 | 🔵 self-hosted | both | purple | Automated adversary emulation platform. |
+| [pySigma](https://github.com/SigmaHQ/pySigma) | L4 | 🟢 free | both | blue | The library behind sigma-cli; write pipelines and backends to compile Sigma to your own SIEM. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

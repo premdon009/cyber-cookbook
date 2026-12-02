@@ -2,28 +2,30 @@
 
 Detect, respond and recover.
 
-!!! info "Status"
-    The notes in this section are written in phase **P4**. Each one uses the
-    [recipe format](../note-templates/recipe.md).
+!!! success "Status"
+    Written in phase **P4**. Each note uses the [recipe format](../note-templates/recipe.md), so
+    every detection is paired with the technique it catches and the artifacts it reads. The malware
+    notes stay at triage, detection and safe handling — this cookbook ships **no samples and no
+    acquisition or detonation steps**, and every sample source carries an isolated-lab warning.
 
-## Planned notes
+## Notes
 
 | Note | Level | Status |
 |---|---|---|
-| SOC workflow & alert triage | L2 | planned |
-| Log sources & what each one sees | L2 | planned |
-| SIEM: Wazuh, Elastic, Splunk Free | L2 | planned |
-| Detection engineering with Sigma | L3 | planned |
-| Threat hunting with hypotheses | L3 | planned |
-| Incident response lifecycle & playbooks | L2 | planned |
-| Disk forensics & timelines | L3 | planned |
-| Memory forensics with Volatility 3 | L3 | planned |
-| Endpoint visibility with Velociraptor | L3 | planned |
-| Network security monitoring: Zeek & Suricata | L3 | planned |
-| Malware analysis: static | L3 | planned |
-| Malware analysis: dynamic & sandboxing | L4 | planned |
-| Threat intelligence: CTI, IOCs vs TTPs | L3 | planned |
-| Email & phishing analysis | L2 | planned |
+| [SOC workflow & alert triage](soc-workflow-triage.md) | L2 | ✅ |
+| [Log sources & what each one sees](log-sources.md) | L2 | ✅ |
+| [SIEM: Wazuh, Elastic, Splunk Free](siem-wazuh-elastic-splunk.md) | L2 | ✅ |
+| [Detection engineering with Sigma](detection-engineering-sigma.md) | L3 | ✅ |
+| [Threat hunting with hypotheses](threat-hunting.md) | L3 | ✅ |
+| [Incident response lifecycle & playbooks](incident-response-lifecycle.md) | L2 | ✅ |
+| [Disk forensics & timelines](disk-forensics-timelines.md) | L3 | ✅ |
+| [Memory forensics with Volatility 3](memory-forensics-volatility.md) | L3 | ✅ |
+| [Endpoint visibility with Velociraptor](endpoint-visibility-velociraptor.md) | L3 | ✅ |
+| [Network security monitoring: Zeek & Suricata](nsm-zeek-suricata.md) | L3 | ✅ |
+| [Malware analysis: static](malware-analysis-static.md) | L3 | ✅ |
+| [Malware analysis: dynamic & sandboxing](malware-analysis-dynamic.md) | L4 | ✅ |
+| [Threat intelligence: CTI, IOCs vs TTPs](threat-intelligence.md) | L3 | ✅ |
+| [Email & phishing analysis](email-phishing-analysis.md) | L2 | ✅ |
 
 ## Main labs for this section
 

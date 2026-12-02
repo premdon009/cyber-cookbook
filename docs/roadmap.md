@@ -58,7 +58,11 @@ flowchart LR
   [Linux enumeration](10-linux/enumeration-after-foothold.md) and
   [privesc](10-linux/privilege-escalation.md), [Windows privesc](20-windows/privilege-escalation.md) and
   [persistence](20-windows/persistence.md), [AD fundamentals](20-windows/ad-fundamentals.md).
-- **Blue:** SOC workflow, deploy Wazuh, [Sysmon](20-windows/sysmon.md), the alert triage process ([Blue team](40-blue-team/index.md)),
+- **Blue:** the [SOC workflow & alert triage](40-blue-team/soc-workflow-triage.md),
+  [log sources](40-blue-team/log-sources.md), a [SIEM](40-blue-team/siem-wazuh-elastic-splunk.md)
+  (Wazuh/Elastic/Splunk) with [Sysmon](20-windows/sysmon.md), the
+  [incident response lifecycle](40-blue-team/incident-response-lifecycle.md),
+  [email & phishing analysis](40-blue-team/email-phishing-analysis.md), and
   [Linux hardening with CIS & Lynis](10-linux/hardening-cis-lynis.md).
 - **Labs:** DVWA, Juice Shop, Metasploitable 3, VulnHub easy boxes, HTB Starting Point 🟡,
   Blue Team Labs Online free challenges 🟡, LetsDefend free 🟡.
@@ -72,8 +76,13 @@ flowchart LR
   [AD attacks](20-windows/ad-attacks.md) techniques), [lateral movement](20-windows/lateral-movement.md),
   [web deep dives](30-red-team/web-deep-dives.md), [network attacks](30-red-team/network-attacks.md),
   [pivoting](30-red-team/pivoting-tunnelling.md). Defend the same paths with [AD hardening](20-windows/ad-hardening.md).
-- **Blue:** detection engineering with Sigma, threat hunting, memory & disk forensics,
-  Velociraptor, Zeek/Suricata, [Windows forensics artifacts](20-windows/forensics-artifacts.md).
+- **Blue:** [detection engineering with Sigma](40-blue-team/detection-engineering-sigma.md),
+  [threat hunting](40-blue-team/threat-hunting.md), [disk](40-blue-team/disk-forensics-timelines.md)
+  & [memory forensics](40-blue-team/memory-forensics-volatility.md),
+  [Velociraptor](40-blue-team/endpoint-visibility-velociraptor.md),
+  [Zeek/Suricata NSM](40-blue-team/nsm-zeek-suricata.md),
+  [threat intelligence](40-blue-team/threat-intelligence.md), and
+  [Windows forensics artifacts](20-windows/forensics-artifacts.md).
 - **Labs:** [GOAD](lab/ad-lab.md), PortSwigger practitioner labs, Vulhub CVE environments, OTRF
   Security-Datasets, EVTX-ATTACK-SAMPLES, CyberDefenders free labs 🟡, flAWS 1 & 2.
 - **Capstone:** take GOAD from a low-privilege user to Domain Admin, then write a Sigma rule for
@@ -83,7 +92,10 @@ flowchart LR
 
 - **Red:** [C2 concepts](30-red-team/c2-concepts.md), [OPSEC & detection awareness](30-red-team/opsec-detection-awareness.md),
   [binary exploitation](30-red-team/binary-exploitation-intro.md) and ROP, cloud and Kubernetes attacks.
-- **Blue:** detection-as-code, ATT&CK coverage tracking, malware analysis (static and dynamic), threat intel.
+- **Blue:** detection-as-code and ATT&CK coverage tracking (building on
+  [detection engineering](40-blue-team/detection-engineering-sigma.md)), malware analysis —
+  [static](40-blue-team/malware-analysis-static.md) and
+  [dynamic & sandboxing](40-blue-team/malware-analysis-dynamic.md).
 - **Purple:** [emulate → detect → tune](50-purple-team/index.md) with Atomic Red Team and Caldera.
 - **Labs:** Splunk Attack Range, BOTS v3, ROP Emporium, Exploit Education Phoenix, CloudGoat,
   Kubernetes Goat.

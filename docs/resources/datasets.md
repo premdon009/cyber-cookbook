@@ -2,14 +2,16 @@
 
 # Logs, datasets & detection content
 
-8 resources.
+10 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
 | [Wireshark sample captures](https://wiki.wireshark.org/SampleCaptures) | L0 | 🟢 free | any | both | Free PCAPs for almost every protocol; practice Wireshark and tcpdump filters on them. |
 | [Neo23x0 auditd rules](https://github.com/Neo23x0/auditd) 📥 | L1 | 🟢 free | linux | blue | Best-practice auditd ruleset with ATT&CK-tagged keys; the Linux counterpart of sysmon-config. |
+| [URLhaus](https://urlhaus.abuse.ch/) | L2 | 🟢 free | web | blue | abuse.ch feed of malware-distribution URLs with payload hashes; good IOC source for detections and phishing triage. |
 | [Elastic detection rules](https://github.com/elastic/detection-rules) | L3 | 🟢 free | both | blue | Production detection rules with ATT&CK mappings; great to learn rule writing from. |
 | [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) | L3 | 🟢 free | windows | blue | Windows event logs of attack techniques, organised by ATT&CK tactic. |
+| [MalwareBazaar](https://bazaar.abuse.ch/) | L3 | 🟢 free | both | blue | abuse.ch repository of live malware samples and IOCs. Download only into an isolated analysis lab, never a normal workstation. |
 | [OTRF Security-Datasets](https://securitydatasets.com/) · [repo](https://github.com/OTRF/Security-Datasets) | L3 | 🟢 free | windows | blue | Recorded attack telemetry (Windows/Linux/cloud) for hunting practice. |
 | [SigmaHQ rules](https://sigmahq.io/) · [repo](https://github.com/SigmaHQ/sigma) 📥 | L3 | 🟢 free | both | blue | Generic detection rule format and the biggest open rule library. |
 | [Splunk BOTS v3 dataset](https://github.com/splunk/botsv3) | L3 | 🟢 free | both | blue | Boss of the SOC data + questions (v1 and v2 also published by Splunk). |

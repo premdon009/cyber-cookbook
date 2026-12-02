@@ -36,7 +36,7 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | P1 | Foundations + Linux | ✅ |
 | P2 | Windows + Active Directory | ✅ |
 | P3 | Red team | ✅ |
-| P4 | Blue team | ⏳ |
+| P4 | Blue team | ✅ |
 | P5 | Purple team, cloud & containers, specialties | ⏳ |
 | P6 | AI track + AI lab | ⏳ |
 | P7 | Case studies (famous CVEs & hacks, incl. 2025–26) | ⏳ |
