@@ -17,7 +17,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P4 | `docs/40-blue-team/` | ✅ 2026-12-02 |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ✅ 2026-12-02 |
 | P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ✅ 2026-12-02 |
-| P7 | `docs/90-case-studies/` (+ web research for 2025–26 incidents) | ⏳ next (P7a, then P7b) |
+| P7a | `docs/90-case-studies/`: the 36 planned cases | ⏳ in progress |
+| P7b | 2025–26 researched incidents + final cross-link pass | ⏳ after P7a |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.

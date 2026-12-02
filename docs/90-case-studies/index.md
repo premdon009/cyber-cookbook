@@ -7,20 +7,21 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 
 !!! info "Status"
     The cases are written in phase **P7**, which also adds researched 2025–2026 incidents.
+    Linked rows are written; the rest are still planned.
     New incidents are picked from the [watchlist](watchlist.md).
 
-## Planned cases
+## Cases
 
 | Year | Case | Category | Lab repro |
 |---|---|---|---|
-| 1988 | Morris Worm | Worm | n/a (history) |
-| 2010 | Stuxnet | Nation-state / ICS | n/a |
-| 2013 | Target breach (HVAC vendor access) | Identity / third party | n/a |
-| 2014 | Heartbleed (CVE-2014-0160) | Linux / open source | Vulhub |
-| 2014 | Shellshock (CVE-2014-6271) | Linux / open source | Vulhub |
-| 2016 | Dirty COW (CVE-2016-5195) | Linux kernel | VM with an old kernel |
-| 2017 | Equifax / Apache Struts2 (CVE-2017-5638) | Web | Vulhub |
-| 2017 | EternalBlue (MS17-010) → WannaCry, NotPetya | Windows / worms | Metasploitable 3 |
+| 1988 | [Morris Worm](ransomware-worms/morris-worm.md) | Worm | n/a (history) |
+| 2010 | [Stuxnet](nation-state/stuxnet.md) | Nation-state / ICS | n/a |
+| 2013 | [Target breach (HVAC vendor access)](identity-cloud/target-2013.md) | Identity / third party | n/a |
+| 2014 | [Heartbleed (CVE-2014-0160)](linux/heartbleed.md) | Linux / open source | Vulhub |
+| 2014 | [Shellshock (CVE-2014-6271)](linux/shellshock.md) | Linux / open source | Vulhub |
+| 2016 | [Dirty COW (CVE-2016-5195)](linux/dirty-cow.md) | Linux kernel | VM with an old kernel |
+| 2017 | [Equifax / Apache Struts2 (CVE-2017-5638)](web-edge/equifax-struts2.md) | Web | Vulhub |
+| 2017 | [EternalBlue (MS17-010) → WannaCry, NotPetya](windows/eternalblue-wannacry-notpetya.md) | Windows / worms | Windows eval VM (exposure + detection only) |
 | 2018 | Spectre / Meltdown | Hardware | n/a (concept) |
 | 2020 | Zerologon (CVE-2020-1472) | Windows / AD | GOAD (unpatched DC snapshot) |
 | 2020 | SolarWinds SUNBURST | Supply chain | n/a |
