@@ -48,22 +48,29 @@ or a scoped production window). Start with tabletops; graduate to live-fire in a
 === "Linux"
 
     ```bash
-    # A minimal exercise plan is just a tracked list. One technique per row:
-    #   technique_id, name, emulation_cmd, expected_source, detection_rule, outcome
-    # Keep it in git next to your Sigma rules (detection-as-code).
-    cat > exercise-2026-02.csv <<'EOF'
-    T1059.004,Unix shell,bash reverse-shell in lab,auditd execve,lnx_shell_susp,TODO
-    T1053.003,Cron job,crontab -e persistence,auditd + /var/spool/cron,lnx_cron_persist,TODO
+    # The plan is a tracked list, one technique per row, kept in git next to the rules:
+    #   technique_id, name, emulation, expected_source, detection_rule, outcome
+    cat > exercise-2026-12.csv <<'EOF'
+    T1059.004,Unix shell,atomic T1059.004 test 1,auditd execve,lnx_shell_susp,TODO
+    T1053.003,Cron job,atomic T1053.003 test 1,auditd key cron_persist,lnx_cron_persist,TODO
     EOF
+
+    # Pre-flight: prove each expected source is ON before you emulate anything.
+    sudo auditctl -l                      # are the execve / cron watches loaded?
+    systemctl is-active auditd wazuh-agent
+    timedatectl | grep -i synchronized   # skewed clocks break the timeline
     ```
 
 === "Windows"
 
     ```powershell
-    # On Windows the same plan maps techniques to Sysmon/4688 + the rule that should fire.
-    # Confirm the data source is actually on BEFORE emulating, or you measure nothing:
+    # Pre-flight on each Windows target: sources on, clocks synced.
     Get-WinEvent -ListLog Microsoft-Windows-Sysmon/Operational |
       Select-Object LogName, IsEnabled, RecordCount
+    auditpol /get /subcategory:"Process Creation","Other Object Access Events"
+    Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' `
+      -ErrorAction SilentlyContinue                    # EnableScriptBlockLogging = 1 ?
+    w32tm /query /status | Select-String 'Source|Last Successful'
     ```
 
 ## Red view
@@ -85,15 +92,59 @@ authorised testing only — see [ethics & legal](../ethics-and-legal.md).
 - **D3FEND:** n/a — exercise design is a process, not a single countermeasure; each technique in the
   plan maps to its own D3FEND control, tracked per row
 
+### Detection in practice
+**The scorecard.** Fill one row per technique as you go; this table *is* the exercise's output.
+Score logging and alerting separately, because "logged but no alert" and "not even logged" need
+different fixes (a rule vs a data source):
+
+| Technique | Emulation | Expected source | Rule | Logged? | Alerted? | Gap → action |
+|---|---|---|---|---|---|---|
+| T1053.005 | Atomic test 1 | Sysmon 1 + Sec 4698 | schtasks_create | ✅ | ✅ | none |
+| T1059.001 | Atomic test 1 | Sysmon 1 + PS 4104 | ps_encoded_cmd | ✅ | ❌ | rule missed `-ec`; fix + add test |
+| T1003.001 | Atomic test 1 | Sysmon 10 | lsass_access | ❌ | ❌ | Sysmon config drops EID 10; add source |
+| T1021.002 | Caldera step 7 | Sec 5140/5145 | smb_admin_share | ✅ | ⚠️ noisy | tune on host baseline |
+
+**The window query.** For each row, pull everything the target logged in the emulation window,
+then everything that alerted. In Splunk:
+
+```spl
+index=* host="WIN10-LAB" earliest="12/02/2026:14:00:00" latest="12/02/2026:14:15:00"
+| stats count by sourcetype, EventCode
+```
+
+In Wazuh (Discover, same window): `agent.name: "WIN10-LAB" and rule.level >= 7`. If the first
+query shows the events and the second is empty, the gap is the rule; if the first is empty too,
+it is the source.
+
+When a spreadsheet stops scaling, move the same fields into [VECTR](https://github.com/SecurityRiskAdvisors/VECTR),
+which tracks each test case's technique, outcome and evidence per campaign and reports the trend
+across exercises.
+
 ## Lab it
-1. Lab: [GOAD](https://orange-cyberdefense.github.io/GOAD/) with Wazuh + Sysmon, or [Splunk Attack Range](https://github.com/splunk/attack_range)
-2. Pick **five** techniques from one adversary profile. Write the plan table first (expected source + rule per row)
-3. Emulate each with [Atomic Red Team](atomic-red-team.md), score every row, then tune and re-run — track the before/after with an [ATT&CK Navigator layer](attack-navigator-coverage.md)
+1. **Lab:** [GOAD](https://orange-cyberdefense.github.io/GOAD/) with Wazuh and Sysmon, or
+   [Splunk Attack Range](https://github.com/splunk/attack_range). Snapshot everything first.
+2. **Plan:** pick **five** techniques from one adversary profile in your
+   [CTI](../40-blue-team/threat-intelligence.md). Fill the plan table (emulation, expected source,
+   rule) *before* running anything, and agree the time window and the stop condition.
+3. **Pre-flight:** run the source checks from the tabs above on every target. Fix what's off now,
+   not after the run.
+4. **Emulate and score:** run each technique with [Atomic Red Team](atomic-red-team.md), write the
+   exact time against the row, and fill *Logged?* and *Alerted?* from the window queries.
+5. **Tune, re-run, report:** fix the top gaps, re-run only those rows, and record before/after in
+   an [ATT&CK Navigator layer](attack-navigator-coverage.md). The summary line reads like this
+   (illustrative values):
+
+    ```text
+    Exercise 2026-12 (5 techniques): logged 4/5, alerted 2/5 -> after tuning: logged 5/5, alerted 4/5
+    Open: T1021.002 noisy (baseline pending); owner: detection eng; retest: 2027-01-15
+    ```
 
 ## Check yourself
 1. Why is "the attack succeeded" *not* the goal of a purple-team exercise?
 2. A technique was prevented by a control but left no log. Why is that still a gap?
 3. What drives the choice of which techniques to emulate, and why not just "all of them"?
+4. Why score *Logged?* and *Alerted?* as separate columns instead of a single pass/fail?
+5. What pre-flight checks do you run before emulating, and what goes wrong in the scorecard if you skip them?
 
 ## Go deeper
 - [Atomic Red Team](https://www.atomicredteam.io/) — the technique library you'll emulate from

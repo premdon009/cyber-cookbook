@@ -60,7 +60,9 @@ with `gh run list`.
 - `mkdocs.yml` sets `validation.omitted_files: warn`, so under `--strict` a page in `docs/` must be
   reachable from a `.nav.yml` (folders listed in `docs/.nav.yml` include their pages automatically).
   Keep planning files like `PLAN.md` at the repo root, not in `docs/`.
-- **ATT&CK IDs get renumbered.** The current release moved several Defense Evasion techniques (e.g.
+- **ATT&CK IDs get renumbered.** The current release split the old Defense Evasion tactic: TA0005 is now **Stealth**, and the new
+  **TA0112 Defense Impairment** holds T1685/T1686 (Sigma tag `attack.defense-impairment`;
+  `sigma check` rejects `attack.defense-evasion`). It moved several techniques (e.g.
   T1562.001 → T1685, T1562.004 → T1686, T1070.002 → T1685.006). The old URL still returns 200, but
   it's only a `meta refresh` redirect page, so `check_links.py` won't flag it. Before landing a phase,
   fetch each cited technique page and make sure it isn't a redirect. Cite the new ID and write
@@ -109,5 +111,18 @@ with `gh run list`.
 - **check_links.py counts a connection-reset as FAIL, not WARN.** `https://frida.re/` resets the
   checker's connection (bot-block) though it's live in a browser, so it catalogs as
   `https://github.com/frida/frida` instead. If a site resets only the checker, prefer its GitHub repo URL.
+- **Depth check before landing a phase** (2026-12-02 audit found P5 had slipped to ~98 lines/note,
+  with no concrete rules and filler Windows tabs). Every topic note needs: a fenced rule or query under
+  `### Detection in practice` in Blue view, a real Windows tab (no placeholder comments), a 4–6 step
+  Lab it whose last step shows illustrative expected output, and 5 Check-yourself questions;
+  ~150–200 lines. P4 now averages 189, P5 184. Test every rule before it lands: `uvx --from sigma-cli
+  sigma check`, YARA compile via `uvx --from yara-python`, jq filters via `uvx --with jq python -I`
+  (no jq binary here), Semgrep via `uvx semgrep --metrics=off`. Fragment helper:
+  `~/cyber-cookbook-data/scratch/tools/augment.py NOTE FRAGDIR` (`.lab` replaces the whole Lab it
+  body, including any `!!! warning` box, so re-include cost/lab boxes). T1562.008 → **T1685.002**,
+  T1562.007 → T1686.001. The audit also added Semgrep CE, Gitleaks, TruffleHog, dnstwist,
+  Canarytokens, testssl.sh, sslscan and checksec to the catalog. Running downloaded release binaries
+  (e.g. Chainsaw) is blocked by the session's auto-mode classifier — verify CLIs from READMEs instead.
+- **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

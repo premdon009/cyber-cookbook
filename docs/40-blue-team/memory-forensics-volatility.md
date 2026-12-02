@@ -155,8 +155,17 @@ browsers) also make RWX regions, so the `MZ` header and the host process are wha
 4. **Corroborate:** compare `pslist` with `psscan` (hidden or exited?), pull `cmdline` and
    `netscan` for the PID, and dump the region with `windows.dumpfiles` or `malfind --dump` for
    static analysis.
-5. **Expected evidence:** a `vadyarascan` hit naming the rule and PID, and a `malfind` row like
-   the one above with `PAGE_EXECUTE_READWRITE` and private memory.
+5. **Expected evidence:** a `vadyarascan` hit naming the rule and PID, and a `malfind` row with
+   `PAGE_EXECUTE_READWRITE` and private memory (illustrative; columns vary by Volatility version):
+
+    ```text
+    $ vol -f mem.raw windows.vadyarascan --yara-file lab_marker.yar
+    Offset      PID   Rule                  Component  Value
+    0x1c0040    1337  lab_injected_marker   $marker    43 59 42 45 52 43 4f 4f 4b 42 ...
+    $ vol -f mem.raw windows.malfind --pid 1337
+    PID   Process      Start VPN   End VPN     Tag   Protection               PrivateMemory
+    1337  notepad.exe  0x1c0000    0x1c0fff    VadS  PAGE_EXECUTE_READWRITE   1
+    ```
 
 ## Check yourself
 1. Why must memory be captured before powering off or isolating a host?

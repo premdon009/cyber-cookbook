@@ -44,21 +44,32 @@ The misconfigurations that matter most:
     # Enumerate your own access (the first thing an attacker and an auditor both do):
     aws sts get-caller-identity
     aws iam get-account-authorization-details   # all policies, roles, who can assume what
-    aws s3api get-public-access-block --bucket <b>   # is public access blocked?
+    aws s3api get-public-access-block --bucket <b>   # is public access blocked on this bucket?
+    aws s3control get-public-access-block --account-id <id>   # ...and account-wide?
 
-    # Query CloudTrail for the blue side — e.g. new access keys created:
-    aws cloudtrail lookup-events \
-      --lookup-attributes AttributeKey=EventName,AttributeValue=CreateAccessKey
+    # Is the audit trail itself healthy?
+    aws cloudtrail get-trail-status --name lab-trail --query '[IsLogging,LatestDeliveryTime]'
+    aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,MetadataOptions.HttpTokens]'
+    # HttpTokens "required" = IMDSv2 enforced; "optional" = the SSRF pivot is open
+
+    # Scan the account against CIS (cross-platform):
+    prowler aws --list-compliance          # pick a CIS framework from the list, then:
+    prowler aws --compliance <framework>
     ```
 
 === "Windows"
 
     ```powershell
-    # The AWS Tools for PowerShell mirror the CLI:
+    # AWS Tools for PowerShell mirror the CLI (Install-Module AWS.Tools.Installer first):
     Get-STSCallerIdentity
     Get-IAMAccountAuthorizationDetail
-    # Scan an account you own against CIS with Prowler (runs cross-platform):
-    #   prowler aws   →  findings mapped to checks + remediation
+    Get-S3PublicAccessBlock -BucketName <b>
+    Get-CTTrailStatus -Name lab-trail | Select-Object IsLogging, LatestDeliveryTime
+
+    # Search the last 90 days of management events for trail tampering:
+    $a = [Amazon.CloudTrail.Model.LookupAttribute]::new()
+    $a.AttributeKey = 'EventName'; $a.AttributeValue = 'StopLogging'
+    Find-CTEvent -LookupAttribute $a | Select-Object EventTime, Username, EventName
     ```
 
 ## Red view
@@ -82,10 +93,73 @@ SSRF is a classic pivot from a web bug to cloud creds. **Only against accounts y
   [Credential Rotation](https://d3fend.mitre.org/technique/d3f:CredentialRotation/),
   [System Configuration Permissions](https://d3fend.mitre.org/technique/d3f:SystemConfigurationPermissions/)
 
+### Detection in practice
+**An attacker who can turn off CloudTrail goes dark,** so alert on any change to the trail itself
+([T1685.002](https://attack.mitre.org/techniques/T1685/002/) Disable or Modify Cloud Log,
+formerly T1562.008). Sigma has a CloudTrail log source:
+
+```yaml
+title: CloudTrail Trail Stopped, Deleted or Modified
+id: 6ebcbc9c-56d6-4031-8b09-3124dfce23a0
+status: experimental
+description: Someone stopped, deleted or reconfigured a CloudTrail trail, which can blind the account's audit log.
+references:
+    - https://attack.mitre.org/techniques/T1685/002/
+author: cyber-cookbook lab
+date: 2026-12-02
+tags:
+    - attack.defense-impairment
+    - attack.t1685.002
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - StopLogging
+            - DeleteTrail
+            - UpdateTrail
+            - PutEventSelectors
+    condition: selection
+falsepositives:
+    - Planned trail changes by the platform team (match against change tickets)
+level: high
+```
+
+**Buckets opened to the world.** `PutBucketPolicy` is logged with the new policy in
+`requestParameters`. This pulls the last 90 days and prints any policy granting `Principal: "*"`:
+
+```bash
+aws cloudtrail lookup-events --output json \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=PutBucketPolicy \
+  --query 'Events[].CloudTrailEvent' |
+jq -r '.[] | fromjson
+  | select(.requestParameters.bucketPolicy | tostring | test("\"(Principal|AWS)\":\"\\*\""))
+  | [.eventTime, .userIdentity.arn, .requestParameters.bucketName] | @tsv'
+```
+
+If GuardDuty is on, `StopLogging` also raises a `Stealth:IAMUser/CloudTrailLoggingDisabled`
+finding, but the Sigma rule works on the raw logs in any SIEM, with no GuardDuty bill.
+
 ## Lab it
-1. Lab: [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) (deploys vulnerable scenarios into *your own* account — mind the cost warning below) or [flAWS](http://flaws.cloud/) (no account needed)
-2. Work one IAM privilege-escalation scenario; capture the CloudTrail events it generated
-3. Write the detection: which `EventName` + parameters would have alerted you, and feed it to your SIEM
+1. **Lab:** a free-tier AWS account you own, with a CloudTrail trail delivering to S3 and a
+   billing alarm set. [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) for the attack
+   scenarios, or [flAWS](http://flaws.cloud/) if you don't want to deploy anything.
+2. **Attack side:** work one CloudGoat IAM privilege-escalation scenario. Write down each API call
+   that moved you forward.
+3. **Find it in CloudTrail:** locate each of those calls with `lookup-events` and note the
+   `eventName`, `userIdentity.arn` and `sourceIPAddress`.
+4. **Tamper test:** on your lab trail, run `aws cloudtrail stop-logging --name lab-trail`, wait a
+   minute, then `start-logging`. Load the Sigma rule above into your SIEM (or search by hand).
+5. **Confirm:** both calls are in the event history, and the rule fires on the first
+   (illustrative values):
+
+    ```text
+    rule: CloudTrail Trail Stopped, Deleted or Modified   level: high
+    eventTime: 2026-12-02T15:04:11Z  eventName: StopLogging
+    userIdentity.arn: arn:aws:iam::111122223333:user/lab-admin  sourceIPAddress: 198.51.100.23
+    ```
 
 !!! warning "Free tier & cost"
     CloudGoat and any hands-on AWS work run in a **real account you own**. Use the free tier, set a
@@ -97,6 +171,8 @@ SSRF is a classic pivot from a web bug to cloud creds. **Only against accounts y
 1. What is the difference between CloudTrail *management* events and *data* events, and why does S3 exfiltration need the latter?
 2. How does IMDSv2 defeat the SSRF-to-credential-theft pivot?
 3. Why is `iam:PassRole` such a prized permission for an attacker?
+4. Why is `StopLogging` worth a high-severity alert even though it is a single, legitimate API call?
+5. Where in a `PutBucketPolicy` event do you find out whether the bucket was opened to the world?
 
 ## Go deeper
 - [Hacking the Cloud — AWS](https://hackingthe.cloud/) — concrete technique write-ups with detections

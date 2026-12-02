@@ -1522,6 +1522,78 @@ resources:
     team: blue
     clone: false
     note: Checks a Kubernetes cluster against the CIS Kubernetes Benchmark.
+  - name: testssl.sh
+    url: https://github.com/testssl/testssl.sh
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: linux
+    team: both
+    clone: false
+    note: Audits a TLS endpoint's protocols, ciphers, certificate and known TLS weaknesses from the command line.
+  - name: sslscan
+    url: https://github.com/rbsec/sslscan
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Fast scan of the TLS/SSL protocol versions and cipher suites a server accepts.
+  - name: checksec
+    url: https://github.com/slimm609/checksec
+    category: re-exploit
+    level: L4
+    cost: free
+    platform: linux
+    team: both
+    clone: false
+    note: Reports which exploit mitigations (NX, PIE, RELRO, canaries, FORTIFY) a binary or the kernel has.
+  - name: Semgrep CE
+    url: https://github.com/semgrep/semgrep
+    category: blue-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Open-source pattern-based static analysis; write custom rules for crypto misuse and other insecure code patterns.
+  - name: Gitleaks
+    url: https://github.com/gitleaks/gitleaks
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Scans git history, directories or stdin for committed secrets; runs as a pre-commit hook or CI step.
+  - name: TruffleHog
+    url: https://github.com/trufflesecurity/trufflehog
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Finds secrets across git repos, GitHub orgs, S3 and more, and checks whether each one is still live.
+  - name: dnstwist
+    url: https://github.com/elceef/dnstwist
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Generates lookalike domains (typos, homoglyphs) for your domain and shows which are registered.
+  - name: Canarytokens
+    url: https://canarytokens.org/
+    category: blue-tooling
+    level: L3
+    cost: free
+    platform: web
+    team: blue
+    clone: false
+    note: Free honeytokens (fake AWS keys, URLs, documents) that alert you when someone uses them.
   - name: VECTR
     url: https://github.com/SecurityRiskAdvisors/VECTR
     category: blue-tooling

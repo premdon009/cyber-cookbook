@@ -2,7 +2,7 @@
 
 # Blue team tooling (open source)
 
-58 resources.
+65 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -29,13 +29,16 @@
 | [Atomic Red Team](https://www.atomicredteam.io/) · [repo](https://github.com/redcanaryco/atomic-red-team) 📥 | L3 | 🟢 free | both | purple | Small ATT&CK-mapped tests to validate detections. |
 | [Autopsy](https://www.autopsy.com/) · [repo](https://github.com/sleuthkit/autopsy) | L3 | 🟢 free | windows | blue | GUI disk-forensics platform over The Sleuth Kit; timelines, keyword search, file carving, web/registry artefacts. |
 | [AVML](https://github.com/microsoft/avml) | L3 | 🟢 free | linux | blue | Linux memory acquisition without a kernel module; pair with Volatility 3. |
+| [Canarytokens](https://canarytokens.org/) | L3 | 🟢 free | web | blue | Free honeytokens (fake AWS keys, URLs, documents) that alert you when someone uses them. |
 | [capa](https://github.com/mandiant/capa) | L3 | 🟢 free | both | blue | Identifies capabilities in executables and maps them to ATT&CK/MBC without running the sample. |
 | [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | L3 | 🟢 free | windows | blue | Fast hunting over EVTX with Sigma rules. |
 | [DFIR-IRIS](https://www.dfir-iris.org/) · [repo](https://github.com/dfir-iris/iris-web) | L3 | 🔵 self-hosted | web | blue | Collaborative incident-response case-management platform; track evidence, timelines and tasks across a team. |
 | [Didier Stevens Suite](https://github.com/DidierStevens/DidierStevensSuite) | L3 | 🟢 free | both | blue | pdf-parser, pdfid, oledump and more for dissecting malicious PDFs and documents by hand. |
+| [dnstwist](https://github.com/elceef/dnstwist) | L3 | 🟢 free | both | blue | Generates lookalike domains (typos, homoglyphs) for your domain and shows which are registered. |
 | [Eric Zimmerman's tools](https://ericzimmerman.github.io/) | L3 | 🟢 free | windows | blue | Windows forensic artifact parsers (MFT, registry, prefetch, event logs). |
 | [Falco](https://falco.org/) · [repo](https://github.com/falcosecurity/falco) | L3 | 🟢 free | linux | blue | Runtime threat detection for Linux hosts, containers and Kubernetes (syscall rules). |
 | [FLARE-VM](https://github.com/mandiant/flare-vm) | L3 | 🟢 free | windows | blue | Windows malware analysis VM installer. |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | L3 | 🟢 free | both | blue | Scans git history, directories or stdin for committed secrets; runs as a pre-commit hook or CI step. |
 | [Hayabusa](https://github.com/Yamato-Security/hayabusa) | L3 | 🟢 free | windows | blue | Windows event log fast forensics timeline generator using Sigma. |
 | [Hybrid Analysis](https://hybrid-analysis.com/) | L3 | 🟡 freemium | web | blue | Free online sandbox (Falcon Sandbox) with behavioural reports; submissions are shared with the community. |
 | [Loki](https://github.com/Neo23x0/Loki) | L3 | 🟢 free | both | blue | Simple IOC and YARA scanner for compromise assessment on a single host. |
@@ -53,6 +56,7 @@
 | [TheHive](https://docs.strangebee.com/thehive/) · [repo](https://github.com/TheHive-Project/TheHive) | L3 | 🔵 self-hosted | web | blue | Case-management and SOAR-style alert handling; pairs with MISP for intel-driven response. |
 | [Timesketch](https://timesketch.org/) · [repo](https://github.com/google/timesketch) | L3 | 🟢 free | both | blue | Collaborative timeline analysis; ingests Plaso output so a team can pivot a super-timeline together. |
 | [Trivy](https://github.com/aquasecurity/trivy) | L3 | 🟢 free | both | blue | Scans container images, filesystems and IaC for CVEs, misconfigs and secrets. |
+| [TruffleHog](https://github.com/trufflesecurity/trufflehog) | L3 | 🟢 free | both | both | Finds secrets across git repos, GitHub orgs, S3 and more, and checks whether each one is still live. |
 | [UAC (Unix-like Artifacts Collector)](https://github.com/tclahr/uac) | L3 | 🟢 free | linux | blue | Live-response triage collector for Linux/Unix; one script, many artifacts. |
 | [Velociraptor](https://docs.velociraptor.app/) · [repo](https://github.com/Velocidex/velociraptor) | L3 | 🔵 self-hosted | both | blue | Endpoint visibility and DFIR collection at scale (VQL). |
 | [Volatility 3](https://volatilityfoundation.org/) · [repo](https://github.com/volatilityfoundation/volatility3) | L3 | 🟢 free | any | blue | Memory forensics framework for Windows, Linux and macOS images. |
@@ -63,6 +67,9 @@
 | [LiME](https://github.com/504ensicsLabs/LiME) | L4 | 🟢 free | linux | blue | Loadable kernel module for Linux memory capture; the classic alternative to AVML. |
 | [MITRE Caldera](https://caldera.mitre.org/) · [repo](https://github.com/apache/caldera) | L4 | 🔵 self-hosted | both | purple | Automated adversary emulation platform. |
 | [pySigma](https://github.com/SigmaHQ/pySigma) | L4 | 🟢 free | both | blue | The library behind sigma-cli; write pipelines and backends to compile Sigma to your own SIEM. |
+| [Semgrep CE](https://github.com/semgrep/semgrep) | L4 | 🟢 free | both | blue | Open-source pattern-based static analysis; write custom rules for crypto misuse and other insecure code patterns. |
+| [sslscan](https://github.com/rbsec/sslscan) | L4 | 🟢 free | both | both | Fast scan of the TLS/SSL protocol versions and cipher suites a server accepts. |
+| [testssl.sh](https://github.com/testssl/testssl.sh) | L4 | 🟢 free | linux | both | Audits a TLS endpoint's protocols, ciphers, certificate and known TLS weaknesses from the command line. |
 | [VECTR](https://github.com/SecurityRiskAdvisors/VECTR) | L4 | 🔵 self-hosted | web | purple | Self-hosted platform for planning purple-team exercises and tracking detection coverage. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

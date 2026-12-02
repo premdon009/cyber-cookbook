@@ -41,24 +41,45 @@ What to lock down, in priority order:
 === "Linux"
 
     ```bash
-    # RBAC audit — the first thing to check on any cluster:
+    # RBAC audit, the first thing to check on any cluster:
     kubectl auth can-i --list                              # what can THIS identity do?
-    kubectl get clusterrolebindings -o wide                # who holds cluster-admin?
+    kubectl auth can-i --list --as=system:serviceaccount:default:default   # ...and a pod's default SA?
+    kubectl get clusterrolebindings -o json |
+      jq -r '.items[] | select(.roleRef.name == "cluster-admin")
+             | .metadata.name + "  " + ([.subjects[]? | .kind + "/" + .name] | join(", "))'
 
-    # Find pods that are over-privileged (the escape surface):
-    kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.containers[*].securityContext.privileged}{"\n"}{end}'
+    # Pods that are over-privileged (the escape surface):
+    kubectl get pods -A -o json | jq -r '.items[]
+      | select(any(.spec.containers[]; .securityContext.privileged == true)
+               or any(.spec.volumes[]?; .hostPath != null))
+      | .metadata.namespace + "/" + .metadata.name'
 
-    # Benchmark the cluster against CIS:
+    # Enforce the restricted Pod Security Standard on a namespace, then benchmark the cluster:
+    kubectl label ns lab pod-security.kubernetes.io/enforce=restricted --overwrite
     kube-bench run
     ```
 
 === "Windows"
 
     ```powershell
-    # kubectl is the same CLI on Windows. A default-deny network policy is the
-    # single highest-value control to apply per namespace:
-    #   kind: NetworkPolicy; spec.podSelector: {}; policyTypes: [Ingress, Egress]
+    # kubectl is the same CLI on Windows. Apply a default-deny policy to a namespace
+    # (the single highest-value network control) straight from a here-string:
+    @'
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: default-deny-all
+      namespace: lab
+    spec:
+      podSelector: {}
+      policyTypes: [Ingress, Egress]
+    '@ | kubectl apply -f -
+
     kubectl get networkpolicy -A
+    # Which pods still auto-mount a service-account token?
+    kubectl get pods -A -o json | ConvertFrom-Json | Select-Object -ExpandProperty items |
+      Where-Object { $_.spec.automountServiceAccountToken -ne $false } |
+      ForEach-Object { "$($_.metadata.namespace)/$($_.metadata.name)" }
     ```
 
 ## Red view
@@ -84,10 +105,103 @@ policy) removes a step. **Lab clusters you own only** — see [ethics & legal](.
   [Network Traffic Filtering](https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/) (network policies),
   [System Call Filtering](https://d3fend.mitre.org/technique/d3f:SystemCallFiltering/)
 
+### Detection in practice
+**Decide what the API server records.** The audit policy is evaluated top-down and the first
+matching rule wins. This one keeps full detail for the attack-relevant calls, metadata only for
+secrets (never log their contents), and drops the noise:
+
+```yaml
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: ["RequestReceived"]
+rules:
+  - level: None                       # high-volume system noise
+    users: ["system:kube-proxy"]
+    verbs: ["watch"]
+  - level: RequestResponse            # exec / attach / port-forward into pods
+    resources:
+      - group: ""
+        resources: ["pods/exec", "pods/attach", "pods/portforward"]
+  - level: RequestResponse            # any RBAC change
+    resources:
+      - group: "rbac.authorization.k8s.io"
+        resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
+  - level: Request                    # pod specs on create/update (privileged? hostPath?)
+    verbs: ["create", "update", "patch"]
+    resources:
+      - group: ""
+        resources: ["pods"]
+  - level: Metadata                   # who touched secrets, but not their values
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps"]
+  - level: Metadata                   # everything else: who, what, when
+```
+
+**Exec into a pod** ([T1609](https://attack.mitre.org/techniques/T1609/) Container
+Administration Command) as a Sigma rule over the audit log:
+
+```yaml
+title: Kubernetes Exec Into a Pod
+id: 9463e632-0201-4a3d-9e64-dc65585be0aa
+status: experimental
+description: Someone opened an exec session into a running pod through the API server.
+references:
+    - https://attack.mitre.org/techniques/T1609/
+author: cyber-cookbook lab
+date: 2026-12-02
+tags:
+    - attack.execution
+    - attack.t1609
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: create
+        objectRef.resource: pods
+        objectRef.subresource: exec
+    condition: selection
+falsepositives:
+    - Operators debugging in dev namespaces (scope the alert to production namespaces)
+level: medium
+```
+
+**Privileged or hostPath pod created** ([T1610](https://attack.mitre.org/techniques/T1610/),
+the step before [T1611](https://attack.mitre.org/techniques/T1611/)), straight from the JSON
+audit log with `jq`:
+
+```bash
+jq -r 'select(.verb == "create" and .objectRef.resource == "pods"
+              and .objectRef.subresource == null and .stage == "ResponseComplete")
+  | select(any(.requestObject.spec.containers[]?; .securityContext.privileged == true)
+           or any(.requestObject.spec.volumes[]?; .hostPath != null))
+  | [.requestReceivedTimestamp, .user.username, .objectRef.namespace, .objectRef.name] | @tsv' \
+  /var/log/kubernetes/audit.log
+```
+
+A `system:serviceaccount:...` username in that output is the pattern from the diagram above: a
+pod's token being used to create a more powerful pod.
+
 ## Lab it
-1. Lab: [Kubernetes Goat](https://madhuakula.com/kubernetes-goat/) on a local `kind`/`minikube` cluster you own
-2. Work a scenario where a pod's service-account token reaches the API server; capture the API-server audit entries
-3. Apply a default-deny NetworkPolicy and least-privilege RBAC, re-run, and confirm the path is now blocked
+1. **Lab:** a local `kind` or `minikube` cluster you own, with API-server auditing turned on using
+   the policy above (kind's [auditing guide](https://kind.sigs.k8s.io/docs/user/auditing/) shows
+   the config), then [Kubernetes Goat](https://madhuakula.com/kubernetes-goat/) deployed on it.
+2. **Attack side:** work a Kubernetes Goat scenario where a pod's service-account token reaches the
+   API server. Note each `kubectl` call you make from inside the pod.
+3. **Detect side:** find those calls in the audit log, then run the exec and privileged-pod
+   queries above. Identify which `user.username` made each call.
+4. **Harden:** apply default-deny NetworkPolicies, least-privilege RBAC for that service account,
+   `automountServiceAccountToken: false` where it isn't needed, and the `restricted` Pod Security
+   label on the namespace.
+5. **Re-run and confirm:** the same path now fails, and the audit log shows the denials
+   (illustrative values):
+
+    ```text
+    before: 2026-12-02T18:01:12Z  system:serviceaccount:goat:default  goat  privileged-pod   (created)
+    after:  2026-12-02T18:20:47Z  create pods  goat  responseStatus.code=403
+            reason: violates PodSecurity "restricted:latest": privileged (container "c" must not set privileged=true)
+    ```
 
 !!! warning "Lab only"
     Run Kubernetes Goat on a **local, isolated** cluster — it deploys intentionally vulnerable workloads.
@@ -97,6 +211,8 @@ policy) removes a step. **Lab clusters you own only** — see [ethics & legal](.
 1. Why is an auto-mounted service-account token in every pod a problem, and how do you remove it where it isn't needed?
 2. What does a default-deny NetworkPolicy change about lateral movement inside a cluster?
 3. Which log is the authoritative record of "who did what" in a cluster, and what should you alert on in it?
+4. Why does the audit policy log secrets at `Metadata` level only, and what would go wrong at `RequestResponse`?
+5. In the audit log, what tells you a privileged pod was created by a pod's service account rather than by a human operator?
 
 ## Go deeper
 - [Kubernetes Goat](https://madhuakula.com/kubernetes-goat/) — guided, intentionally vulnerable scenarios

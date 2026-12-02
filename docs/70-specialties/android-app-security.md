@@ -43,20 +43,29 @@ The MASVS-aligned issues you look for first:
     # Static triage of an APK you own / are allowed to test:
     apktool d app.apk -o app_src          # decode manifest + resources + smali
     jadx -d out app.apk                   # decompile DEX to readable Java
-    grep -ri "http://\|apikey\|password\|secret" out/ | head   # low-hanging secrets
+    grep -rniE 'http://|api[_-]?key|password|secret' out/ | head   # low-hanging secrets
 
-    # Automated static + dynamic report:
-    #   MobSF ingests the APK and flags storage/crypto/network/platform issues.
+    # Who signed it? A repackaged app (T1444) carries a different certificate:
+    apksigner verify --print-certs app.apk | grep -i 'SHA-256 digest'
+
+    # Automated static report: MobSF in a container, then upload the APK in its web UI
+    docker run --rm -p 127.0.0.1:8000:8000 opensecurity/mobile-security-framework-mobsf:latest
     ```
 
 === "Windows"
 
     ```powershell
-    # The same tools (apktool, jadx, MobSF) run on Windows with a JDK + Android SDK.
-    # Dynamic analysis uses the Android emulator (AVD) from Android Studio.
-    # Frida hooks the running app to bypass client-side checks IN YOUR LAB:
-    #   frida -U -f com.example.app -l hook.js
-    Get-FileHash .\app.apk -Algorithm SHA256
+    # apktool, jadx, apksigner and MobSF all run on Windows (JDK + Android SDK build-tools).
+    # The emulator (AVD) comes with Android Studio; adb talks to it:
+    adb devices
+    adb shell pm list packages -3                        # third-party apps on the device
+    adb shell dumpsys package com.example.labapp |
+      Select-String 'versionName|flags=|DEBUGGABLE|ALLOW_BACKUP'
+    adb shell run-as com.example.labapp ls shared_prefs  # works only if the app is debuggable
+
+    # Where does the app keep data? Pull SharedPreferences (debuggable lab build) and read it:
+    adb shell run-as com.example.labapp cat shared_prefs/prefs.xml
+    # Dynamic hooking with Frida (lab only): frida -U -f com.example.labapp -l hook.js
     ```
 
 ## Red view
@@ -82,15 +91,96 @@ exactly what store review and signing defend against — understand it, don't do
 - **D3FEND:** [Certificate Pinning](https://d3fend.mitre.org/technique/d3f:CertificatePinning/),
   [Application Configuration Hardening](https://d3fend.mitre.org/technique/d3f:ApplicationConfigurationHardening/)
 
+### Detection in practice
+**Gate the build on the manifest.** The fastest high-value checks are in `AndroidManifest.xml`. This
+script reads an apktool-decoded manifest and exits non-zero on a HIGH finding, so it can fail a CI
+job on its own:
+
+```python
+"""manifest_audit.py AndroidManifest.xml -- flag risky settings in an apktool-decoded manifest."""
+import sys
+import xml.etree.ElementTree as ET
+
+A = "{http://schemas.android.com/apk/res/android}"   # the android: namespace
+root = ET.parse(sys.argv[1]).getroot()
+app = root.find("application")
+findings = []
+
+for sev, attr, why in [("HIGH", "debuggable", "release build is debuggable"),
+                       ("HIGH", "usesCleartextTraffic", "plain HTTP allowed"),
+                       ("WARN", "allowBackup", "app data may be included in device backups")]:
+    if app.get(A + attr) == "true":
+        findings.append(f"{sev:5} application {attr}=true: {why}")
+
+for tag in ("activity", "service", "receiver", "provider"):
+    for c in app.iter(tag):
+        exported = c.get(A + "exported")
+        has_filter = c.find("intent-filter") is not None
+        # Implicitly exported if it has an intent-filter and no explicit value (targetSdk < 31).
+        if (exported == "true" or (exported is None and has_filter)) and not c.get(A + "permission"):
+            if c.find("intent-filter/category[@" + A + "name='android.intent.category.LAUNCHER']") is None:
+                findings.append(f"WARN  exported {tag} without permission: {c.get(A + 'name')}")
+
+print("\n".join(findings) or "no findings")
+sys.exit(1 if any(f.startswith("HIGH") for f in findings) else 0)
+```
+
+Run [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) next to it for the wider
+storage, crypto and code findings. MobSF has a REST API, so the same pipeline can upload the APK,
+scan it and fail on high-severity results; the endpoints and the API key are listed on your
+instance's `/api_docs` page.
+
+**On the backend: detect repackaged or tampered clients** ([T1444](https://attack.mitre.org/techniques/T1444/)).
+The server can't see the phone, but it can ask Google to vouch for it. The
+[Play Integrity API](https://developer.android.com/google/play/integrity) returns a signed verdict
+on whether the app binary is the one you published and whether the device passes integrity checks.
+If your backend logs each decoded verdict as a JSON line, this finds the requests to distrust:
+
+```bash
+jq -r 'select(.verdict.appIntegrity.appRecognitionVerdict != "PLAY_RECOGNIZED"
+         or ((.verdict.deviceIntegrity.deviceRecognitionVerdict // []) | index("MEETS_DEVICE_INTEGRITY") | not))
+  | [.ts, .user, .verdict.appIntegrity.appRecognitionVerdict,
+     ((.verdict.deviceIntegrity.deviceRecognitionVerdict // ["NONE"]) | join(","))] | @tsv' \
+  integrity.jsonl
+```
+
+`UNRECOGNIZED_VERSION` means the binary isn't one Play knows for your package: a modified or
+re-signed build. Decide the response server-side (step-up auth, read-only mode, block), never in
+the client. On managed fleets, MDM compliance (for example "device must pass integrity" and "block
+sideloading") and Play Protect alerts are the device-side signals.
+
 ## Lab it
-1. Lab: an emulator (Android Studio AVD) + a deliberately weak app you build, or an open-source APK you're allowed to test
-2. Static: `jadx` it and find a hardcoded string or an exported component in the manifest
-3. Dynamic: run [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) for a full report, then use [Frida](https://github.com/frida/frida) to bypass a client-side check and confirm the server should have enforced it
+1. **Lab:** an Android Studio emulator (AVD), apktool, jadx, MobSF in Docker, and an app built to be
+   tested: the OWASP [MAS crackmes](https://mas.owasp.org/crackmes/) (UnCrackable Level 1 is a good
+   start) or a deliberately weak app you build yourself.
+2. **Static:** decode it with `apktool`, decompile with `jadx`, and run `manifest_audit.py` on the
+   decoded manifest. Look in the Java output for the check that blocks you (for example, root
+   detection).
+3. **Automated:** upload the APK to MobSF and compare its manifest and code findings with yours.
+4. **Dynamic (lab only):** install it on the emulator and use [Frida](https://github.com/frida/frida)
+   to bypass the client-side check. Then answer: what should the *server* have enforced instead?
+5. **Defend:** fix the manifest in your own build (or note the fixes) and re-run the audit. Expected
+   on a deliberately weak build (illustrative):
+
+    ```text
+    $ python3 manifest_audit.py app_src/AndroidManifest.xml; echo "exit=$?"
+    HIGH  application debuggable=true: release build is debuggable
+    HIGH  application usesCleartextTraffic=true: plain HTTP allowed
+    WARN  application allowBackup=true: app data may be included in device backups
+    WARN  exported activity without permission: .AdminActivity
+    WARN  exported provider without permission: .NotesProvider
+    exit=1
+    $ python3 manifest_audit.py fixed/AndroidManifest.xml; echo "exit=$?"
+    no findings
+    exit=0
+    ```
 
 ## Check yourself
 1. Why does "the attacker owns the device" make client-side security checks nearly worthless?
 2. Which manifest settings are the quickest static wins to review, and why?
 3. What does certificate pinning defend against, and when is it worth the operational cost?
+4. Why does an exported content provider without a permission matter more than an exported launcher activity?
+5. A Play Integrity verdict says `UNRECOGNIZED_VERSION`. What has probably happened to the app, and why must the response be decided on the server?
 
 ## Go deeper
 - [OWASP MAS (MASVS + MASTG)](https://mas.owasp.org/) — the standard and the testing guide

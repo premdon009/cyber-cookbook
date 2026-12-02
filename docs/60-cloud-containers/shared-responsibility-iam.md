@@ -51,16 +51,30 @@ most important habit: prefer **roles assumed short-term** over long-lived access
     # The cloud CLIs run anywhere. First question on any account: "who am I, really?"
     aws sts get-caller-identity          # AWS: the principal behind this credential
     gcloud auth list                     # GCP: active account
-    # Static keys are the crown jewels — never commit them; prefer `aws sso login` / roles.
+    # Static keys are the crown jewels: never commit them; prefer `aws sso login` / roles.
+
+    # Who holds the most power? AWS: users and their attached managed policies
+    aws iam list-users --query 'Users[].UserName' --output text
+    aws iam list-attached-user-policies --user-name alice
+
+    # GCP: who is an owner of the project?
+    gcloud projects get-iam-policy my-lab-project --format=json |
+      jq -r '.bindings[] | select(.role == "roles/owner") | .members[]'
     ```
 
 === "Windows"
 
     ```powershell
-    # Azure from PowerShell — confirm the signed-in identity and its roles:
+    # Azure from PowerShell: confirm the signed-in identity and its roles.
     Connect-AzAccount
     Get-AzContext | Select-Object Account, Tenant, Subscription
     Get-AzRoleAssignment -SignInName (Get-AzContext).Account.Id
+
+    # Who holds Owner, and do any custom roles grant every action ("*")?
+    Get-AzRoleAssignment | Where-Object RoleDefinitionName -eq 'Owner' |
+      Select-Object DisplayName, SignInName, Scope
+    Get-AzRoleDefinition -Custom | Where-Object { $_.Actions -contains '*' } |
+      Select-Object Name, Actions, AssignableScopes
     ```
 
 ## Red view
@@ -84,15 +98,85 @@ cloud intrusion. Practise only on accounts you own or deliberately vulnerable la
   [Credential Rotation](https://d3fend.mitre.org/technique/d3f:CredentialRotation/),
   [User Account Permissions](https://d3fend.mitre.org/technique/d3f:UserAccountPermissions/)
 
+### Detection in practice
+**What least privilege looks like.** This AWS policy lets users manage *only their own* access
+keys, and only in a session that used MFA. It is scoped by resource (`${aws:username}`) and by
+condition, which are the two levers every provider gives you:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageOwnAccessKeysWithMFA",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateAccessKey",
+        "iam:DeleteAccessKey",
+        "iam:ListAccessKeys",
+        "iam:UpdateAccessKey"
+      ],
+      "Resource": "arn:aws:iam::*:user/${aws:username}",
+      "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+    }
+  ]
+}
+```
+
+Check a policy before you attach it; IAM Access Analyzer's validator is free:
+`aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://policy.json`.
+
+**Find the opposite.** Customer-managed policies that allow every action (`"Action": "*"`) are
+admin in disguise. This sweep prints each one:
+
+```bash
+for arn in $(aws iam list-policies --scope Local --query 'Policies[].Arn' --output text); do
+  v=$(aws iam get-policy --policy-arn "$arn" --query 'Policy.DefaultVersionId' --output text)
+  aws iam get-policy-version --policy-arn "$arn" --version-id "$v" \
+      --query 'PolicyVersion.Document' --output json |
+    jq -e '[.Statement] | flatten | any(.Effect == "Allow" and ([.Action] | flatten | any(. == "*")))' \
+      > /dev/null && echo "WILDCARD: $arn"
+done
+```
+
+**Watch identity changes.** New long-lived keys are the event to alert on first
+([T1098.001](https://attack.mitre.org/techniques/T1098/001/) Additional Cloud Credentials):
+
+```bash
+aws cloudtrail lookup-events --max-results 20 \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=CreateAccessKey \
+  --query 'Events[].[EventTime,Username,EventName]' --output text
+```
+
 ## Lab it
-1. Lab: [flAWS](http://flaws.cloud/) — a guided tour of AWS IAM/S3 misconfigurations, no account needed to start
-2. Work the first levels; for each, note *which permission* made the step possible
-3. Map every step to an ATT&CK technique and write the CloudTrail event you'd alert on
+1. **Lab:** [flAWS](http://flaws.cloud/), a guided tour of AWS IAM and S3 misconfigurations that
+   needs no account to start. For the defender steps, use a free-tier AWS account you own.
+2. **Attack side:** work the first levels. For each, write down *which permission or setting*
+   made the step possible, and its ATT&CK technique.
+3. **Fix side:** in your own account, write the least-privilege policy above, run
+   `validate-policy` on it, then deliberately create a test policy with `"Action": "*"`.
+4. **Find it:** run the wildcard sweep and confirm it flags only the test policy. Delete it.
+5. **Alert side:** create and delete an access key for a test user, then run the
+   `lookup-events` query (CloudTrail can take up to ~15 minutes to show events). Expected
+   (illustrative values):
+
+    ```text
+    WILDCARD: arn:aws:iam::111122223333:policy/test-too-broad
+    2026-12-02T14:07:31+00:00  lab-admin  CreateAccessKey
+    2026-12-02T14:09:02+00:00  lab-admin  CreateAccessKey
+    ```
+
+!!! warning "Cost"
+    IAM, CloudTrail's 90-day event history and Access Analyzer's policy validation are free.
+    Delete test users, keys and policies when you finish, and set a billing alarm on any
+    account you use for labs.
 
 ## Check yourself
 1. In PaaS, who is responsible for patching the database engine — you or the provider?
 2. Why are long-lived access keys worse than an assumed role, even with the same permissions?
 3. Where does almost every cloud breach land on the shared-responsibility line, and why?
+4. Name the two levers in a policy that make it least-privilege, and point to each in the example above.
+5. Why is `CreateAccessKey` one of the first CloudTrail events to alert on?
 
 ## Go deeper
 - [Hacking the Cloud](https://hackingthe.cloud/) — the cross-provider technique encyclopedia

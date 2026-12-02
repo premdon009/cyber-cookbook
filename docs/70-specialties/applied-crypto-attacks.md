@@ -40,21 +40,32 @@ The misuse-to-attack table — this *is* the note:
 === "Linux"
 
     ```bash
-    # The attacker's first move is often just *recognising the mode*. ECB leaks visibly:
-    #   encrypt a bitmap with ECB vs CBC and the image is still recognisable under ECB.
-    # Inspect what a service negotiates (downgrade / weak-cipher review):
-    nmap --script ssl-enum-ciphers -p 443 <lab-host>
-    openssl s_client -connect <lab-host>:443 -tls1_2 </dev/null 2>/dev/null | openssl x509 -noout -text | head
+    # The attacker's first move is often just recognising the mode. ECB leaks visibly:
+    # encrypt a bitmap with ECB vs CBC and the image is still recognisable under ECB.
+
+    # Audit what a service you own negotiates (downgrade / weak-cipher review):
+    testssl.sh -p -s -U --jsonfile tls.json <lab-host>:443   # protocols, cipher classes, known vulns
+    sslscan --no-colour <lab-host>:443                       # fast list of accepted suites
+    nmap --script ssl-enum-ciphers -p 443 <lab-host>         # graded A-F per suite
+
+    # Pull just the serious findings out of testssl's JSON:
+    jq -r '.[] | select(.severity == "HIGH" or .severity == "CRITICAL") | "\(.id)\t\(.finding)"' tls.json
     ```
 
 === "Windows"
 
     ```powershell
-    # Review a service's TLS posture (constant-time / mode issues are code-level, but
-    # protocol downgrade and weak ciphers are configuration you can audit):
-    Test-NetConnection <lab-host> -Port 443
-    # For code review, the patterns above are language-agnostic: look for ECB, reused IVs,
-    # == on secrets, and missing AEAD.
+    # Windows' TLS stack is Schannel; its settings live in the registry. A missing key means
+    # "OS default" (recent Windows already disables TLS 1.0/1.1); Enabled=0 means explicitly off.
+    $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols'
+    foreach ($p in 'SSL 3.0','TLS 1.0','TLS 1.1','TLS 1.2','TLS 1.3') {
+      $k = Get-ItemProperty "$base\$p\Server" -ErrorAction SilentlyContinue
+      '{0,-8} Enabled={1} DisabledByDefault={2}' -f $p, $k.Enabled, $k.DisabledByDefault
+    }
+
+    # Cipher suites in preference order, and the weak ones still enabled:
+    Get-TlsCipherSuite | Where-Object Name -match '3DES|RC4|NULL|_CBC_' | Select-Object Name
+    Disable-TlsCipherSuite -Name 'TLS_RSA_WITH_3DES_EDE_CBC_SHA'   # remove one (lab host)
     ```
 
 ## Red view
@@ -79,15 +90,101 @@ and is illegal without authorisation — see [ethics & legal](../ethics-and-lega
   [Certificate Pinning](https://d3fend.mitre.org/technique/d3f:CertificatePinning/),
   [Credential Transmission Scoping](https://d3fend.mitre.org/technique/d3f:CredentialTransmissionScoping/)
 
+### Detection in practice
+**On the wire: what TLS actually got negotiated.** Zeek's `ssl.log` records the version and cipher
+of every handshake it sees, so the network tells you which clients and servers still use legacy
+protocols, whatever the config files claim:
+
+```bash
+# Legacy protocol versions or weak cipher families, with who was talking:
+zeek-cut ts id.orig_h id.resp_h server_name version cipher < ssl.log |
+  awk -F'\t' '$5 ~ /^(SSLv2|SSLv3|TLSv10|TLSv11)$/ || $6 ~ /RC4|3DES|NULL|EXPORT|anon/'
+
+# Which servers still accept non-AEAD (CBC) suites? Count per server:
+zeek-cut id.resp_h cipher < ssl.log | awk -F'\t' '$2 ~ /_CBC_/' | sort | uniq -c | sort -rn
+```
+
+Two other `ssl.log` signals are worth alerting on: a client that offers TLS 1.3 elsewhere but ends
+up on TLS 1.0 with one server (a possible downgrade), and certificate validation failures if you
+load Zeek's `validate-certs` policy script.
+
+**In code: catch the misuse before it ships.** Most of the table above is visible to static
+analysis. These [Semgrep](https://github.com/semgrep/semgrep) rules flag ECB mode and a MAC compared
+with `==` in Python; run them in CI as a blocking check:
+
+```yaml
+rules:
+  - id: aes-ecb-mode
+    languages: [python]
+    severity: ERROR
+    message: ECB mode leaks plaintext patterns. Use an AEAD (AESGCM or ChaCha20Poly1305).
+    pattern: cryptography.hazmat.primitives.ciphers.modes.ECB(...)
+  - id: mac-compared-with-eq
+    languages: [python]
+    severity: WARNING
+    message: Comparing a MAC with == leaks timing. Use hmac.compare_digest().
+    pattern-either:
+      - pattern: hmac.new(...).$DIGEST() == $X
+      - pattern: $X == hmac.new(...).$DIGEST()
+      - pattern: hmac.new(...).$DIGEST() != $X
+      - pattern: $X != hmac.new(...).$DIGEST()
+```
+
+```bash
+semgrep --metrics=off --config crypto-misuse.yml --error src/   # non-zero exit = finding
+```
+
+The same idea extends to other languages and misuses: hard-coded IVs, `random` instead of `secrets`
+for tokens, `MD5`/`SHA1` for passwords, and disabled certificate verification (`verify=False`).
+
 ## Lab it
-1. Lab: [CryptoHack](https://cryptohack.org/) (interactive, graded) and [Cryptopals](https://cryptopals.com/) (set 1–2 to start)
-2. Do the ECB and CBC sets — you'll *see* why ECB leaks and how an unauthenticated CBC falls to a padding oracle
-3. Review a small app of your own: find one misuse from the table and fix it with an AEAD construction
+1. **Lab:** [CryptoHack](https://cryptohack.org/) and [Cryptopals](https://cryptopals.com/) (sets 1–2)
+   for the attacks; for the defence, a Linux VM with Python, `testssl.sh` and Semgrep, plus one TLS
+   server you own (an `nginx` container is enough).
+2. **See ECB leak** with this short script (`pip install cryptography`):
+
+    ??? example "ecb_demo.py"
+
+        ```python
+        """Show why ECB leaks: two identical plaintext blocks give two identical ciphertext blocks."""
+        import os
+        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+        
+        key, iv = os.urandom(16), os.urandom(16)
+        plaintext = b"ATTACK AT DAWN!!" * 2          # two identical 16-byte blocks
+        
+        for name, mode in [("ECB", modes.ECB()), ("CBC", modes.CBC(iv))]:
+            enc = Cipher(algorithms.AES(key), mode).encryptor()
+            ct = enc.update(plaintext) + enc.finalize()
+            b1, b2 = ct[:16].hex(), ct[16:].hex()
+            print(f"{name}: {b1} {b2}  identical={b1 == b2}")
+        ```
+
+3. **Attack side:** do the ECB and CBC padding-oracle challenges on Cryptopals or CryptoHack, and
+   write down the one property of each mode that the attack relies on.
+4. **Config audit:** enable TLS 1.0 and a CBC suite on your lab server, scan it with `testssl.sh`,
+   capture a client handshake with Zeek, then restrict it to TLS 1.2+/AEAD and scan again.
+5. **Code audit:** run the Semgrep rules on `ecb_demo.py` and on a small app of your own. Expected
+   (hex values are random each run; output trimmed):
+
+    ```text
+    $ python3 ecb_demo.py
+    ECB: ef2dbfadab16493bed9aa120b1f218a3 ef2dbfadab16493bed9aa120b1f218a3  identical=True
+    CBC: fa72fb328cb4082374302211c95be64c 8881996d2b95f435740dd5dda6151d64  identical=False
+    $ semgrep --metrics=off --config crypto-misuse.yml ecb_demo.py
+       ❯❯❱ aes-ecb-mode
+              ECB mode leaks plaintext patterns. Use an AEAD (AESGCM or ChaCha20Poly1305).
+                8┆ for name, mode in [("ECB", modes.ECB()), ("CBC", modes.CBC(iv))]:
+    $ zeek-cut id.resp_h version cipher < ssl.log
+    10.10.0.20	TLSv10	TLS_RSA_WITH_AES_128_CBC_SHA
+    ```
 
 ## Check yourself
 1. Why does ECB mode leak information even though the block cipher itself is strong?
 2. What single property makes a padding-oracle attack possible, and which construction removes it?
 3. Why is `==` the wrong way to compare a MAC or token?
+4. In `ssl.log`, which two fields tell you a connection used a legacy or non-AEAD configuration, and why check the wire as well as the server config?
+5. Why does a Semgrep rule matching `hmac.new(...).hexdigest() == tag` catch a timing-attack risk that a TLS scan never could?
 
 ## Go deeper
 - [CryptoHack](https://cryptohack.org/) — modern, interactive applied-crypto challenges

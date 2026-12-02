@@ -44,23 +44,31 @@ stops you from quietly breaking what it used to catch.
 === "Linux"
 
     ```bash
-    # Lint + convert as a CI step (fails the build on a bad rule):
-    pip install sigma-cli
-    sigma check ./rules/                                  # schema / structure
-    sigma convert -t splunk -p splunk_windows ./rules/    # backend conversion must succeed
+    # Lint + convert locally exactly as CI will (fails on a bad rule):
+    python3 -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt          # pinned: sigma-cli, pySigma, backend, pipeline
+    sigma check rules/                       # schema, structure, tag validity
+    sigma convert -t splunk -p sysmon rules/ > /dev/null   # every rule must convert
 
-    # A positive test, conceptually: convert the rule, run the query over a known-bad
-    # dataset, assert >= 1 hit. A negative test asserts 0 hits over benign data.
+    # Run the behaviour tests (tests/run.sh, in Blue view below):
+    bash tests/run.sh
+
+    # Pin versions from a known-good environment so upgrades become reviewed changes:
+    pip freeze | grep -iE 'sigma' > requirements.txt
     ```
 
 === "Windows"
 
     ```powershell
-    # Same sigma-cli workflow in a Windows CI runner. Pin the Sigma + pySigma versions
-    # so a backend change can't silently alter your converted queries:
-    pip install sigma-cli==<pinned>
-    sigma version
-    sigma list targets          # available backends
+    # The same pipeline on a Windows runner or workstation:
+    py -m venv .venv; .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    sigma check rules\
+    sigma convert -t splunk -p sysmon rules\ | Out-Null
+
+    # Chainsaw has a native Windows build, so the EVTX tests run the same way:
+    .\chainsaw.exe hunt .\tests\schtasks_create\malicious.evtx -s .\rules\schtasks_create.yml `
+        --mapping .\mappings\sigma-event-logs-all.yml --json -q
     ```
 
 ## Red view
@@ -80,15 +88,88 @@ attack telemetry lab-sourced and sanitised before committing it ([ethics & legal
   pin converter versions so backend upgrades are a reviewed change, not a surprise
 - **D3FEND:** n/a — this is the engineering process around detections; individual rules carry their own mappings
 
+### Detection in practice
+**The CI job.** Every pull request that touches `rules/` must lint, convert and pass its tests
+before review even starts. A GitHub Actions sketch (pin the Chainsaw release like any dependency):
+
+```yaml
+name: detections
+on:
+  pull_request:
+    paths: ["rules/**", "tests/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: sigma check rules/
+      - run: sigma convert -t splunk -p sysmon rules/ > /dev/null
+      - name: Install Chainsaw (pinned) and its field mappings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.18.1 -R WithSecureOpenSource/chainsaw -p 'chainsaw_x86_64-unknown-linux-gnu.tar.gz'
+          mkdir -p tools/bin && tar -xzf chainsaw_x86_64-unknown-linux-gnu.tar.gz -C tools/bin
+          git clone --depth 1 --branch v2.18.1 https://github.com/WithSecureOpenSource/chainsaw tools/chainsaw-src
+      - run: bash tests/run.sh
+```
+
+**The test.** [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) runs Sigma rules directly
+against EVTX files, which makes a real assertion possible. Each rule gets a fixture folder: a
+`malicious.evtx` it **must** fire on (from a purple-team run or
+[EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) and a `benign.evtx`
+it **must not** fire on (a normal workday export from the same host type):
+
+```bash
+#!/usr/bin/env bash
+# tests/run.sh: rules/<name>.yml needs tests/<name>/malicious.evtx and tests/<name>/benign.evtx
+set -euo pipefail
+CHAINSAW=$(find tools/bin -type f -name 'chainsaw*' -perm -u+x | head -1)
+MAP=tools/chainsaw-src/mappings/sigma-event-logs-all.yml
+fail=0
+for rule in rules/*.yml; do
+  name=$(basename "$rule" .yml)
+  for kind in malicious benign; do
+    ev="tests/$name/$kind.evtx"
+    if [ ! -f "$ev" ]; then echo "MISSING $ev"; fail=1; continue; fi
+    hits=$("$CHAINSAW" hunt "$ev" -s "$rule" --mapping "$MAP" --json -q | jq length)
+    if [ "$kind" = malicious ] && [ "$hits" -lt 1 ]; then echo "FAIL $name: silent on $ev"; fail=1; fi
+    if [ "$kind" = benign ] && [ "$hits" -gt 0 ]; then echo "FAIL $name: $hits hit(s) on $ev"; fail=1; fi
+  done
+done
+exit "$fail"
+```
+
+A missing fixture fails the build too: "no test" should block a merge just as "failed test" does.
+
 ## Lab it
-1. Lab: a git repo of [SigmaHQ rules](https://sigmahq.io/), [sigma-cli](https://github.com/SigmaHQ/sigma-cli), and a few [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)
-2. Add a CI step that runs `sigma check` and `sigma convert` and fails on error
-3. Add one positive test (rule fires on the malicious EVTX) and one negative test (silent on a benign export); break a rule on purpose and watch CI catch it
+1. **Lab:** a git repo with a `rules/` folder holding two or three of your Sigma rules, a pinned
+   `requirements.txt`, [sigma-cli](https://github.com/SigmaHQ/sigma-cli),
+   [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw), and a few
+   [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) files.
+2. **Fixtures:** for each rule, copy a matching sample to `tests/<name>/malicious.evtx`, and export
+   a quiet hour from your lab VM's log (`wevtutil epl`) as `benign.evtx`.
+3. **Run locally:** `sigma check`, `sigma convert`, then `bash tests/run.sh`. All should pass.
+4. **CI:** push the workflow above, open a pull request, and see the job go green.
+5. **Break it on purpose:** in a second pull request, "tune" a rule by adding a filter that also
+   excludes the malicious case. CI should catch the regression (illustrative output):
+
+    ```text
+    Run bash tests/run.sh
+    FAIL schtasks_create: silent on tests/schtasks_create/malicious.evtx
+    Error: Process completed with exit code 1.
+    ```
 
 ## Check yourself
 1. Which test — positive or negative — guards against a false-positive fix silently breaking a detection?
 2. Why pin the Sigma / pySigma / backend versions in CI?
 3. How does a purple-team exercise supply test fixtures for this pipeline?
+4. Why should a missing test fixture fail the build, not just print a warning?
+5. Your benign fixture is one quiet hour from one lab VM. What false-positive risks can it never catch, and where do you find those instead?
 
 ## Go deeper
 - [SigmaHQ](https://sigmahq.io/) — the community rule library and the format your pipeline tests

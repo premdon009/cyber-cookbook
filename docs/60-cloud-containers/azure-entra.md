@@ -44,19 +44,37 @@ The identity attacks that matter:
     az login
     az account show
     az role assignment list --assignee <upn-or-objectId> -o table
+
     # Entra app registrations and their credentials (a common persistence spot):
     az ad app list --query "[].{name:displayName,appId:appId}" -o table
+    az ad app credential list --id <appId> -o table      # secrets + their end dates
+
+    # Read the directory audit log straight from Microsoft Graph:
+    az rest --method get \
+      --url 'https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$top=20' \
+      --query "value[].[activityDateTime,activityDisplayName,initiatedBy.user.userPrincipalName]" -o tsv
     ```
 
 === "Windows"
 
     ```powershell
     # Microsoft Graph PowerShell for the identity plane:
-    Connect-MgGraph -Scopes "Directory.Read.All","AuditLog.Read.All"
-    Get-MgUser -Top 5
-    # Sign-in logs — the blue-team goldmine (risky sign-ins, legacy auth, impossible travel):
+    Connect-MgGraph -Scopes "Directory.Read.All","AuditLog.Read.All","Application.Read.All"
+
+    # Which apps hold secrets or certificates? (each one is a credential to watch)
+    Get-MgApplication -All | Where-Object { $_.PasswordCredentials -or $_.KeyCredentials } |
+      Select-Object DisplayName, AppId,
+        @{n='Secrets'; e={$_.PasswordCredentials.Count}}, @{n='Certs'; e={$_.KeyCredentials.Count}}
+
+    # Who added a credential to a service principal recently?
+    Get-MgAuditLogDirectoryAudit -Filter "activityDisplayName eq 'Add service principal credentials'" -Top 20 |
+      Select-Object ActivityDateTime, @{n='By'; e={$_.InitiatedBy.User.UserPrincipalName}},
+        @{n='Target'; e={$_.TargetResources[0].DisplayName}}
+
+    # Sign-ins (risky, legacy auth, unusual IPs):
     Get-MgAuditLogSignIn -Top 20 |
-      Select-Object CreatedDateTime, UserPrincipalName, AppDisplayName, IpAddress, @{n='Status';e={$_.Status.ErrorCode}}
+      Select-Object CreatedDateTime, UserPrincipalName, AppDisplayName, IpAddress,
+        @{n='Status'; e={$_.Status.ErrorCode}}
     ```
 
 ## Red view
@@ -81,10 +99,60 @@ only** — see [ethics & legal](../ethics-and-legal.md).
   [Credential Rotation](https://d3fend.mitre.org/technique/d3f:CredentialRotation/),
   [Account Locking](https://d3fend.mitre.org/technique/d3f:AccountLocking/)
 
+### Detection in practice
+If Entra logs stream into a Log Analytics workspace (or Sentinel), these two KQL queries cover the
+two attacks this note cares most about. **First, persistence on an app:** a new secret or
+certificate on an app or service principal, or a consent grant
+([T1098.001](https://attack.mitre.org/techniques/T1098/001/),
+[T1528](https://attack.mitre.org/techniques/T1528/)):
+
+```kql
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName has_any ("service principal credentials", "Certificates and secrets",
+                               "Consent to application", "Add delegated permission grant")
+| extend Actor  = coalesce(tostring(InitiatedBy.user.userPrincipalName),
+                           tostring(InitiatedBy.app.displayName)),
+         Target = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Actor, Target, Result
+| order by TimeGenerated desc
+```
+
+**Second, legacy authentication,** which skips MFA entirely. Anything that isn't a browser or a
+modern client is legacy:
+
+```kql
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ClientAppUsed !in ("Browser", "Mobile Apps and Desktop clients")
+| summarize attempts = count(), succeeded = countif(ResultType == "0")
+    by UserPrincipalName, ClientAppUsed, IPAddress
+| order by succeeded desc
+```
+
+A success in the second query means legacy auth is still allowed somewhere: fix the policy, not
+just the user. Log retention and streaming depend on your licence (free tenants keep only a short
+window, and export needs a paid Entra tier), so on a free lab tenant use the Graph commands in the
+tabs above.
+
 ## Lab it
-1. Lab: a free Microsoft 365 developer / Azure free-tier tenant that you own
-2. Register an app, grant it a Graph permission, then find that grant in the audit log
-3. Build a Conditional Access policy that blocks legacy auth, and verify the block appears in sign-in logs
+1. **Lab:** a dedicated test tenant you own: the tenant that comes with an Azure free account,
+   or a Microsoft 365 developer sandbox if you qualify for one. No real users or mailboxes.
+2. **Persistence, attack side:** register an app, add a client secret to it, and grant it one
+   Microsoft Graph permission with admin consent.
+3. **Persistence, detect side:** find all three changes with `Get-MgAuditLogDirectoryAudit` (or
+   the first KQL query if you stream logs). Note who did it, when, and to which object.
+4. **Legacy auth:** turn on **security defaults** (free tenants), or a Conditional Access policy
+   that blocks legacy auth if you have Entra ID P1 (included in trial licences). Then try a legacy
+   protocol sign-in from a test client.
+5. **Confirm:** the audit log shows the app changes, and the sign-in log shows the blocked attempt
+   (illustrative values):
+
+    ```text
+    2026-12-02T16:20:44Z  Add service principal credentials   By: lab-admin@labtenant.onmicrosoft.com   Target: lab-app
+    2026-12-02T16:21:10Z  Consent to application              By: lab-admin@labtenant.onmicrosoft.com   Target: lab-app
+    2026-12-02T16:35:02Z  sign-in  alice@labtenant...  ClientAppUsed: Authenticated SMTP  Status: 53003 (blocked by policy)
+    ```
 
 !!! warning "Free tier & cost"
     Use a dedicated test tenant and the free tier. Don't test against a tenant tied to real mailboxes or
@@ -94,6 +162,8 @@ only** — see [ethics & legal](../ethics-and-legal.md).
 1. What's the difference between the Entra identity plane and the ARM resource plane?
 2. Why does token theft make "we require a strong password" insufficient on its own?
 3. Which log — sign-in or audit — shows an attacker adding a secret to an app registration?
+4. An attacker adds a secret to an existing app registration. Why is that quieter than creating a new user, and which audit event gives it away?
+5. Why does a successful legacy-auth sign-in matter even for a user who has MFA registered?
 
 ## Go deeper
 - [Hacking the Cloud — Azure](https://hackingthe.cloud/) — Entra/Azure technique write-ups

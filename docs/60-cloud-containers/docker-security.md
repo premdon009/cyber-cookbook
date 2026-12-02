@@ -44,21 +44,35 @@ The escape routes, and what closes them:
     # Inspect what a container was granted (the audit questions):
     docker inspect <ctr> --format '{{.HostConfig.Privileged}} {{.HostConfig.CapAdd}} {{.Mounts}}'
 
+    # Sweep every running container for the two worst grants:
+    docker ps -q | xargs docker inspect \
+      --format '{{.Name}} privileged={{.HostConfig.Privileged}} {{range .Mounts}}{{.Source}} {{end}}' |
+      grep -E 'privileged=true|docker\.sock'
+
     # Scan an image for CVEs, misconfig and secrets before running it:
     trivy image <image>:<tag>
 
     # Run with least privilege (the opposite of --privileged):
     docker run --read-only --cap-drop=ALL --security-opt no-new-privileges \
       --user 1000:1000 <image>
+
+    # Live feed of container starts, for a quick look without a SIEM:
+    docker events --filter event=start --format '{{.Actor.Attributes.name}} {{.Actor.Attributes.image}}'
     ```
 
 === "Windows"
 
     ```powershell
-    # Docker Desktop on Windows runs Linux containers in a managed VM, which adds a
-    # layer between container and the Windows host. The image + socket + capability rules
-    # are identical. Check the daemon isn't exposed on TCP without TLS:
-    docker context inspect
+    # Docker Desktop runs Linux containers in a managed VM; the image, socket and
+    # capability rules are identical. Windows-specific checks:
+    docker context inspect                                   # which daemon/endpoint am I talking to?
+    docker info --format '{{.OSType}} {{.SecurityOptions}}'  # linux/windows engine, seccomp etc.
+
+    # The daemon must never listen on TCP without TLS (2375 = plaintext, 2376 = TLS):
+    Get-NetTCPConnection -LocalPort 2375,2376 -State Listen -ErrorAction SilentlyContinue
+
+    # Windows containers: Hyper-V isolation gives each container its own kernel.
+    docker run --rm --isolation=hyperv mcr.microsoft.com/windows/nanoserver:ltsc2022 cmd /c ver
     ```
 
 ## Red view
@@ -83,15 +97,67 @@ goal is understanding why each control matters. **Lab host you own only** — se
   [Executable Allowlisting](https://d3fend.mitre.org/technique/d3f:ExecutableAllowlisting/),
   [Hardware-based Process Isolation](https://d3fend.mitre.org/technique/d3f:Hardware-basedProcessIsolation/)
 
+### Detection in practice
+**Runtime: Falco.** A custom rule in `/etc/falco/falco_rules.local.yaml` that fires when someone
+opens an interactive shell inside a container (the usual first step after `docker exec` or a
+web-app RCE). It builds on the `spawned_process` and `container` macros from Falco's default rules:
+
+```yaml
+- rule: Lab Interactive Shell in Container
+  desc: An interactive shell started inside a container, e.g. docker exec -it <ctr> sh
+  condition: >
+    spawned_process and container
+    and proc.name in (bash, sh, zsh, ash, dash)
+    and proc.tty != 0
+  output: >
+    Interactive shell in container (user=%user.name container=%container.name
+    image=%container.image.repository shell=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: NOTICE
+  tags: [container, shell, mitre_execution, T1609]
+```
+
+Falco's maintained rule files also cover privileged and sensitive-mount containers; check which
+ruleset (stable, incubating, sandbox) your install loads before writing your own.
+
+**Host: auditd on the socket.** Whoever talks to the Docker socket controls the host, so record
+every process that touches it (the CIS Docker Benchmark asks for the same). Use the real path:
+`/var/run` is a symlink to `/run` on modern distros.
+
+```bash
+# /etc/audit/rules.d/docker.rules
+-w /run/docker.sock -p rwa -k docker_sock
+-w /usr/bin/dockerd -p x -k docker_daemon
+-w /etc/docker/ -p wa -k docker_config
+
+# Who used the socket? (look for anything that isn't the docker CLI or your orchestrator)
+sudo ausearch -k docker_sock -i | grep -E 'comm=|exe=' | sort | uniq -c | sort -rn | head
+```
+
 ## Lab it
-1. Lab: a Docker host you own + [Falco](https://falco.org/)
-2. Launch a container with `-v /var/run/docker.sock:/var/run/docker.sock`, observe how trivially it controls the host, then remove it and re-test
-3. Scan an old image with [Trivy](https://github.com/aquasecurity/trivy); watch a Falco rule fire when you `docker exec` a shell into a running container
+1. **Lab:** a Linux VM you own with Docker, [Falco](https://falco.org/) (package or container
+   install), [Trivy](https://github.com/aquasecurity/trivy) and auditd. Snapshot it first.
+2. **Audit:** run [docker-bench-security](https://github.com/docker/docker-bench-security) and the
+   inspect sweep above. Note every WARN about the daemon, socket and containers.
+3. **Socket risk, safely:** start a throwaway container with
+   `-v /run/docker.sock:/var/run/docker.sock` and the docker CLI inside it. Run `docker ps` from
+   inside: it lists the **host's** containers. That is the whole lesson: the socket is the host.
+   Remove the container.
+4. **Detect:** add the auditd rules and the Falco rule above, then `docker exec -it <ctr> sh`
+   into any running container and check both sources.
+5. **Confirm:** Falco and auditd both recorded it (illustrative values):
+
+    ```text
+    Falco  16:42:07.311 Notice Interactive shell in container (user=root container=web1
+           image=nginx shell=sh parent=runc cmdline=sh)
+    auditd type=PATH name=/run/docker.sock ... comm="docker" exe="/usr/bin/docker" key="docker_sock"
+    ```
 
 ## Check yourself
 1. Why does mounting the Docker socket into a container effectively give it root on the host?
 2. A container is not a VM — what single fact about its isolation drives every escape route?
 3. Which runtime flags turn a default container into a least-privilege one?
+4. Why audit the Docker socket at the host rather than trying to detect its abuse from inside containers?
+5. The Falco rule requires a TTY (`proc.tty != 0`). Which attack does that miss (hint: a web-app RCE running `sh -c`), and what second condition would catch it?
 
 ## Go deeper
 - [containers, namespaces & cgroups](../10-linux/containers-namespaces-cgroups.md) — the kernel primitives under all of this
