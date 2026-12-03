@@ -59,6 +59,8 @@ def probe(url: str) -> tuple[str, str]:
                 continue
             if "timed out" in str(e) or isinstance(e, TimeoutError):
                 return "WARN", "timeout"  # often network/geo blocking, not a dead site
+            if "Network is unreachable" in str(e):
+                return "WARN", "network unreachable"  # no route from this machine (e.g. IPv6-only fallback)
             return "FAIL", type(e).__name__ + ": " + str(e)[:80]
     return "FAIL", "unreachable"
 

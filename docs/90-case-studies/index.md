@@ -24,7 +24,7 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2017 | [EternalBlue (MS17-010) → WannaCry, NotPetya](windows/eternalblue-wannacry-notpetya.md) | Windows / worms | Windows eval VM (exposure + detection only) |
 | 2018 | [Spectre / Meltdown](hardware/spectre-meltdown.md) | Hardware | n/a (concept) |
 | 2020 | Zerologon (CVE-2020-1472) | Windows / AD | GOAD (unpatched DC snapshot) |
-| 2020 | SolarWinds SUNBURST | Supply chain | n/a |
+| 2020 | [SolarWinds SUNBURST](supply-chain/solarwinds-sunburst.md) | Supply chain | n/a (Golden SAML: OTRF dataset) |
 | 2021 | ProxyLogon / ProxyShell | Windows / Exchange | n/a |
 | 2021 | PrintNightmare (CVE-2021-34527) | Windows | GOAD |
 | 2021 | Colonial Pipeline | Ransomware | n/a |
@@ -39,10 +39,10 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2023 | MOVEit Transfer (CVE-2023-34362) | Web / edge | n/a |
 | 2023 | Citrix Bleed (CVE-2023-4966) | Edge device | n/a |
 | 2023 | MGM Resorts (help-desk social engineering) | Identity / social engineering | n/a |
-| 2023 | Storm-0558 signing key | Cloud identity | n/a |
-| 2024 | Ivanti Connect Secure chain (CVE-2023-46805 / CVE-2024-21887) | Edge device | n/a |
-| 2024 | xz-utils backdoor (CVE-2024-3094) | Supply chain / Linux | n/a (concept) |
-| 2024 | Midnight Blizzard vs Microsoft | Cloud identity | n/a |
+| 2023 | [Storm-0558 signing key](identity-cloud/storm-0558.md) | Cloud identity | n/a |
+| 2024 | [Ivanti Connect Secure chain (CVE-2023-46805 / CVE-2024-21887)](web-edge/ivanti-connect-secure.md) | Edge device | n/a |
+| 2024 | [xz-utils backdoor (CVE-2024-3094)](supply-chain/xz-utils.md) | Supply chain / Linux | n/a (concept) |
+| 2024 | [Midnight Blizzard vs Microsoft](identity-cloud/midnight-blizzard.md) | Cloud identity | Splunk attack_data (OAuth grant logs) |
 | 2024 | Change Healthcare | Ransomware | n/a |
 | 2024 | Snowflake customer breaches | Cloud identity | n/a |
 | 2024 | regreSSHion (CVE-2024-6387) | Linux / OpenSSH | VM with an old OpenSSH |
