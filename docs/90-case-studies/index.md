@@ -22,7 +22,7 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2016 | [Dirty COW (CVE-2016-5195)](linux/dirty-cow.md) | Linux kernel | VM with an old kernel |
 | 2017 | [Equifax / Apache Struts2 (CVE-2017-5638)](web-edge/equifax-struts2.md) | Web | Vulhub |
 | 2017 | [EternalBlue (MS17-010) → WannaCry, NotPetya](windows/eternalblue-wannacry-notpetya.md) | Windows / worms | Windows eval VM (exposure + detection only) |
-| 2018 | Spectre / Meltdown | Hardware | n/a (concept) |
+| 2018 | [Spectre / Meltdown](hardware/spectre-meltdown.md) | Hardware | n/a (concept) |
 | 2020 | Zerologon (CVE-2020-1472) | Windows / AD | GOAD (unpatched DC snapshot) |
 | 2020 | SolarWinds SUNBURST | Supply chain | n/a |
 | 2021 | ProxyLogon / ProxyShell | Windows / Exchange | n/a |
