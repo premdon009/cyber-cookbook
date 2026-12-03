@@ -28,11 +28,11 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2021 | [ProxyLogon / ProxyShell](windows/proxylogon-proxyshell.md) | Windows / Exchange | Splunk attack_data (IIS + Exchange logs) |
 | 2021 | [PrintNightmare (CVE-2021-34527)](windows/printnightmare.md) | Windows | Splunk attack_data (Sysmon + PrintService) |
 | 2021 | [Colonial Pipeline](ransomware-worms/colonial-pipeline.md) | Ransomware | synthetic VPN logs |
-| 2021 | Kaseya VSA | Supply chain / ransomware | n/a |
-| 2021 | Log4Shell (CVE-2021-44228) | Web / Java | Vulhub |
-| 2022 | PwnKit (CVE-2021-4034) | Linux | Vulhub / old distro VM |
-| 2022 | Dirty Pipe (CVE-2022-0847) | Linux kernel | VM with an old kernel |
-| 2022 | Follina (CVE-2022-30190) | Windows / Office | n/a |
+| 2021 | [Kaseya VSA](supply-chain/kaseya-vsa.md) | Supply chain / ransomware | synthetic process events + Sigma→SQLite |
+| 2021 | [Log4Shell (CVE-2021-44228)](web-edge/log4shell.md) | Web / Java | stand-in jars + synthetic log; Vulhub |
+| 2022 | [PwnKit (CVE-2021-4034)](linux/pwnkit.md) | Linux | stand-in tree; Vulhub (QEMU) |
+| 2022 | [Dirty Pipe (CVE-2022-0847)](linux/dirty-pipe.md) | Linux kernel | synthetic passwd + auditd log |
+| 2022 | [Follina (CVE-2022-30190)](windows/follina.md) | Windows / Office | Splunk attack_data (Sysmon + 4688) |
 | 2022 | Uber (MFA fatigue) | Identity / social engineering | n/a |
 | 2022 | LastPass | Identity / cloud | n/a |
 | 2023 | 3CX | Supply chain | n/a |
