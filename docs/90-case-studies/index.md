@@ -23,11 +23,11 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2017 | [Equifax / Apache Struts2 (CVE-2017-5638)](web-edge/equifax-struts2.md) | Web | Vulhub |
 | 2017 | [EternalBlue (MS17-010) → WannaCry, NotPetya](windows/eternalblue-wannacry-notpetya.md) | Windows / worms | Windows eval VM (exposure + detection only) |
 | 2018 | [Spectre / Meltdown](hardware/spectre-meltdown.md) | Hardware | n/a (concept) |
-| 2020 | Zerologon (CVE-2020-1472) | Windows / AD | GOAD (unpatched DC snapshot) |
+| 2020 | [Zerologon (CVE-2020-1472)](windows/zerologon.md) | Windows / AD | Splunk attack_data (4742 sample) |
 | 2020 | [SolarWinds SUNBURST](supply-chain/solarwinds-sunburst.md) | Supply chain | n/a (Golden SAML: OTRF dataset) |
-| 2021 | ProxyLogon / ProxyShell | Windows / Exchange | n/a |
-| 2021 | PrintNightmare (CVE-2021-34527) | Windows | GOAD |
-| 2021 | Colonial Pipeline | Ransomware | n/a |
+| 2021 | [ProxyLogon / ProxyShell](windows/proxylogon-proxyshell.md) | Windows / Exchange | Splunk attack_data (IIS + Exchange logs) |
+| 2021 | [PrintNightmare (CVE-2021-34527)](windows/printnightmare.md) | Windows | Splunk attack_data (Sysmon + PrintService) |
+| 2021 | [Colonial Pipeline](ransomware-worms/colonial-pipeline.md) | Ransomware | synthetic VPN logs |
 | 2021 | Kaseya VSA | Supply chain / ransomware | n/a |
 | 2021 | Log4Shell (CVE-2021-44228) | Web / Java | Vulhub |
 | 2022 | PwnKit (CVE-2021-4034) | Linux | Vulhub / old distro VM |
