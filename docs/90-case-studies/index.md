@@ -43,9 +43,9 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2024 | [Ivanti Connect Secure chain (CVE-2023-46805 / CVE-2024-21887)](web-edge/ivanti-connect-secure.md) | Edge device | n/a |
 | 2024 | [xz-utils backdoor (CVE-2024-3094)](supply-chain/xz-utils.md) | Supply chain / Linux | n/a (concept) |
 | 2024 | [Midnight Blizzard vs Microsoft](identity-cloud/midnight-blizzard.md) | Cloud identity | Splunk attack_data (OAuth grant logs) |
-| 2024 | Change Healthcare | Ransomware | n/a |
+| 2024 | [Change Healthcare](ransomware-worms/change-healthcare.md) | Ransomware | Synthetic sign-in log (DuckDB) + Sigma + PowerShell sweep |
 | 2024 | [Snowflake customer breaches](identity-cloud/snowflake.md) | Cloud identity | Mock account-usage tables in DuckDB |
-| 2024 | regreSSHion (CVE-2024-6387) | Linux / OpenSSH | VM with an old OpenSSH |
+| 2024 | [regreSSHion (CVE-2024-6387)](linux/regresshion.md) | Linux / OpenSSH | Log hunt (Python) + host check (bash), no exploit |
 | 2024 | Salt Typhoon telecom intrusions | Nation-state / telecom | n/a |
 | 2024 | CrowdStrike outage (not a hack) | Resilience | n/a |
 | 2025 | EchoLeak in M365 Copilot (CVE-2025-32711) | AI | links to the [AI](../80-ai/index.md) track |
