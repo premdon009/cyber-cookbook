@@ -86,6 +86,12 @@ def main() -> int:
     urls = collect(args.only_resources)
     with ThreadPoolExecutor(args.workers) as pool:
         results = dict(zip(urls, pool.map(probe_with_retry, urls)))
+    # Retries inside the burst can still hit a host that is throttling; re-probe those one at a
+    # time once the pool has finished, so the host has calmed down.
+    for url, (status, detail) in list(results.items()):
+        if status == "FAIL" and any(s in detail for s in ("refused", "reset")):
+            time.sleep(5)
+            results[url] = probe(url)
 
     counts = {"OK": 0, "WARN": 0, "FAIL": 0}
     for url in sorted(urls):
