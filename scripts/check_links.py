@@ -12,6 +12,7 @@ import argparse
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -65,6 +66,17 @@ def probe(url: str) -> tuple[str, str]:
     return "FAIL", "unreachable"
 
 
+def probe_with_retry(url: str) -> tuple[str, str]:
+    # Hosts such as web.archive.org refuse or reset connections when many arrive at once; a refusal
+    # from a host that is up is rate limiting, not a dead link, so back off and try again.
+    for attempt in range(3):
+        status, detail = probe(url)
+        if status != "FAIL" or not any(s in detail for s in ("refused", "reset")):
+            break
+        time.sleep(10 * (attempt + 1))
+    return status, detail
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only-resources", action="store_true")
@@ -73,7 +85,7 @@ def main() -> int:
 
     urls = collect(args.only_resources)
     with ThreadPoolExecutor(args.workers) as pool:
-        results = dict(zip(urls, pool.map(probe, urls)))
+        results = dict(zip(urls, pool.map(probe_with_retry, urls)))
 
     counts = {"OK": 0, "WARN": 0, "FAIL": 0}
     for url in sorted(urls):
