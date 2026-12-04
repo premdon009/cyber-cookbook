@@ -46,10 +46,10 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2024 | [Change Healthcare](ransomware-worms/change-healthcare.md) | Ransomware | Synthetic sign-in log (DuckDB) + Sigma + PowerShell sweep |
 | 2024 | [Snowflake customer breaches](identity-cloud/snowflake.md) | Cloud identity | Mock account-usage tables in DuckDB |
 | 2024 | [regreSSHion (CVE-2024-6387)](linux/regresshion.md) | Linux / OpenSSH | Log hunt (Python) + host check (bash), no exploit |
-| 2024 | Salt Typhoon telecom intrusions | Nation-state / telecom | n/a |
+| 2024 | [Salt Typhoon telecom intrusions](nation-state/salt-typhoon.md) | Nation-state / telecom | Config drift (Python) + Sigma + flow hunt (DuckDB) |
 | 2024 | CrowdStrike outage (not a hack) | Resilience | n/a |
 | 2025 | EchoLeak in M365 Copilot (CVE-2025-32711) | AI | links to the [AI](../80-ai/index.md) track |
-| 2025 | SharePoint "ToolShell" (CVE-2025-53770) | Windows / web | n/a |
+| 2025 | [SharePoint "ToolShell" (CVE-2025-53770)](windows/toolshell.md) | Windows / web | IIS log hunt (Python) + Sigma + PowerShell check |
 | 2025–26 | *researched in P7* | | |
 
 "n/a" for lab repro means no safe, purpose-built environment exists. Those cases are studied from
