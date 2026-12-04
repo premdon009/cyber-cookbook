@@ -179,6 +179,6 @@ The logs here are synthetic; the dates and accounts are invented.
 ## Sources
 - [CISA/FBI AA21-131A: DarkSide ransomware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a) (2021-05-11, revised): TTPs, ATT&CK IDs, mitigations, no OT movement
 - [Joseph Blount, written Senate testimony](https://web.archive.org/web/20230107004028/https://www.hsgac.senate.gov/imo/media/doc/Testimony-Blount-2021-06-08.pdf) (2021-06-08, archived): times, shutdown scale, legacy VPN profile, restart
-- [DOJ: Department of Justice seizes $2.3 million in cryptocurrency paid to DarkSide](https://web.archive.org/web/2021/https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside) (2021-06-07, archived): ransom and seizure amounts
+- [DOJ: Department of Justice seizes $2.3 million in cryptocurrency paid to DarkSide](https://web.archive.org/web/20211231205329/https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside) (2021-06-07, archived): ransom and seizure amounts
 - [FBI statement on compromise of Colonial Pipeline networks](https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks) (2021-05-10): attribution to DarkSide
 - [TSA: DHS announces new cybersecurity requirements for critical pipeline owners and operators](https://www.tsa.gov/news/press/releases/2021/05/27/dhs-announces-new-cybersecurity-requirements-critical-pipeline) (2021-05-27): the first security directive

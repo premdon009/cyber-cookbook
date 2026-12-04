@@ -33,18 +33,18 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2022 | [PwnKit (CVE-2021-4034)](linux/pwnkit.md) | Linux | stand-in tree; Vulhub (QEMU) |
 | 2022 | [Dirty Pipe (CVE-2022-0847)](linux/dirty-pipe.md) | Linux kernel | synthetic passwd + auditd log |
 | 2022 | [Follina (CVE-2022-30190)](windows/follina.md) | Windows / Office | Splunk attack_data (Sysmon + 4688) |
-| 2022 | Uber (MFA fatigue) | Identity / social engineering | n/a |
-| 2022 | LastPass | Identity / cloud | n/a |
+| 2022 | [Uber (MFA fatigue)](identity-cloud/uber-2022.md) | Identity / social engineering | Synthetic sign-in logs + fake share |
+| 2022 | [LastPass](identity-cloud/lastpass-2022.md) | Identity / cloud | Synthetic CloudTrail + PBKDF2 timing |
 | 2023 | 3CX | Supply chain | n/a |
 | 2023 | MOVEit Transfer (CVE-2023-34362) | Web / edge | n/a |
 | 2023 | Citrix Bleed (CVE-2023-4966) | Edge device | n/a |
-| 2023 | MGM Resorts (help-desk social engineering) | Identity / social engineering | n/a |
+| 2023 | [MGM Resorts (help-desk social engineering)](identity-cloud/mgm-resorts.md) | Identity / social engineering | Synthetic Okta System Log + Splunk attack_data |
 | 2023 | [Storm-0558 signing key](identity-cloud/storm-0558.md) | Cloud identity | n/a |
 | 2024 | [Ivanti Connect Secure chain (CVE-2023-46805 / CVE-2024-21887)](web-edge/ivanti-connect-secure.md) | Edge device | n/a |
 | 2024 | [xz-utils backdoor (CVE-2024-3094)](supply-chain/xz-utils.md) | Supply chain / Linux | n/a (concept) |
 | 2024 | [Midnight Blizzard vs Microsoft](identity-cloud/midnight-blizzard.md) | Cloud identity | Splunk attack_data (OAuth grant logs) |
 | 2024 | Change Healthcare | Ransomware | n/a |
-| 2024 | Snowflake customer breaches | Cloud identity | n/a |
+| 2024 | [Snowflake customer breaches](identity-cloud/snowflake.md) | Cloud identity | Mock account-usage tables in DuckDB |
 | 2024 | regreSSHion (CVE-2024-6387) | Linux / OpenSSH | VM with an old OpenSSH |
 | 2024 | Salt Typhoon telecom intrusions | Nation-state / telecom | n/a |
 | 2024 | CrowdStrike outage (not a hack) | Resilience | n/a |
