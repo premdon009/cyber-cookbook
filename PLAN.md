@@ -176,6 +176,9 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
   Blue view, real Windows tabs, fuller labs, 5 check questions); linked 12 notes missing from the roadmap
 - **P6 AI track** (80 + `lab/ai-lab.md`) ✅ DONE 2026-12-02: 18 notes + the AI lab; ATLAS IDs checked
   against the release YAML, every script and rule tested (stubbed Ollama where no model was needed)
+- **P7a Case studies** ✅ DONE 2026-12-04: the 36 planned cases, each with tested detections (Python,
+  Sigma, DuckDB, PowerShell and shell, as fits) and facts checked against 2+ primary sources; unconfirmed
+  items listed in `docs/90-case-studies/verification-notes.md`
 - **P7 Case studies** (90), split into **P7a** (the 36 planned cases) and **P7b** (2025–26
   research + final cross-link pass): all the cases above, plus newly researched 2025–2026 incidents; each case
   links back to its topic notes (e.g. Zerologon → Windows/AD auth), then a final roadmap cross-link pass

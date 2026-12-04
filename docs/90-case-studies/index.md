@@ -3,11 +3,12 @@
 Real incidents are where the topics connect. Each case explains **how it worked**, the
 **attack chain mapped to ATT&CK**, the **attacker's and defender's use case**, and how
 to **reproduce it safely** in the lab where a purpose-built vulnerable environment exists.
-Every case follows the [case-study template](../note-templates/case-study.md).
+Every case follows the [case-study template](../note-templates/case-study.md), and its facts are
+checked against two or more primary sources. Where a fact or a test couldn't be confirmed, it's
+listed in [what couldn't be verified](verification-notes.md).
 
 !!! info "Status"
-    The cases are written in phase **P7**, which also adds researched 2025–2026 incidents.
-    Linked rows are written; the rest are still planned.
+    The 36 planned cases are written (phase P7a). Phase P7b adds researched 2025–2026 incidents.
     New incidents are picked from the [watchlist](watchlist.md).
 
 ## Cases
@@ -47,8 +48,8 @@ Every case follows the [case-study template](../note-templates/case-study.md).
 | 2024 | [Snowflake customer breaches](identity-cloud/snowflake.md) | Cloud identity | Mock account-usage tables in DuckDB |
 | 2024 | [regreSSHion (CVE-2024-6387)](linux/regresshion.md) | Linux / OpenSSH | Log hunt (Python) + host check (bash), no exploit |
 | 2024 | [Salt Typhoon telecom intrusions](nation-state/salt-typhoon.md) | Nation-state / telecom | Config drift (Python) + Sigma + flow hunt (DuckDB) |
-| 2024 | CrowdStrike outage (not a hack) | Resilience | n/a |
-| 2025 | EchoLeak in M365 Copilot (CVE-2025-32711) | AI | links to the [AI](../80-ai/index.md) track |
+| 2024 | [CrowdStrike outage (not a hack)](resilience/crowdstrike-outage.md) | Resilience | Crash-storm query (DuckDB) + PowerShell readiness + Sigma |
+| 2025 | [EchoLeak in M365 Copilot (CVE-2025-32711)](ai/echoleak.md) | AI | Copilot audit hunt (Python) + Markdown output guard (Python) |
 | 2025 | [SharePoint "ToolShell" (CVE-2025-53770)](windows/toolshell.md) | Windows / web | IIS log hunt (Python) + Sigma + PowerShell check |
 | 2025–26 | *researched in P7* | | |
 

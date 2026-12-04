@@ -17,8 +17,8 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P4 | `docs/40-blue-team/` | ✅ 2026-12-02 |
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ✅ 2026-12-02 |
 | P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ✅ 2026-12-02 |
-| P7a | `docs/90-case-studies/`: the 36 planned cases | ⏳ in progress |
-| P7b | 2025–26 researched incidents + final cross-link pass | ⏳ after P7a |
+| P7a | `docs/90-case-studies/`: the 36 planned cases | ✅ 2026-12-04 |
+| P7b | 2025–26 researched incidents + final cross-link pass | ⏳ next |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.
@@ -150,6 +150,27 @@ with `gh run list`.
   - **Other gotchas:**
     - DuckDB shows timestamps in local time (IST) unless you `SET TimeZone = 'UTC'`.
     - `genai.owasp.org` returns 403 to `check_links.py` (WARN) but is live in a browser.
+- **P7a (case studies) lessons.**
+  - **Helpers** in `~/cyber-cookbook-data/scratch/tools/`: `case_check.py NOTE` (depth gate: ≥110
+    lines, card fields, 8 sections, ≥4 dated timeline bullets, mermaid, ≥4 ATT&CK links, ethics link,
+    fenced block under `### Detection in practice`, **3–5** Lessons bullets each with a topic link),
+    `ids_check.py`, `link_case.py INDEX 'row text' rel/path.md 'lab text'` (flips an index row to a link).
+    Keep each tested script in scratch and check it's byte-identical to the note's fenced block.
+  - **ATT&CK rename seen in P7a:** T1656 Impersonation → **T1684.001** Social Engineering: Impersonation.
+  - **Unreadable to scripts:** SEC EDGAR and HHS pages return 403 to curl; the Aim Security blog 403s
+    (use a web.archive.org copy). archive.org refuses or resets bursts of connections, which is why
+    `check_links.py` now retries, then re-probes refused URLs one at a time after the burst;
+    cite archive copies sparingly and prefer a live original (e.g. `justice.gov/archives/...`).
+  - **Facts that needed care:** `EnableCertPaddingCheck` is a REG_DWORD `1` set under both `Wintrust\Config`
+    and its `Wow6432Node` twin; Citrix Bleed's session-kill commands come from Citrix's blog (Mandiant's
+    list differs slightly); OpenSSH 9.8 changed the "Timeout before authentication" log line, so a
+    regreSSHion hunt must match both formats; CrowdStrike's own remediation hub inverts the RCA's
+    20-vs-21 field counts (follow the RCA).
+  - **Testing gotchas:** a semicolon inside a SQL comment breaks the split-on-`;` DuckDB runner;
+    `reagentc /info` needs elevation and otherwise prints "Operation failed: 5", so readiness scripts
+    must match Enabled/Disabled explicitly and fall back to `[CHECK]`.
+  - Facts the cases couldn't confirm are listed on `docs/90-case-studies/verification-notes.md`;
+    keep it in step when a case is revised.
 - **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

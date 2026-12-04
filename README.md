@@ -39,7 +39,7 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | P4 | Blue team | ✅ |
 | P5 | Purple team, cloud & containers, specialties | ✅ |
 | P6 | AI track + AI lab | ✅ |
-| P7a | Case studies: the 36 famous CVEs & hacks | ⏳ |
+| P7a | Case studies: the 36 famous CVEs & hacks | ✅ |
 | P7b | Case studies: researched 2025–26 incidents + final cross-link pass | ⏳ |
 
 ## Ethics
