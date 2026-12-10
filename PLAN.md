@@ -187,7 +187,8 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
   (CVE-2025-20333 / CVE-2025-20362), the Shai-Hulud npm worm, and Salesloft Drift → Salesforce (UNC6395);
   index table, reciprocal case↔case links, topic→case back-links and verification notes updated
 - **Watchlist cases** (ongoing, one per session, numbered W1, W2…): W1 ✅ 2026-12-10, RDP password spray →
-  RansomHub (The DFIR Report, 2025-06-30; corroborated by CISA AA24-242A)
+  RansomHub (The DFIR Report, 2025-06-30; corroborated by CISA AA24-242A); W2 ✅ 2026-12-10, Bing SEO
+  poisoning → Bumblebee → Akira (The DFIR Report, 2025-08-05 flash + 2026-06-29 full; Cyjax, CISA AA24-109A)
 - **P8 Enterprise depth, arsenal & FDE** ✅ DONE 2026-12-10 (added after P7a, before P7b): an additive
   enrichment pass in six sub-phases — P8a enterprise SOC tooling (Sentinel/KQL, osquery); P8b EDR/XDR
   internals + corporate egress/C2 stealth (concept + detection only); P8c PAM, data governance/DLP, email

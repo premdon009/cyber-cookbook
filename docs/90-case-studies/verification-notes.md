@@ -282,6 +282,15 @@ Each case study confirms its facts from two or more primary sources. Where that 
 - **Bulk API 2.0 specifics:** the "Bulk API 2.0 job created and deleted within minutes" detail is from Cloudflare's own tenant (single victim); GTIG confirms only that query jobs were deleted while logs survived. ATT&CK mapping is the cookbook's.
 - **All tests synthetic:** the DuckDB hunt ran on a hand-built `event_log` table modelled on Salesforce Event Monitoring field names; real exports differ. IOC IP/UA lists are the published sets and must be refreshed from the live feed before blocking.
 
+## [Bing SEO poisoning → Bumblebee → Akira (DFIR Report)](ransomware-worms/bing-seo-bumblebee-akira.md)
+
+- **One publisher for the intrusion:** the timeline, accounts, tools and volumes come from The DFIR Report's flash alert (2025-08-05) and full report (2026-06-29), which share authors and data. The victim isn't named, so no independent account of this intrusion exists. Cyjax (2025-05-19) corroborates the Bumblebee-via-Bing-SEO-poisoning campaign but not OpManager or Akira; CISA AA24-109A (revised 2025-11-13) corroborates the Akira affiliates' playbook (RustDesk, FileZilla, comsvcs MiniDump, Veeam credential theft), not this case.
+- **Dates:** the report says July 2025 and gives day numbers and hours since initial access, not calendar dates. It places the RustDesk install on the first day in one passage and on the second day in another; the note says "day 1" for the first install, as the case summary does.
+- **Exfiltration volume:** the summary says "over 75 GB", the body "roughly 77 GB", and the two Zeek sessions list 39.28 GB and 41.77 GB, although the second session's byte count (41,177,980,833) is 41.18 GB. The note says "about 75–80 GB". The roughly 2.5 GB sent over the SSH tunnel from a DC is a separate transfer.
+- **Second intrusion:** the Swisscom B2B CSIRT case (fake Advanced IP Scanner site) is mentioned only as context; its details weren't checked against a Swisscom publication.
+- **Detection rules:** several of the report's rules are private, so the note cites only public SigmaHQ titles and the Emerging Threats signature names. No hashes, IPs or live domains are copied; the lookalike domain is defanged.
+- **Detection testing:** both Sigma rules passed `sigma check` and, converted to SQLite, matched only the malicious rows of a four-row synthetic table. `new_admin_fast_use.sql` was tested in DuckDB on synthetic events only. `msi_from_user_folders.ps1` ran on Windows PowerShell 5.1 against a real Application log (benign installers from Downloads and Temp); the expected output in the note is illustrative, with names changed.
+
 ## How to help
 
 If you can confirm or correct any item above from a primary source, please open an issue or a pull request on the repository and cite the source. Vendor advisories, NVD or CISA entries, court or regulator filings, and the researcher's own write-up are the most useful.

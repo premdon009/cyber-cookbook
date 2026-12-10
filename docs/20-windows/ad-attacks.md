@@ -171,4 +171,5 @@ Only in GOAD or a lab you own; read [Ethics & legal](../ethics-and-legal.md) fir
 - [Orange Cyberdefense mindmaps](https://orange-cyberdefense.github.io/ocd-mindmaps/): the AD mindmap as a checklist.
 - [GOAD](https://orange-cyberdefense.github.io/GOAD/): the project's walkthroughs for each misconfiguration.
 - Case study: [RDP password spray → RansomHub](../90-case-studies/ransomware-worms/rdp-spray-ransomhub.md) — DCSync run from a sprayed admin account, with a tested 4662 Sigma rule
+- Case study: [Bing SEO poisoning → Bumblebee → Akira](../90-case-studies/ransomware-worms/bing-seo-bumblebee-akira.md) — new accounts added to Enterprise Admins within a minute, with a tested DuckDB query
 - Next: [lateral movement](lateral-movement.md) · [AD hardening](ad-hardening.md)

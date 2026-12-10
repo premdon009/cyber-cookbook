@@ -157,4 +157,5 @@ Only in your own lab; read [Ethics & legal](../ethics-and-legal.md) first.
 - [Active Directory Security (adsecurity.org)](https://adsecurity.org/): credential theft and how to limit it.
 - [The Hacker Recipes](https://www.thehacker.recipes/): the credential-dumping pages explain each store.
 - [Microsoft - CNG DPAPI](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-dpapi).
+- Case study: [Bing SEO poisoning → Bumblebee → Akira](../90-case-studies/ransomware-worms/bing-seo-bumblebee-akira.md) — `ntds.dit` copied with `wbadmin` and Veeam's stored passwords decrypted with DPAPI, with tested Sigma rules
 - Next: [AD fundamentals](ad-fundamentals.md) · [Kerberos & NTLM](kerberos-ntlm.md) · [lateral movement](lateral-movement.md)

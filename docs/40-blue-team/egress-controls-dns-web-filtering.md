@@ -138,3 +138,4 @@ falsepositives:
 - [C2 concepts & infrastructure](../30-red-team/c2-concepts.md) — the attacker's side of this chokepoint.
 - [Network security monitoring: Zeek & Suricata](nsm-zeek-suricata.md) — where these detections run.
 - [SANS — Detecting DNS tunnelling](https://www.sans.org/white-papers/34152/) — the classic method write-up.
+- Case study: [Bing SEO poisoning → Bumblebee → Akira](../90-case-studies/ransomware-worms/bing-seo-bumblebee-akira.md) — a lookalike download site, DGA C2, a reverse SSH tunnel and 75+ GB out over SFTP

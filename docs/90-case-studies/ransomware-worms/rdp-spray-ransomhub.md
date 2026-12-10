@@ -288,7 +288,8 @@ There's nothing to exploit. The lab finds the spray, the DCSync and the exposed 
 - Exfiltration on day 3 and encryption on day 6 left three days to catch it; detections earlier in
   the chain are worth more ([detection engineering](../../40-blue-team/detection-engineering-sigma.md)).
 - Compare [Change Healthcare](change-healthcare.md) and [Colonial Pipeline](colonial-pipeline.md):
-  the same steal-then-encrypt playbook, entered through a remote-access login without MFA
+  the same steal-then-encrypt playbook, entered through a remote-access login without MFA, and
+  [Bing SEO poisoning → Bumblebee → Akira](bing-seo-bumblebee-akira.md), entered through a fake installer
   ([incident response](../../40-blue-team/incident-response-lifecycle.md)).
 
 ## Sources

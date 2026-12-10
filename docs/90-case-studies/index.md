@@ -10,7 +10,8 @@ listed in [what couldn't be verified](verification-notes.md).
 !!! info "Status"
     The 36 planned cases (phase P7a) plus the first researched 2025–2026 incidents (phase P7b) are
     written. Further incidents are picked from the [watchlist](watchlist.md) and added as they're
-    researched: the first was [RDP password spray → RansomHub](ransomware-worms/rdp-spray-ransomhub.md).
+    researched: the first was [RDP password spray → RansomHub](ransomware-worms/rdp-spray-ransomhub.md),
+    then [Bing SEO poisoning → Bumblebee → Akira](ransomware-worms/bing-seo-bumblebee-akira.md).
 
 ## Cases
 
@@ -56,6 +57,7 @@ listed in [what couldn't be verified](verification-notes.md).
 | 2025 | [Citrix Bleed 2 (CVE-2025-5777)](web-edge/citrix-bleed-2.md) | Edge device | ns.log session hunt (Python), no exploit |
 | 2025 | [Cisco ASA/FTD zero-days / ArcaneDoor (CVE-2025-20333, CVE-2025-20362)](web-edge/cisco-asa-arcanedoor.md) | Edge device / firmware | Offline firmware-dump signature scan (Python) |
 | 2025 | [Salesloft Drift → Salesforce (UNC6395)](identity-cloud/salesloft-drift.md) | Cloud identity / SaaS supply chain | Mock Event Monitoring table in DuckDB |
+| 2025 | [Bing SEO poisoning → Bumblebee → Akira (DFIR Report)](ransomware-worms/bing-seo-bumblebee-akira.md) | Ransomware | MSI-origin hunt (PowerShell) + new-admin query (DuckDB) + wbadmin/Veeam Sigma |
 | 2025–26 | [Shai-Hulud npm worm](supply-chain/shai-hulud-npm-worm.md) | Supply chain | npm dependency-tree IOC scan (Python) |
 
 "n/a" for lab repro means no safe, purpose-built environment exists. Those cases are studied from
