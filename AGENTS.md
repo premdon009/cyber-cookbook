@@ -52,7 +52,7 @@ unset VIRTUAL_ENV; export NO_MKDOCS_2_WARNING=1   # outer venvs confuse uv; sile
 uv sync
 uv run mkdocs serve                               # preview at http://127.0.0.1:8000
 uv run python scripts/gen_catalog.py              # after editing resources.yml
-uv run python scripts/check_links.py              # 0 FAIL required; WARN = bot-blocked, check by hand
+uv run python scripts/check_links.py              # 0 FAIL required; WARN = check by hand, then add to KNOWN_BLOCKED
 uv run python scripts/fetch_resources.py --dry-run
 ```
 
@@ -192,6 +192,13 @@ with `gh run list`.
   W3 (FortiJump) showed vendor appliances need a custom Sigma logsource (`product: fortimanager`
   passes `sigma check`) and that a vendor advisory can name the same daemon two ways (`fgfmsd` in the
   title, `fgfmd` in the body): pick one, quote the title unchanged, and log it in verification-notes.
+- **Link WARNs (2026-12-10 pass):** `check_links.py` has a reviewed `KNOWN_BLOCKED` prefix list
+  (genai.owasp.org, sec.gov EDGAR, horizon3, Cisco CSA, GAO, Intel, Splunk, HHS, ISO) reported as
+  KNOWN. Only add a prefix after confirming the page by hand (browser, the web-fetch agent, or a recent
+  Wayback 200 via `archive.org/wayback/available`). Never spoof a browser User-Agent to get past a
+  bot-block: the session's auto-mode classifier rejects it. Prefer a reachable equivalent where one
+  exists (zeek.org → docs.zeek.org, volatilityfoundation.org → volatility3.readthedocs.io).
+  cryptohack.org times out from this machine and from Wayback's lookup; it stays a WARN until checked.
 - **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

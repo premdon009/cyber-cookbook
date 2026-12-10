@@ -223,7 +223,7 @@ Use these only in your own lab or with written permission. See [ethics and legal
 ## Go deeper
 - [Practical Networking](https://www.practicalnetworking.net/) - its ARP and packet-traversal
   series is excellent.
-- [Zeek](https://zeek.org/) - `dns.log` is the standard network DNS telemetry source.
+- [Zeek](https://docs.zeek.org/en/master/) - `dns.log` is the standard network DNS telemetry source.
 - [SigmaHQ rules](https://sigmahq.io/) - browse the `dns_query` and network rule categories.
 - [Packet analysis with Wireshark & tcpdump](packet-analysis.md) - the next step: reading these
   protocols in real captures.

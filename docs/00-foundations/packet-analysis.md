@@ -143,7 +143,7 @@ Only in your own lab or with written permission - see [ethics and legal](../ethi
 - **Prevention / hardening:** encrypt everything (TLS, SSH, SMB signing/encryption, LDAPS, SNMPv3),
   kill cleartext protocols, switch port security + 802.1X, limit who has local admin (capture needs
   it).
-- **Using captures defensively:** run [Zeek](https://zeek.org/) and [Suricata](https://suricata.io/)
+- **Using captures defensively:** run [Zeek](https://docs.zeek.org/en/master/) and [Suricata](https://suricata.io/)
   on a SPAN port so you have metadata (conn/dns/http/ssl logs) and alerts even when you didn't
   keep the full PCAP; [Security Onion](https://securityonionsolutions.com/software) packages both
   with full-packet capture.
@@ -193,5 +193,5 @@ Only in your own lab or with written permission - see [ethics and legal](../ethi
   [pcap-filter (BPF syntax)](https://www.tcpdump.org/manpages/pcap-filter.7.html).
 - [Malware-Traffic-Analysis.net exercises](https://www.malware-traffic-analysis.net/training-exercises.html) -
   the best free PCAP practice with answers.
-- [Zeek](https://zeek.org/) - next step: from packets to logs; covered in the Blue team section
+- [Zeek](https://docs.zeek.org/en/master/) - next step: from packets to logs; covered in the Blue team section
   ([network security monitoring](../40-blue-team/index.md)).

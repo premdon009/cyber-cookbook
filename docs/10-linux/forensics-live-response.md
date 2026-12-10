@@ -183,7 +183,7 @@ and writes a zip you analyse later.
 
 ## Go deeper
 - [Velociraptor documentation](https://docs.velociraptor.app/): artifacts, hunts and offline collectors.
-- [Volatility 3](https://volatilityfoundation.org/): memory analysis (Linux needs a symbol table for the exact kernel).
+- [Volatility 3](https://volatility3.readthedocs.io/en/latest/): memory analysis (Linux needs a symbol table for the exact kernel).
 - [awesome-incident-response](https://github.com/meirwah/awesome-incident-response): tools for every IR phase.
 - [AVML](https://github.com/microsoft/avml), [LiME](https://github.com/504ensicsLabs/LiME), [UAC](https://github.com/tclahr/uac): memory acquisition and triage collection.
 - [SANS posters & cheat sheets](https://www.sans.org/posters/): the Linux forensics / IR posters.

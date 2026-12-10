@@ -1,12 +1,12 @@
 # Memory forensics with Volatility 3
 
-**Level:** L3 · **Platforms:** Linux / Windows · **ATT&CK:** finds injection & fileless activity, e.g. [T1055](https://attack.mitre.org/techniques/T1055/) · **Lab:** [Volatility 3](https://volatilityfoundation.org/), [AVML](https://github.com/microsoft/avml), [LiME](https://github.com/504ensicsLabs/LiME)
+**Level:** L3 · **Platforms:** Linux / Windows · **ATT&CK:** finds injection & fileless activity, e.g. [T1055](https://attack.mitre.org/techniques/T1055/) · **Lab:** [Volatility 3](https://volatility3.readthedocs.io/en/latest/), [AVML](https://github.com/microsoft/avml), [LiME](https://github.com/504ensicsLabs/LiME)
 
 ## What & why
 Memory (RAM) holds what the disk never sees: running processes, injected code, decrypted payloads,
 network connections, command history and keys that exist only while the system is live. Memory
 forensics captures and analyses that volatile state. It is the counter to **fileless** and
-**in-memory** attacks, which leave little on disk by design. [Volatility 3](https://volatilityfoundation.org/)
+**in-memory** attacks, which leave little on disk by design. [Volatility 3](https://volatility3.readthedocs.io/en/latest/)
 is the standard open-source framework. This is an L3 skill and a cross-OS **method** note — capture,
 then analyse with a plugin workflow; it pairs with [disk forensics](disk-forensics-timelines.md)
 (persistent state) and feeds the [IR lifecycle](incident-response-lifecycle.md), which says to
@@ -150,7 +150,7 @@ browsers) also make RWX regions, so the `MZ` header and the host process are wha
    holds the `CYBERCOOKBOOK-LAB-MARKER` string, or an
    [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) T1055 test whose cleanup step
    you have read.
-3. **Find it:** with [Volatility 3](https://volatilityfoundation.org/), run `windows.vadyarascan`
+3. **Find it:** with [Volatility 3](https://volatility3.readthedocs.io/en/latest/), run `windows.vadyarascan`
    with the rule above to find the PID, then `malfind` on that PID.
 4. **Corroborate:** compare `pslist` with `psscan` (hidden or exited?), pull `cmdline` and
    `netscan` for the PID, and dump the region with `windows.dumpfiles` or `malfind --dump` for
@@ -176,7 +176,7 @@ browsers) also make RWX regions, so the `MZ` header and the host process are wha
 5. Why scan with a YARA rule across all processes before reading `malfind` output one PID at a time?
 
 ## Go deeper
-- [Volatility 3 documentation](https://volatilityfoundation.org/) — plugin reference and symbol/ISF
+- [Volatility 3 documentation](https://volatility3.readthedocs.io/en/latest/) — plugin reference and symbol/ISF
   setup.
 - [AVML](https://github.com/microsoft/avml) and [LiME](https://github.com/504ensicsLabs/LiME) — the
   two standard Linux acquisition tools.

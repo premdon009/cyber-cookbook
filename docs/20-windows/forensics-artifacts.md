@@ -153,6 +153,6 @@ The anti-forensics ideas are named here so you know what to look for; they aren'
 - [13Cubed (YouTube)](https://www.youtube.com/@13Cubed): short, accurate videos on almost every artifact here.
 - [Eric Zimmerman's tools](https://ericzimmerman.github.io/): the parsers and Timeline Explorer.
 - [SANS posters](https://www.sans.org/posters/): *Windows Forensic Analysis* maps artifacts to questions.
-- [Velociraptor](https://docs.velociraptor.app/) · [Plaso](https://plaso.readthedocs.io/) · [Volatility 3](https://volatilityfoundation.org/) · [Hayabusa](https://github.com/Yamato-Security/hayabusa) · [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw).
+- [Velociraptor](https://docs.velociraptor.app/) · [Plaso](https://plaso.readthedocs.io/) · [Volatility 3](https://volatility3.readthedocs.io/en/latest/) · [Hayabusa](https://github.com/Yamato-Security/hayabusa) · [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw).
 - [The DFIR Report](https://thedfirreport.com/): real intrusions written up with the artifacts that revealed them.
 - Next: the blue team section ([blue team](../40-blue-team/index.md)) goes on to IR process and threat hunting.

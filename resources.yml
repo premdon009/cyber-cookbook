@@ -1087,7 +1087,7 @@ resources:
     clone: false
     note: Checks a Docker host against the CIS Docker Benchmark.
   - name: Zeek
-    url: https://zeek.org/
+    url: https://docs.zeek.org/en/master/
     repo: https://github.com/zeek/zeek
     category: blue-tooling
     level: L3
@@ -1164,7 +1164,7 @@ resources:
     clone: true
     note: Best-practice auditd ruleset with ATT&CK-tagged keys; the Linux counterpart of sysmon-config.
   - name: Volatility 3
-    url: https://volatilityfoundation.org/
+    url: https://volatility3.readthedocs.io/en/latest/
     repo: https://github.com/volatilityfoundation/volatility3
     category: blue-tooling
     level: L3

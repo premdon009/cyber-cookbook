@@ -1,6 +1,6 @@
 # Network security monitoring: Zeek & Suricata
 
-**Level:** L3 · **Platforms:** Linux / Windows · **ATT&CK:** network [data sources](https://attack.mitre.org/datasources/) for C2, exfil, lateral movement · **Lab:** [Zeek](https://zeek.org/), [Suricata](https://suricata.io/), [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html)
+**Level:** L3 · **Platforms:** Linux / Windows · **ATT&CK:** network [data sources](https://attack.mitre.org/datasources/) for C2, exfil, lateral movement · **Lab:** [Zeek](https://docs.zeek.org/en/master/), [Suricata](https://suricata.io/), [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html)
 
 ## What & why
 Network security monitoring (NSM) watches traffic at a choke point to see what endpoints can hide.
@@ -146,7 +146,7 @@ Test both offline before deploying: `suricata -T -S local.rules` checks the synt
 1. **Lab:** a PCAP from [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html).
    It is real, documented malicious traffic and safe to analyse, because it is a capture, not live
    malware.
-2. **Analyse:** run both [Zeek](https://zeek.org/) and [Suricata](https://suricata.io/) over it.
+2. **Analyse:** run both [Zeek](https://docs.zeek.org/en/master/) and [Suricata](https://suricata.io/) over it.
    From Suricata's alert, pivot into Zeek's `conn.log`, `http.log` and `dns.log` to tell the full
    story: which host, which C2, what was retrieved.
 3. **Your own rules:** add `local.rules` and `long-dns.zeek` above. Capture traffic on your lab
@@ -169,7 +169,7 @@ Test both offline before deploying: `suricata -T -S local.rules` checks the synt
    would an attacker change to get under it?
 
 ## Go deeper
-- [Zeek documentation](https://zeek.org/) — the log reference and scripting model.
+- [Zeek documentation](https://docs.zeek.org/en/master/) — the log reference and scripting model.
 - [Suricata](https://suricata.io/) + ET Open ruleset — signature IDS/IPS.
 - [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html) —
   guided PCAP exercises with answers.

@@ -4,6 +4,8 @@ Usage:  uv run python scripts/check_links.py [--only-resources] [--workers 16]
 
 Exit 1 only on hard failures (404/410, DNS / connection errors). Sites that block
 bots (401/403/429/503 and similar) are reported as WARN so you can check them by hand.
+Once a WARN has been checked by hand and found live, add its host or URL prefix to KNOWN_BLOCKED:
+it is then reported as KNOWN and left out of the WARN count. A 404/410 from it still FAILs.
 """
 
 from __future__ import annotations
@@ -22,6 +24,23 @@ from _resources import ROOT, load
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) cyber-cookbook-linkcheck/1.0"
 HARD = {404, 410}
+# Sites that refuse this checker (403 or a bot challenge) but were confirmed live by hand in a browser,
+# a fetch tool or a recent Wayback 200. Re-check them by hand now and then and update the date.
+# Prefix -> date last confirmed. sec.gov wants a declared contact address in the User-Agent, which a
+# shared script shouldn't carry, so its filings are confirmed by hand instead.
+KNOWN_BLOCKED = {
+    "https://genai.owasp.org/": "2026-12-10",
+    "https://sec.gov/Archives/edgar/": "2026-12-10",
+    "https://www.sec.gov/Archives/edgar/": "2026-12-10",
+    "https://horizon3.ai/attack-research/": "2026-12-10",
+    "https://www.horizon3.ai/attack-research/": "2026-12-10",
+    "https://www.cisco.com/c/en/us/support/docs/csa/": "2026-12-10",
+    "https://www.gao.gov/products/": "2026-12-10",
+    "https://www.intel.com/content/www/us/en/security-center/": "2026-12-10",
+    "https://www.splunk.com/en_us/": "2026-12-10",
+    "https://www.hhs.gov/hipaa/": "2026-12-10",
+    "https://www.iso.org/standard/": "2026-12-10",
+}
 LINK_RE = re.compile(r"\]\((https?://[^)\s]+)\)|<(https?://[^>\s]+)>")
 
 
@@ -93,14 +112,17 @@ def main() -> int:
             time.sleep(5)
             results[url] = probe(url)
 
-    counts = {"OK": 0, "WARN": 0, "FAIL": 0}
+    counts = {"OK": 0, "WARN": 0, "KNOWN": 0, "FAIL": 0}
     for url in sorted(urls):
         status, detail = results[url]
+        if status == "WARN" and any(url.startswith(k) for k in KNOWN_BLOCKED):
+            status = "KNOWN"
         counts[status] += 1
         if status != "OK" or "->" in detail:
             where = ", ".join(sorted(urls[url]))
-            print(f"{status:4} {detail:>8}  {url}  [{where}]")
-    print(f"\n{len(urls)} URLs: {counts['OK']} ok, {counts['WARN']} warn, {counts['FAIL']} fail")
+            print(f"{status:5} {detail:>8}  {url}  [{where}]")
+    print(f"\n{len(urls)} URLs: {counts['OK']} ok, {counts['WARN']} warn, "
+          f"{counts['KNOWN']} known-blocked (checked by hand), {counts['FAIL']} fail")
     return 1 if counts["FAIL"] else 0
 
 

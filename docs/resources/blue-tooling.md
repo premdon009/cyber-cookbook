@@ -60,9 +60,9 @@
 | [TruffleHog](https://github.com/trufflesecurity/trufflehog) | L3 | 🟢 free | both | both | Finds secrets across git repos, GitHub orgs, S3 and more, and checks whether each one is still live. |
 | [UAC (Unix-like Artifacts Collector)](https://github.com/tclahr/uac) | L3 | 🟢 free | linux | blue | Live-response triage collector for Linux/Unix; one script, many artifacts. |
 | [Velociraptor](https://docs.velociraptor.app/) · [repo](https://github.com/Velocidex/velociraptor) | L3 | 🔵 self-hosted | both | blue | Endpoint visibility and DFIR collection at scale (VQL). |
-| [Volatility 3](https://volatilityfoundation.org/) · [repo](https://github.com/volatilityfoundation/volatility3) | L3 | 🟢 free | any | blue | Memory forensics framework for Windows, Linux and macOS images. |
+| [Volatility 3](https://volatility3.readthedocs.io/en/latest/) · [repo](https://github.com/volatilityfoundation/volatility3) | L3 | 🟢 free | any | blue | Memory forensics framework for Windows, Linux and macOS images. |
 | [YARA](https://virustotal.github.io/yara/) · [repo](https://github.com/VirusTotal/yara) | L3 | 🟢 free | both | blue | Pattern-matching engine for classifying files and memory by rule; the lingua franca of malware triage. |
-| [Zeek](https://zeek.org/) · [repo](https://github.com/zeek/zeek) | L3 | 🔵 self-hosted | linux | blue | Network security monitor that turns traffic into rich logs. |
+| [Zeek](https://docs.zeek.org/en/master/) · [repo](https://github.com/zeek/zeek) | L3 | 🔵 self-hosted | linux | blue | Network security monitor that turns traffic into rich logs. |
 | [CAPEv2](https://github.com/kevoreilly/CAPEv2) | L4 | 🔵 self-hosted | both | blue | Self-hosted automated malware sandbox (Cuckoo successor) with config extraction; run only in an isolated analysis network. |
 | [kube-bench](https://github.com/aquasecurity/kube-bench) | L4 | 🟢 free | linux | blue | Checks a Kubernetes cluster against the CIS Kubernetes Benchmark. |
 | [LiME](https://github.com/504ensicsLabs/LiME) | L4 | 🟢 free | linux | blue | Loadable kernel module for Linux memory capture; the classic alternative to AVML. |
