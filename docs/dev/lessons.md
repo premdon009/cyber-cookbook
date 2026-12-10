@@ -1,8 +1,10 @@
 # Lessons by phase
 
-Per-phase lessons from building the cookbook. [AGENTS.md](AGENTS.md) holds the standing rules; read
-the matching section here before similar work (e.g. P6 before AI notes, P7a before a case study).
-Add new lessons here, not to AGENTS.md. Bullets are kept as written at the time.
+Per-phase lessons from building the cookbook. [AGENTS.md](../../AGENTS.md) and the other files in
+`docs/dev/` hold the standing rules; read the matching section here before similar work (e.g. P6
+before AI notes, P7a before a case study). Add new lessons here, not to AGENTS.md. Bullets are kept
+as written at the time: helpers they cite under `~/cyber-cookbook-data/scratch/tools/` now live in
+[`scripts/dev/`](../../scripts/dev/).
 
 ## ATT&CK renames and D3FEND (P2–P5)
 

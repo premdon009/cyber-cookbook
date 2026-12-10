@@ -71,5 +71,7 @@ validation:
   anchors: warn
 
 # MkDocs excludes /note-templates/ by default; our note templates are real pages.
+# docs/dev/ holds contributor/agent docs (indexed from AGENTS.md); keep them off the site.
 exclude_docs: |
   .*
+  /dev/
