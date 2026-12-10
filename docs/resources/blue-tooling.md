@@ -2,7 +2,7 @@
 
 # Blue team tooling (open source)
 
-65 resources.
+66 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | [Elastic Stack](https://www.elastic.co/docs) | L2 | 🔵 self-hosted | any | blue | Elasticsearch + Kibana; free self-managed tier includes the detection engine. |
 | [NetworkMiner](https://www.netresec.com/?page=NetworkMiner) | L2 | 🟡 freemium | windows | blue | PCAP carver that extracts files, credentials, hosts and sessions; free edition is enough for lab analysis. |
 | [OpenSCAP](https://www.open-scap.org/) | L2 | 🟢 free | linux | blue | Scans a host against SCAP profiles (CIS, STIG) and can generate remediation scripts. |
+| [osquery](https://www.osquery.io/) · [repo](https://github.com/osquery/osquery) | L2 | 🟢 free | both | blue | Expose the OS as SQL tables (processes, sockets, autoruns) for live endpoint visibility on Linux, Windows and macOS. |
 | [PhishTool](https://www.phishtool.com/) | L2 | 🟡 freemium | web | blue | Email-analysis workbench; parses headers and artefacts and maps a phish to ATT&CK. Free community tier. |
 | [SCAP Security Guide (ComplianceAsCode)](https://github.com/ComplianceAsCode/content) | L2 | 🟢 free | linux | blue | The hardening profiles OpenSCAP uses, with Ansible/Bash fixes for each rule. |
 | [Splunk Free](https://www.splunk.com/en_us/download/splunk-enterprise.html) | L2 | 🟡 freemium | any | blue | Splunk Enterprise trial converts to Free (500 MB/day); needed for BOTS datasets. |

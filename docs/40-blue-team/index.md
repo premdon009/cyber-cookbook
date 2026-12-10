@@ -15,12 +15,14 @@ Detect, respond and recover.
 | [SOC workflow & alert triage](soc-workflow-triage.md) | L2 | ✅ |
 | [Log sources & what each one sees](log-sources.md) | L2 | ✅ |
 | [SIEM: Wazuh, Elastic, Splunk Free](siem-wazuh-elastic-splunk.md) | L2 | ✅ |
+| [Microsoft Sentinel & KQL](microsoft-sentinel-kql.md) | L2 | ✅ |
 | [Detection engineering with Sigma](detection-engineering-sigma.md) | L3 | ✅ |
 | [Threat hunting with hypotheses](threat-hunting.md) | L3 | ✅ |
 | [Incident response lifecycle & playbooks](incident-response-lifecycle.md) | L2 | ✅ |
 | [Disk forensics & timelines](disk-forensics-timelines.md) | L3 | ✅ |
 | [Memory forensics with Volatility 3](memory-forensics-volatility.md) | L3 | ✅ |
 | [Endpoint visibility with Velociraptor](endpoint-visibility-velociraptor.md) | L3 | ✅ |
+| [Endpoint visibility with osquery](endpoint-visibility-osquery.md) | L2 | ✅ |
 | [Network security monitoring: Zeek & Suricata](nsm-zeek-suricata.md) | L3 | ✅ |
 | [Malware analysis: static](malware-analysis-static.md) | L3 | ✅ |
 | [Malware analysis: dynamic & sandboxing](malware-analysis-dynamic.md) | L4 | ✅ |

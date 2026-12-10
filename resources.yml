@@ -515,6 +515,15 @@ resources:
     team: both
     clone: false
     note: Official PowerShell 101 learning path.
+  - name: Microsoft Learn - Microsoft Sentinel & KQL
+    url: https://learn.microsoft.com/en-us/training/paths/security-ops-sentinel/
+    category: courses
+    level: L2
+    cost: free
+    platform: cloud
+    team: blue
+    clone: false
+    note: Free SC-200 learning path for Microsoft Sentinel (connectors, analytics, SOAR); pair with the KQL tutorial and Log Analytics demo environment.
   - name: Automate the Boring Stuff with Python
     url: https://automatetheboringstuff.com/
     category: courses
@@ -998,6 +1007,16 @@ resources:
     team: blue
     clone: false
     note: Endpoint visibility and DFIR collection at scale (VQL).
+  - name: osquery
+    url: https://www.osquery.io/
+    repo: https://github.com/osquery/osquery
+    category: blue-tooling
+    level: L2
+    cost: free
+    platform: both
+    team: blue
+    clone: false
+    note: Expose the OS as SQL tables (processes, sockets, autoruns) for live endpoint visibility on Linux, Windows and macOS.
   - name: UAC (Unix-like Artifacts Collector)
     url: https://github.com/tclahr/uac
     repo: https://github.com/tclahr/uac

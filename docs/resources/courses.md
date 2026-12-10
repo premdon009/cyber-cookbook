@@ -2,7 +2,7 @@
 
 # Free courses & books
 
-11 resources.
+12 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@
 | [Roppers Academy](https://www.roppers.org/) | L0 | 🟢 free | both | both | Free self-paced fundamentals, CTF and networking courses. |
 | [The Linux Command Line (free book)](https://linuxcommand.org/tlcl.php) | L0 | 🟢 free | linux | both | Full free book from shell basics to scripting. |
 | [Professor Messer - CompTIA Security+ videos](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/) | L1 | 🟢 free | any | blue | Free full Security+ video course; a good breadth checklist even without the cert. |
+| [Microsoft Learn - Microsoft Sentinel & KQL](https://learn.microsoft.com/en-us/training/paths/security-ops-sentinel/) | L2 | 🟢 free | cloud | blue | Free SC-200 learning path for Microsoft Sentinel (connectors, analytics, SOAR); pair with the KQL tutorial and Log Analytics demo environment. |
 | [OpenSecurityTraining2](https://ost2.fyi/) | L2 | 🟢 free | both | both | Free deep courses - x86-64 assembly, Windows internals, firmware, RE, exploitation. |
 | [13Cubed (YouTube)](https://www.youtube.com/@13Cubed) | L3 | 🟢 free | windows | blue | Short, precise videos on Windows forensic artifacts, memory forensics and DFIR tools. |
 | [OST2 (Open Security Training 2)](https://ost2.fyi/) | L3 | 🟢 free | any | both | Free university-grade courses on architecture, RE, exploitation and vuln research. |

@@ -3,12 +3,14 @@ nav:
   - soc-workflow-triage.md
   - log-sources.md
   - siem-wazuh-elastic-splunk.md
+  - microsoft-sentinel-kql.md
   - detection-engineering-sigma.md
   - threat-hunting.md
   - incident-response-lifecycle.md
   - disk-forensics-timelines.md
   - memory-forensics-volatility.md
   - endpoint-visibility-velociraptor.md
+  - endpoint-visibility-osquery.md
   - nsm-zeek-suricata.md
   - malware-analysis-static.md
   - malware-analysis-dynamic.md
