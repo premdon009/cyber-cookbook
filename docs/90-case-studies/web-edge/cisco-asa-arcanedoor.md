@@ -175,8 +175,8 @@ integrity check that keeps you away from a booby-trapped appliance.
   telemetry ([EDR/XDR internals](../../20-windows/edr-xdr-internals-and-detection.md)).
 - Collect forensics *before* remediating; anti-forensics traps (reboot on core dump) mean the order of
   operations is itself a control ([threat hunting](../../40-blue-team/threat-hunting.md)).
-- Compare [Citrix Bleed 2](citrix-bleed-2.md) and [Ivanti Connect Secure](ivanti-connect-secure.md):
-  three edge appliances exploited before or around patch day by advanced actors ([threat intelligence](../../40-blue-team/threat-intelligence.md)).
+- Compare [Citrix Bleed 2](citrix-bleed-2.md), [Ivanti Connect Secure](ivanti-connect-secure.md) and
+  [FortiJump](fortijump-fortimanager.md): edge and management appliances exploited before or around patch day by advanced actors ([threat intelligence](../../40-blue-team/threat-intelligence.md)).
 
 ## Sources
 - [Cisco advisory cisco-sa-asaftd-webvpn-z5xP8EUB (CVE-2025-20333)](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-asaftd-webvpn-z5xP8EUB.html): buffer overflow, CVSS 9.9, fixed releases

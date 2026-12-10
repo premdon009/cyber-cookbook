@@ -11,7 +11,8 @@ listed in [what couldn't be verified](verification-notes.md).
     The 36 planned cases (phase P7a) plus the first researched 2025–2026 incidents (phase P7b) are
     written. Further incidents are picked from the [watchlist](watchlist.md) and added as they're
     researched: the first was [RDP password spray → RansomHub](ransomware-worms/rdp-spray-ransomhub.md),
-    then [Bing SEO poisoning → Bumblebee → Akira](ransomware-worms/bing-seo-bumblebee-akira.md).
+    then [Bing SEO poisoning → Bumblebee → Akira](ransomware-worms/bing-seo-bumblebee-akira.md),
+    and [FortiJump](web-edge/fortijump-fortimanager.md).
 
 ## Cases
 
@@ -52,6 +53,7 @@ listed in [what couldn't be verified](verification-notes.md).
 | 2024 | [Salt Typhoon telecom intrusions](nation-state/salt-typhoon.md) | Nation-state / telecom | Config drift (Python) + Sigma + flow hunt (DuckDB) |
 | 2024 | [CrowdStrike outage (not a hack)](resilience/crowdstrike-outage.md) | Resilience | Crash-storm query (DuckDB) + PowerShell readiness + Sigma |
 | 2024 | [RDP password spray → RansomHub (DFIR Report)](ransomware-worms/rdp-spray-ransomhub.md) | Ransomware | Spray hunt (Python) + DCSync Sigma + PowerShell RDP exposure check |
+| 2024 | [FortiJump: FortiManager (CVE-2024-47575)](web-edge/fortijump-fortimanager.md) | Edge device / management plane | FortiManager log Sigma + FGFM probe-then-upload hunt (DuckDB) + offline config check (Python) |
 | 2025 | [EchoLeak in M365 Copilot (CVE-2025-32711)](ai/echoleak.md) | AI | Copilot audit hunt (Python) + Markdown output guard (Python) |
 | 2025 | [SharePoint "ToolShell" (CVE-2025-53770)](windows/toolshell.md) | Windows / web | IIS log hunt (Python) + Sigma + PowerShell check |
 | 2025 | [Citrix Bleed 2 (CVE-2025-5777)](web-edge/citrix-bleed-2.md) | Edge device | ns.log session hunt (Python), no exploit |

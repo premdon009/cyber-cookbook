@@ -176,3 +176,4 @@ The host list is your containment set, and you isolate every host on it at the s
   lifecycle comes from; short and worth reading in full.
 - [SANS posters & cheat sheets](https://www.sans.org/posters/) — IR and DFIR workflow references.
 - [DFIR-IRIS](https://www.dfir-iris.org/) — a free platform to practise structured case handling.
+- Case study: [FortiJump: FortiManager (CVE-2024-47575)](../90-case-studies/web-edge/fortijump-fortimanager.md) — why patching isn't recovery after every managed firewall's config was stolen

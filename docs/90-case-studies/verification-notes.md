@@ -291,6 +291,16 @@ Each case study confirms its facts from two or more primary sources. Where that 
 - **Detection rules:** several of the report's rules are private, so the note cites only public SigmaHQ titles and the Emerging Threats signature names. No hashes, IPs or live domains are copied; the lookalike domain is defanged.
 - **Detection testing:** both Sigma rules passed `sigma check` and, converted to SQLite, matched only the malicious rows of a four-row synthetic table. `new_admin_fast_use.sql` was tested in DuckDB on synthetic events only. `msi_from_user_folders.ps1` ran on Windows PowerShell 5.1 against a real Application log (benign installers from Downloads and Temp); the expected output in the note is illustrative, with names changed.
 
+## [FortiJump: FortiManager (CVE-2024-47575)](web-edge/fortijump-fortimanager.md)
+
+- **Sources:** the card and timeline rest on Fortinet's advisory FG-IR-24-423, the NVD record and the CISA KEV entry (all 2024-10-23), with Mandiant's 2024-10-24 report for the exploitation detail. Mandiant is the only primary source for the intrusion itself (first exploitation 2024-06-27, 50+ potentially compromised devices, UNC5820, the `/tmp/.tm` archive and its size); Fortinet's IOCs and log strings corroborate it.
+- **Date nit:** Mandiant's prose dates the second wave to 2024-09-23 while its table puts the inbound FGFM connection at 2024-09-22 10:01:47 UTC and the upload at 2024-09-23 11:31. The note follows the table.
+- **Daemon name:** the advisory's title says `fgfmsd` and its body `fgfmd`. The note uses `fgfmd`, the body's name, and quotes the title unchanged in Sources.
+- **Certificate claim:** that a certificate taken from any Fortinet device (or a FortiGate VM) is enough to register comes from third-party researchers (Kevin Beaumont, runZero), not from Fortinet. The note marks it as their account.
+- **Private notice:** Fortinet's 2024-10-13 advance email is reported by BleepingComputer, which saw the emails; some customers told Tenable and others they never got it. Not confirmed by Fortinet. Beaumont's exposure counts from Shodan are not used.
+- **Exploit details:** the exact FGFM request is not public, and the note doesn't describe one. Attribution is open: Mandiant had "insufficient data" on the actor's motivation or location. "FortiJump Higher" (watchTowr, 2024-11-15) is left out because no CVE for it could be confirmed.
+- **Detection testing:** the Sigma rule passed `sigma check` and, converted to SQLite, matched only the three attack lines of a five-line synthetic event log. `fgfm_probe_then_upload.sql` was tested in DuckDB on seven synthetic Zeek rows, and `fmg_fgfm_check.py` on hand-written exposed, hardened and empty config files. No FortiManager was available, so the field names and CLI output are taken from Fortinet's advisory, not from a live device.
+
 ## How to help
 
 If you can confirm or correct any item above from a primary source, please open an issue or a pull request on the repository and cite the source. Vendor advisories, NVD or CISA entries, court or regulator filings, and the researcher's own write-up are the most useful.

@@ -209,3 +209,4 @@ Read [ethics & legal](../ethics-and-legal.md) first. Only do this in your lab.
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks): the host firewall section of the Linux benchmarks.
 - [HackTricks](https://hacktricks.wiki/): firewall and IDS behaviour from the scanning side.
 - [SigmaHQ rules](https://sigmahq.io/): Linux firewall tampering rules.
+- Case study: [FortiJump: FortiManager (CVE-2024-47575)](../90-case-studies/web-edge/fortijump-fortimanager.md) — a management port open to the internet, and the local-in allow-list that closes it

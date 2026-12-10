@@ -27,6 +27,7 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P7b | 2025–26 researched incidents (Citrix Bleed 2, Cisco ASA/ArcaneDoor, Shai-Hulud, Salesloft Drift) + cross-link pass | ✅ 2026-12-10 |
 | W1 | Watchlist case: RDP password spray → RansomHub (DFIR Report 2025) | ✅ 2026-12-10 |
 | W2 | Watchlist case: Bing SEO poisoning → Bumblebee → Akira (DFIR Report 2026) | ✅ 2026-12-10 |
+| W3 | Watchlist case: FortiJump, FortiManager CVE-2024-47575 (Fortinet, Mandiant 2024) | ✅ 2026-12-10 |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.
@@ -188,6 +189,9 @@ with `gh run list`.
   The DFIR Report often runs a flash alert first and the full report months later under a `-2`/`-3`
   slug; cite both, and check the report's own numbers against each other (W2's GB totals and
   day numbering disagree between passages).
+  W3 (FortiJump) showed vendor appliances need a custom Sigma logsource (`product: fortimanager`
+  passes `sigma check`) and that a vendor advisory can name the same daemon two ways (`fgfmsd` in the
+  title, `fgfmd` in the body): pick one, quote the title unchanged, and log it in verification-notes.
 - **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

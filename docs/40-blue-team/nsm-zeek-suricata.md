@@ -173,3 +173,4 @@ Test both offline before deploying: `suricata -T -S local.rules` checks the synt
 - [Suricata](https://suricata.io/) + ET Open ruleset — signature IDS/IPS.
 - [Malware-Traffic-Analysis.net](https://www.malware-traffic-analysis.net/training-exercises.html) —
   guided PCAP exercises with answers.
+- Case study: [FortiJump: FortiManager (CVE-2024-47575)](../90-case-studies/web-edge/fortijump-fortimanager.md) — a config theft with no malware, found with a Zeek conn.log hunt in DuckDB

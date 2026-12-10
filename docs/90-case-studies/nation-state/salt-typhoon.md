@@ -313,7 +313,8 @@ No exploit is needed, and no real network either. Work from configs and logs.
 - Access built for lawful interception is a target in its own right
   ([threat intelligence](../../40-blue-team/threat-intelligence.md)).
 - Compare [Ivanti Connect Secure](../web-edge/ivanti-connect-secure.md), whose CVE-2024-21887 is on this
-  list, and [Stuxnet](stuxnet.md), another state operation against infrastructure.
+  list, [Stuxnet](stuxnet.md), another state operation against infrastructure, and
+  [FortiJump](../web-edge/fortijump-fortimanager.md), where firewall configs were stolen in bulk from their management server.
 
 ## Sources
 - [CISA et al. AA25-239A: Countering Chinese state-sponsored actors compromising networks worldwide](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a) (2025-08-27): CVEs, techniques, hunting, indicators

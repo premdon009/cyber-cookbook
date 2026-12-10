@@ -49,6 +49,7 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | P7b | Case studies: researched 2025–26 incidents + final cross-link pass | ✅ |
 | W1 | Watchlist case: RDP password spray → RansomHub (DFIR Report) | ✅ |
 | W2 | Watchlist case: Bing SEO poisoning → Bumblebee → Akira (DFIR Report) | ✅ |
+| W3 | Watchlist case: FortiJump, FortiManager CVE-2024-47575 | ✅ |
 
 ## Ethics
 
