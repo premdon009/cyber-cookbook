@@ -153,7 +153,7 @@ with `gh run list`.
     - PyTorch 2.6 defaults to `weights_only=True`.
     - Open WebUI defaults to `0.0.0.0` and `FORWARDED_ALLOW_IPS=*`.
   - **Testing without a model:** stub Ollama's `/api/chat` with a small `http.server`
-    (`scratch/2026-12-02-p6/n16/stub_ollama.py`). Test PS 5.1 by copying to `/mnt/c/Users/Public/<dir>`
+    (`scratch/tools/stub_ollama.py`). Test PS 5.1 by copying to `/mnt/c/Users/Public/<dir>`
     and running `powershell.exe -NoProfile -ExecutionPolicy Bypass`; Windows reaches WSL's
     `127.0.0.1:11434`. Docker is unavailable in this WSL.
   - **Other gotchas:**
