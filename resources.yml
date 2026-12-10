@@ -1889,6 +1889,16 @@ resources:
     team: red
     clone: false
     note: Open-source C2 framework; run it in the lab to learn beacons, listeners and what they leave.
+  - name: Havoc
+    url: https://havocframework.com/
+    repo: https://github.com/HavocFramework/Havoc
+    category: red-tooling
+    level: L4
+    cost: free
+    platform: both
+    team: red
+    clone: false
+    note: Open-source C2 framework; study its agent traffic and detection footprint in an isolated lab.
   - name: Mythic
     url: https://docs.mythic-c2.net/version-4.0/home
     category: red-tooling

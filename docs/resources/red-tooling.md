@@ -2,7 +2,7 @@
 
 # Red team tooling (open source)
 
-40 resources.
+41 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@
 | [ROADtools](https://github.com/dirkjanm/ROADtools) | L3 | 🟢 free | cloud | red | Framework to enumerate and explore Entra ID (Azure AD) - roles, apps, identities. |
 | [sshuttle](https://github.com/sshuttle/sshuttle) | L3 | 🟢 free | linux | red | A 'poor man's VPN' over plain SSH; no admin rights needed on the pivot host. |
 | [stratus-red-team](https://github.com/DataDog/stratus-red-team) | L3 | 🟢 free | cloud | purple | Self-contained cloud attack techniques mapped to ATT&CK, with built-in cleanup. |
+| [Havoc](https://havocframework.com/) · [repo](https://github.com/HavocFramework/Havoc) | L4 | 🟢 free | both | red | Open-source C2 framework; study its agent traffic and detection footprint in an isolated lab. |
 | [JA4+ fingerprints](https://github.com/FoxIO-LLC/ja4) | L4 | 🟢 free | any | blue | TLS/HTTP/SSH client fingerprints for spotting tools and C2 by how they connect. |
 | [Mythic](https://docs.mythic-c2.net/version-4.0/home) | L4 | 🟢 free | both | red | Modular open-source C2 with a web UI; its docs explain C2 architecture well. |
 | [Sliver](https://sliver.sh/) · [repo](https://github.com/BishopFox/sliver) | L4 | 🟢 free | both | red | Open-source C2 framework; run it in the lab to learn beacons, listeners and what they leave. |

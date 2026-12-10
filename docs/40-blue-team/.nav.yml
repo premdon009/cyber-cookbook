@@ -12,6 +12,7 @@ nav:
   - endpoint-visibility-velociraptor.md
   - endpoint-visibility-osquery.md
   - nsm-zeek-suricata.md
+  - egress-controls-dns-web-filtering.md
   - malware-analysis-static.md
   - malware-analysis-dynamic.md
   - threat-intelligence.md

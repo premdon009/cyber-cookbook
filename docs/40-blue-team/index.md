@@ -24,6 +24,7 @@ Detect, respond and recover.
 | [Endpoint visibility with Velociraptor](endpoint-visibility-velociraptor.md) | L3 | ✅ |
 | [Endpoint visibility with osquery](endpoint-visibility-osquery.md) | L2 | ✅ |
 | [Network security monitoring: Zeek & Suricata](nsm-zeek-suricata.md) | L3 | ✅ |
+| [Egress controls: DNS & web filtering](egress-controls-dns-web-filtering.md) | L3 | ✅ |
 | [Malware analysis: static](malware-analysis-static.md) | L3 | ✅ |
 | [Malware analysis: dynamic & sandboxing](malware-analysis-dynamic.md) | L4 | ✅ |
 | [Threat intelligence: CTI, IOCs vs TTPs](threat-intelligence.md) | L3 | ✅ |

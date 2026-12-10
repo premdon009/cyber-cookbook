@@ -42,6 +42,20 @@ with web traffic), DNS is slow but crosses restrictive egress, and others exist 
 messaging apps as dead-drops). Traffic is usually **encrypted** ([T1573](https://attack.mitre.org/techniques/T1573/))
 and fronted by **redirectors/proxies** ([T1090](https://attack.mitre.org/techniques/T1090/)).
 
+**Blending in (concepts, with their detection tells).** Beyond the basic shape, operators try to make
+C2 traffic look ordinary. Understanding these as *categories* is what lets a defender catch the class:
+
+| Technique (concept) | What it tries to do | ATT&CK | How it still shows |
+|---|---|---|---|
+| **Traffic-shaping profiles** (e.g. Malleable-C2-style) | Make requests mimic a real web app (URIs, headers, User-Agent) | [T1071.001](https://attack.mitre.org/techniques/T1071/001/), [T1001.003](https://attack.mitre.org/techniques/T1001/003/) | Beacon *rhythm* and JA3/JA4 fingerprint persist even when content looks legit |
+| **Domain categorisation / aging** | Use an aged, "business"-categorised domain to pass URL filtering | [T1583.001](https://attack.mitre.org/techniques/T1583/001/) | Destination has near-zero prior history in *your* estate; NRD/first-seen analytics |
+| **CDN / domain fronting** | Hide the real C2 behind a trusted CDN hostname | [T1090.004](https://attack.mitre.org/techniques/T1090/004/), [T1102](https://attack.mitre.org/techniques/T1102/) | TLS **SNI ≠ HTTP Host** header; most CDNs now block it, so it's rarer |
+| **DGA** (dynamic resolution) | Generate rendezvous domains algorithmically | [T1568.002](https://attack.mitre.org/techniques/T1568/002/) | Bursts of NXDOMAIN, high-entropy domain strings |
+
+None of these beats **behavioural** detection: the beacon interval, the JA4 fingerprint, and the "this
+host has never talked to this destination before" signal survive cosmetic blending. This note does
+**not** cover writing such profiles — only recognising the category and its footprint.
+
 ## Linux / Windows
 There are no attack commands here by design. These are **defender** views of C2 traffic.
 
@@ -75,10 +89,11 @@ Only in an isolated lab you own; read [Ethics & legal](../ethics-and-legal.md) f
 - **Why emulate C2 at all:** to generate realistic telemetry so you can build and test detections.
   Running an open-source framework end-to-end in a closed lab teaches you what each stage leaves
   behind, which is the point of the [purple team](../50-purple-team/index.md) section.
-- **Frameworks to study** (in the lab): [Sliver](https://sliver.sh/) and
-  [Mythic](https://docs.mythic-c2.net/version-4.0/home) are open-source and well-documented; the
-  [C2 Matrix](https://howto.thec2matrix.com/) compares them. Read their docs to understand
-  listeners, redirectors and beaconing — not to tune evasion.
+- **Frameworks to study** (in the lab): [Sliver](https://sliver.sh/),
+  [Havoc](https://github.com/HavocFramework/Havoc) and
+  [Mythic](https://docs.mythic-c2.net/version-4.0/home) are open-source and well-documented free
+  stand-ins for commercial kits; the [C2 Matrix](https://howto.thec2matrix.com/) compares them. Read
+  their docs to understand listeners, redirectors and beaconing — not to tune evasion.
 - **Scope note:** this cookbook stops at architecture and operation in a closed lab. It does not
   document implant development, malleable profiles, or techniques for evading specific EDR/AV
   products. Using C2 outside a lab you own is an intrusion.
