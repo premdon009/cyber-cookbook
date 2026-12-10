@@ -24,7 +24,7 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P8d | `docs/arsenal/` tool-card section, Bandit 0→34, resources audit | ✅ 2026-12-10 |
 | P8e | Compliance & product security primer (NIST CSF, EU CRA, SSDLC) | ✅ 2026-12-10 |
 | P8f | FDE track, 45-day sprint, global integration pass | ✅ 2026-12-10 |
-| P7b | 2025–26 researched incidents + final cross-link pass | ⏳ next |
+| P7b | 2025–26 researched incidents (Citrix Bleed 2, Cisco ASA/ArcaneDoor, Shai-Hulud, Salesloft Drift) + cross-link pass | ✅ 2026-12-10 |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.

@@ -174,6 +174,9 @@ There's no lab image of the appliance, so practise the triage on a synthetic log
   and rotate what it held ([threat hunting](../../40-blue-team/threat-hunting.md)).
 - Segment what the VPN gateway can reach and keep its directory bind account low-privilege
   ([AD hardening](../../20-windows/ad-hardening.md)).
+- Compare [Cisco ASA/FTD ArcaneDoor](cisco-asa-arcanedoor.md), where the same class of actor went a step
+  further and planted firmware/bootkit persistence that survived a patch — on an appliance you also
+  can't easily inspect ([threat intelligence](../../40-blue-team/threat-intelligence.md)).
 
 ## Sources
 - [Volexity: Active exploitation of two zero-days in Ivanti Connect Secure VPN](https://www.volexity.com/blog/2024/01/10/active-exploitation-of-two-zero-day-vulnerabilities-in-ivanti-connect-secure-vpn/) (2024-01-10): discovery, first activity, web shells, ICT events, lateral movement

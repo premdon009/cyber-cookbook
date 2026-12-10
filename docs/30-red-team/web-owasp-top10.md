@@ -133,4 +133,5 @@ Only on DVWA, Juice Shop, PortSwigger's labs, or an app you're authorised to tes
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security): free labs for every class.
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) · [OWASP WSTG](https://owasp.org/projects/web-security-testing-guide) · [OWASP API Security Top 10](https://api-security.owasp.org/).
 - [Burp Suite Community](https://portswigger.net/burp/communitydownload) 🟡 · [ZAP](https://www.zaproxy.org/).
+- Case study (A03): [Shai-Hulud npm worm](../90-case-studies/supply-chain/shai-hulud-npm-worm.md) — a malicious dependency that spreads through install-time scripts.
 - Next: [web deep dives](web-deep-dives.md)

@@ -182,3 +182,4 @@ aws cloudtrail lookup-events --max-results 20 \
 - [Hacking the Cloud](https://hackingthe.cloud/) — the cross-provider technique encyclopedia
 - [Prowler](https://github.com/prowler-cloud/prowler) — scan an account you own against CIS and hundreds of checks
 - [AWS: IAM, S3, CloudTrail](aws-security.md) — the same ideas, made concrete on one provider
+- Case study: [Salesloft Drift → Salesforce (UNC6395)](../90-case-studies/identity-cloud/salesloft-drift.md) — what happens when a trusted integration's OAuth tokens are stolen

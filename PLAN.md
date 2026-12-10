@@ -182,6 +182,10 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
 - **P7 Case studies** (90), split into **P7a** (the 36 planned cases) and **P7b** (2025–26
   research + final cross-link pass): all the cases above, plus newly researched 2025–2026 incidents; each case
   links back to its topic notes (e.g. Zerologon → Windows/AD auth), then a final roadmap cross-link pass
+- **P7b Researched 2025–26 incidents** ✅ DONE 2026-12-10: four new cases, each with tested detections and
+  facts checked against 2+ primary sources — Citrix Bleed 2 (CVE-2025-5777), Cisco ASA/FTD ArcaneDoor
+  (CVE-2025-20333 / CVE-2025-20362), the Shai-Hulud npm worm, and Salesloft Drift → Salesforce (UNC6395);
+  index table, reciprocal case↔case links, topic→case back-links and verification notes updated
 - **P8 Enterprise depth, arsenal & FDE** ✅ DONE 2026-12-10 (added after P7a, before P7b): an additive
   enrichment pass in six sub-phases — P8a enterprise SOC tooling (Sentinel/KQL, osquery); P8b EDR/XDR
   internals + corporate egress/C2 stealth (concept + detection only); P8c PAM, data governance/DLP, email

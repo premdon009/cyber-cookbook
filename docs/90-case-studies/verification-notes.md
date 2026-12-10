@@ -238,6 +238,41 @@ Each case study confirms its facts from two or more primary sources. Where that 
 - **Paths and build numbers:** whether SharePoint 2016 and later serve `/_layouts/15/` from the `16\TEMPLATE\LAYOUTS` folder in every configuration isn't fully verified, so the scripts accept both 15 and 16. Product detection by build number in `toolshell_check.ps1` (third field 14000 or above is Subscription Edition, 10000 or above is 2019) is an inference from the fixed builds, not from Microsoft documentation. `info.js` (named in MITRE C0058) was left out of the hunt's file list because the name is generic, while `debug_dev.js` is kept.
 - **All tests synthetic:** the IIS log is hand-written and the Sigma rule passed `sigma check` only. `toolshell_check.ps1` was tested on Windows PowerShell 5.1 with `-BuildVersion` overrides and a fake folder, not on a SharePoint farm.
 
+## [Citrix Bleed 2 (CVE-2025-5777)](web-edge/citrix-bleed-2.md)
+
+- **CVSS and CWE differ by source:** Citrix (CNA) scores it CVSS 4.0 9.3 with CWE-125 (out-of-bounds read); NVD scores CVSS 3.1 7.5 with CWE-908 (use of uninitialized resource). The note gives both and attributes each.
+- **Exploitation-before-disclosure:** reports that the bug was exploited as early as mid-June 2025 come from researchers (ReliaQuest, GreyNoise) and were initially disputed by Citrix. The note presents the dispute rather than settling it.
+- **Scope:** no reliable count of compromised organisations exists. The note gives none.
+- **All tests synthetic:** `cb2_nslog_hunt.py` was tested only on a hand-written `ns.log`; a real NetScaler log layout may differ.
+
+## [Cisco ASA/FTD zero-days — ArcaneDoor (CVE-2025-20333, CVE-2025-20362)](web-edge/cisco-asa-arcanedoor.md)
+
+- **CVSS differs by source for CVE-2025-20362:** Cisco (CNA) scores it 6.5; NVD scores it 8.6. The note gives both. CVE-2025-20333 is 9.9 at both.
+- **Implant details:** RayInitiator (GRUB bootkit) and LINE VIPER behaviours, and the specific syslog IDs suppressed (302013/302014/609002/710005), come from the UK NCSC and CISA malware analysis; Cisco's advisory confirms the campaign and the CVEs but not every implant detail.
+- **2026 FIRESTARTER follow-on:** the claim that a later implant persists in the `lina` process and survives patch-and-reboot is single-sourced to one vendor write-up; treat as developing. The note flags it as a follow-on, not settled fact.
+- **Attribution:** "ArcaneDoor" / UAT4356 (Storm-1849) state-nexus attribution is Cisco Talos's; no government attribution is quoted.
+- **All tests synthetic:** `asa_text_scan.py` was tested on hand-made binary blobs carrying CISA's published 16-byte signature, not on a real `system:/text` dump.
+
+## [Shai-Hulud npm worm](supply-chain/shai-hulud-npm-worm.md)
+
+- **Package and repo counts:** figures vary by vendor and date (wave 1 ">500 packages"; wave 2 "25,000+ repos / ~350 accounts"). The note gives ranges and attributes them; exact per-wave counts are not pinned.
+- **Wave-1 initial access:** how the first maintainer token was stolen is not established by any primary source; the note does not state a vector.
+- **CVE assignment:** one tracker assigned CVE-2026-45321 to the campaign; this is single-sourced and not in NVD as a product bug. The note says "n/a" and mentions the single tracker only.
+- **Build-provenance / trusted-publishing abuse:** this belongs specifically to the 2026 TanStack ("Mini"/copycat) wave, not the 2025 waves; the note scopes it to 2026. The cited Aikido post describes trusted-publishing, provenance and GitHub Actions OIDC abuse but does not use the term "SLSA"; the note avoids the specific "SLSA Build Level 3" label that only an unverified slsa.dev post used.
+- **bun_environment.js size (≥ 9,437,184 bytes):** a reported wave-2 indicator; it is a heuristic, not a fixed signature, and later builds may differ.
+- **All tests synthetic:** `shai_hulud_scan.py` was tested on a hand-built benign + trojanized `node_modules` tree, never on a live malicious package.
+
+## [Salesloft Drift → Salesforce (UNC6395)](identity-cloud/salesloft-drift.md)
+
+- **Victim count:** no primary source gives an exact number. Victims and researchers say "hundreds of organizations"; Salesforce described a "small number of customers' org data". The note reports both framings and no figure. Press/actor claims (record counts, "760 companies", "1.5 billion records") are excluded.
+- **UNC6395 ↔ ShinyHunters:** not confirmed. GTIG (via Krebs) said there was "no compelling evidence" to attribute the activity to ShinyHunters or other known groups; the FBI links ShinyHunters only to the separate UNC6040 cluster. The note presents this as unresolved.
+- **Google Workspace email access (2025-08-09):** single-sourced to Google/GTIG (the victim-investigator). Presented as such.
+- **Root cause:** the GitHub→AWS→OAuth-token-theft chain and the overall 2025-03-22→09-05 intrusion window come from Salesloft relaying Mandiant; no standalone Mandiant/GTIG root-cause report was found (two Salesloft documents, one org). The initial GitHub-compromise method is undisclosed.
+- **Date nits:** GTIG publication is dated 08-26 vs 08-27 across fields; Salesloft's notice is dated 08-21 while other sources date the token revocation 08-20; the Mandiant engagement date is 08-26 vs 08-28. The note uses the revocation date (08-20) and hedges the rest.
+- **MFA/SSO-bypass explanation:** conceptual OAuth 2.0 reasoning, not stated by any primary source; the note frames it as standard OAuth behaviour.
+- **Bulk API 2.0 specifics:** the "Bulk API 2.0 job created and deleted within minutes" detail is from Cloudflare's own tenant (single victim); GTIG confirms only that query jobs were deleted while logs survived. ATT&CK mapping is the cookbook's.
+- **All tests synthetic:** the DuckDB hunt ran on a hand-built `event_log` table modelled on Salesforce Event Monitoring field names; real exports differ. IOC IP/UA lists are the published sets and must be refreshed from the live feed before blocking.
+
 ## How to help
 
 If you can confirm or correct any item above from a primary source, please open an issue or a pull request on the repository and cite the source. Vendor advisories, NVD or CISA entries, court or regulator filings, and the researcher's own write-up are the most useful.

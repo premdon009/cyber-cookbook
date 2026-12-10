@@ -262,8 +262,9 @@ the detection side instead.
   credentials as part of the fix ([incident response](../../40-blue-team/incident-response-lifecycle.md)).
 - Edge appliances log too little by default; forward their logs and put something that logs requests
   in front of them ([log sources](../../40-blue-team/log-sources.md)).
-- Memory leaks in the same appliance kept coming back (2025, 2026), each through a different bug;
-  hunt for the behaviour (session reuse), not just one CVE's indicator ([threat hunting](../../40-blue-team/threat-hunting.md)).
+- Memory leaks in the same appliance kept coming back — [Citrix Bleed 2 (CVE-2025-5777)](citrix-bleed-2.md)
+  in 2025 — each through a different bug; hunt for the behaviour (session reuse), not just one CVE's
+  indicator ([threat hunting](../../40-blue-team/threat-hunting.md)).
 - Compare [Ivanti Connect Secure](ivanti-connect-secure.md), another VPN appliance exploited before a patch existed,
   and [Snowflake](../identity-cloud/snowflake.md), where valid credentials rather than a bug opened the door.
 
