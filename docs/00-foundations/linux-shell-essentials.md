@@ -1,6 +1,6 @@
 # Linux shell essentials
 
-**Level:** L0 · **Platforms:** Linux (Windows equivalents shown) · **ATT&CK:** [T1059.004](https://attack.mitre.org/techniques/T1059/004/), [T1552.003](https://attack.mitre.org/techniques/T1552/003/), [T1070.003](https://attack.mitre.org/techniques/T1070/003/) · **Lab:** OverTheWire Bandit 0–10, Linux Journey
+**Level:** L0 · **Platforms:** Linux (Windows equivalents shown) · **ATT&CK:** [T1059.004](https://attack.mitre.org/techniques/T1059/004/), [T1552.003](https://attack.mitre.org/techniques/T1552/003/), [T1070.003](https://attack.mitre.org/techniques/T1070/003/) · **Lab:** OverTheWire Bandit 0–34, Linux Journey
 
 ## What & why
 The shell (usually `bash`, sometimes `zsh` or `sh`) is how you drive Linux: servers, containers,
@@ -151,11 +151,17 @@ Only in your own lab or with written permission: see [Ethics & legal](../ethics-
 - **D3FEND:** Process Spawn Analysis (D3-PSA), System Call Analysis (D3-SCA).
 
 ## Lab it
-1. Lab: [OverTheWire Bandit](https://overthewire.org/wargames/) levels 0–10 (free, online, and
-   meant for this) plus [Linux Journey](https://labex.io/linuxjourney) for the theory.
-2. Attack side: finish Bandit 0 → 10 using only the tools in this note. Bandit 5–9 are search
-   puzzles that [Searching & locating](searching-and-locating.md) helps with. Write down
-   each one-liner you used.
+1. Lab: [OverTheWire Bandit](https://overthewire.org/wargames/) levels 0–34 (free, online, and
+   meant for this) plus [Linux Journey](https://labex.io/linuxjourney) for the theory. Work it in
+   tiers: **0–10** shell + file basics (this note), **11–16** encoding, `openssl s_client` and
+   `nmap` (see [HTTP/TLS](http-tls-sessions.md) and [packet analysis](packet-analysis.md)), **17–23**
+   SSH keys, `diff`, and **cron jobs** that run a script you control, **24–34** brute-forcing a
+   daemon, **git** repo secrets, and **restricted-shell escapes** — each bridges into
+   [Linux](../10-linux/index.md) (cron, SSH, privilege, persistence).
+2. Attack side: finish Bandit 0 → 10 using only the tools in this note (5–9 are search puzzles
+   that [Searching & locating](searching-and-locating.md) helps with), then push on to 34. Write
+   down each one-liner — the later levels teach themselves once you can read a man page. Do not look
+   up stored answers; the point is the method, not the password.
 3. Detection side: on your home-lab Linux VM, add the auditd rule above, then run
    `mysql -u root -pHunter2 2>/dev/null; history -c`. Show that the history is gone but
    `ausearch -k user_exec -i | grep mysql` still has the command, password included. That's the

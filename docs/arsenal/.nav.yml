@@ -1,0 +1,24 @@
+nav:
+  - index.md
+  # Blue
+  - splunk-spl.md
+  - microsoft-sentinel-kql.md
+  - elastic-stack.md
+  - wazuh.md
+  - osquery.md
+  - velociraptor.md
+  # Common / purple
+  - wireshark.md
+  - nmap.md
+  - netcat.md
+  - burp-suite.md
+  - caldera.md
+  # Red (footprint/detection-led)
+  - metasploit.md
+  - sliver.md
+  - havoc.md
+  - cobalt-strike-concepts.md
+  - bloodhound-sharphound.md
+  - mimikatz.md
+  - sqlmap.md
+  - hashcat.md

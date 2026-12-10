@@ -1632,7 +1632,7 @@ resources:
     platform: windows
     team: both
     clone: false
-    note: Graphs AD/Entra attack paths; defenders use it to find and cut paths to Tier 0.
+    note: "Graphs AD/Entra attack paths; its SharpHound/AzureHound collectors gather the data. Defenders use it to find and cut paths to Tier 0."
   - name: Impacket
     url: https://github.com/fortra/impacket
     repo: https://github.com/fortra/impacket

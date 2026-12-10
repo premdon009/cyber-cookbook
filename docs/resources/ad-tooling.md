@@ -9,7 +9,7 @@
 | [EnableWindowsLogSettings](https://github.com/Yamato-Security/EnableWindowsLogSettings) | L2 | 🟢 free | windows | blue | Scripts and guide to turn on the Windows audit policy and log sizes that detection needs. |
 | [PEASS-ng (winPEAS / linPEAS)](https://github.com/peass-ng/PEASS-ng) | L2 | 🟢 free | both | red | Local privesc enumeration scripts for Windows and Linux; loud, so also good detection practice. |
 | [PrivescCheck](https://github.com/itm4n/PrivescCheck) | L2 | 🟢 free | windows | both | PowerShell Windows privesc and misconfiguration audit; readable checks, good for defenders too. |
-| [BloodHound Community Edition](https://bloodhound.specterops.io/) · [repo](https://github.com/SpecterOps/BloodHound) | L3 | 🟢 free | windows | both | Graphs AD/Entra attack paths; defenders use it to find and cut paths to Tier 0. |
+| [BloodHound Community Edition](https://bloodhound.specterops.io/) · [repo](https://github.com/SpecterOps/BloodHound) | L3 | 🟢 free | windows | both | Graphs AD/Entra attack paths; its SharpHound/AzureHound collectors gather the data. Defenders use it to find and cut paths to Tier 0. |
 | [Impacket](https://github.com/fortra/impacket) | L3 | 🟢 free | windows | red | Python implementations of SMB/MSRPC/Kerberos/LDAP; the reference for how Windows protocols are abused. |
 | [Locksmith](https://github.com/jakehildreth/Locksmith) | L3 | 🟢 free | windows | blue | Finds and fixes ADCS misconfigurations (ESC1-ESC16 class issues) from PowerShell. |
 | [PingCastle](https://www.pingcastle.com/) · [repo](https://github.com/netwrix/pingcastle) | L3 | 🟢 free | windows | blue | AD health/risk report scored against common attack paths; open source edition free for internal use. |
