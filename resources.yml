@@ -2649,3 +2649,95 @@ resources:
     team: both
     clone: false
     note: Software Assurance Maturity Model; score and improve secure-development maturity.
+  - name: The Twelve-Factor App
+    url: https://12factor.net/
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: The baseline methodology for building deployable, config-clean services; core FDE reading.
+  - name: Brendan Gregg - Linux Performance
+    url: https://www.brendangregg.com/linuxperf.html
+    category: reference
+    level: L4
+    cost: free
+    platform: linux
+    team: both
+    clone: false
+    note: The reference methodology and tools for debugging production Linux performance.
+  - name: OpenTelemetry docs
+    url: https://opentelemetry.io/docs/
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Vendor-neutral standard for logs, metrics and traces; how to make a deployment observable.
+  - name: Kubernetes - Debug
+    url: https://kubernetes.io/docs/tasks/debug/
+    category: reference
+    level: L4
+    cost: free
+    platform: cloud
+    team: both
+    clone: false
+    note: Official troubleshooting guide for workloads and clusters that won't come up.
+  - name: Docker daemon troubleshooting
+    url: https://docs.docker.com/engine/daemon/troubleshoot/
+    category: reference
+    level: L3
+    cost: free
+    platform: both
+    team: both
+    clone: false
+    note: Diagnosing a Docker engine/daemon that fails to start or run containers.
+  - name: OAuth 2.0
+    url: https://oauth.net/2/
+    category: reference
+    level: L3
+    cost: free
+    platform: web
+    team: both
+    clone: false
+    note: The authorization framework you wire up repeatedly in enterprise integration.
+  - name: OpenID Connect - how it works
+    url: https://openid.net/developers/how-connect-works/
+    category: reference
+    level: L3
+    cost: free
+    platform: web
+    team: both
+    clone: false
+    note: Identity layer on top of OAuth2; the standard for service and user sign-in.
+  - name: Anthropic cookbook
+    url: https://github.com/anthropics/anthropic-cookbook
+    repo: https://github.com/anthropics/anthropic-cookbook
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: true
+    note: Worked patterns for building with Claude; useful for applied-AI integration work.
+  - name: OpenAI cookbook
+    url: https://github.com/openai/openai-cookbook
+    repo: https://github.com/openai/openai-cookbook
+    category: ai
+    level: L3
+    cost: free
+    platform: any
+    team: ai
+    clone: true
+    note: Worked recipes for LLM applications; vendor-specific but broadly transferable patterns.
+  - name: Palantir open source & engineering
+    url: https://github.com/palantir
+    category: reference
+    level: L4
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: The company whose forward-deployed-engineer model popularised the role; open-source org.

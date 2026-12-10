@@ -18,6 +18,12 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P5 | `docs/50-purple-team/`, `60-cloud-containers/`, `70-specialties/` | ✅ 2026-12-02 |
 | P6 | `docs/80-ai/` + `docs/lab/ai-lab.md` | ✅ 2026-12-02 |
 | P7a | `docs/90-case-studies/`: the 36 planned cases | ✅ 2026-12-04 |
+| P8a | Enterprise SOC tooling: Sentinel/KQL + osquery recipes | ✅ 2026-12-10 |
+| P8b | EDR/XDR internals, corporate egress & C2 stealth (concept + detection) | ✅ 2026-12-10 |
+| P8c | PAM, data governance/DLP, email security gateways | ✅ 2026-12-10 |
+| P8d | `docs/arsenal/` tool-card section, Bandit 0→34, resources audit | ✅ 2026-12-10 |
+| P8e | Compliance & product security primer (NIST CSF, EU CRA, SSDLC) | ✅ 2026-12-10 |
+| P8f | FDE track, 45-day sprint, global integration pass | ✅ 2026-12-10 |
 | P7b | 2025–26 researched incidents + final cross-link pass | ⏳ next |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a

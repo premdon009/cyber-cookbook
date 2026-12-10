@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-50 resources.
+58 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@
 | [Ultimate Windows Security - Event ID encyclopedia](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/) | L2 | 🟢 free | windows | blue | Look up what any Windows Security event ID means and which fields matter. |
 | [Active Directory Security (adsecurity.org)](https://adsecurity.org/) | L3 | 🟢 free | windows | both | Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening. |
 | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) | L3 | 🟢 free | any | purple | Build coverage heatmaps of techniques you can detect or emulate. |
+| [Docker daemon troubleshooting](https://docs.docker.com/engine/daemon/troubleshoot/) | L3 | 🟢 free | both | both | Diagnosing a Docker engine/daemon that fails to start or run containers. |
 | [EU Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) | L3 | 🟢 free | any | both | EU law mandating secure-by-design, vuln handling and SBOMs for products with digital elements. |
 | [Hacking the Cloud](https://hackingthe.cloud/) | L3 | 🟢 free | cloud | red | Encyclopedia of cloud (AWS/Azure/GCP) attack techniques, each with a detection note. |
 | [InternalAllTheThings](https://swisskyrepo.github.io/InternalAllTheThings/) · [repo](https://github.com/swisskyrepo/InternalAllTheThings) 📥 | L3 | 🟢 free | both | red | Sister of PayloadsAllTheThings for internal networks, AD, pivoting and C2 concepts. |
@@ -46,6 +47,9 @@
 | [MITRE D3FEND](https://d3fend.mitre.org/) | L3 | 🟢 free | any | blue | Defensive countermeasure knowledge graph mapped against ATT&CK. |
 | [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) | L3 | 🟢 free | any | both | Outcome-based framework for organising a security program; v2.0 adds the Govern function. |
 | [NIST SSDF (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final) | L3 | 🟢 free | any | both | Secure Software Development Framework; the PO/PS/PW/RV practices behind most SSDLC guidance. |
+| [OAuth 2.0](https://oauth.net/2/) | L3 | 🟢 free | web | both | The authorization framework you wire up repeatedly in enterprise integration. |
+| [OpenID Connect - how it works](https://openid.net/developers/how-connect-works/) | L3 | 🟢 free | web | both | Identity layer on top of OAuth2; the standard for service and user sign-in. |
+| [OpenTelemetry docs](https://opentelemetry.io/docs/) | L3 | 🟢 free | any | both | Vendor-neutral standard for logs, metrics and traces; how to make a deployment observable. |
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
 | [OSSTMM 3 (ISECOM)](https://www.isecom.org/OSSTMM.3.pdf) | L3 | 🟢 free | any | both | Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics. |
 | [OWASP ASVS](https://asvs.owasp.org/) | L3 | 🟢 free | web | blue | Application Security Verification Standard; turns web findings into testable requirements. |
@@ -53,8 +57,12 @@
 | [OWASP SAMM](https://owaspsamm.org/) | L3 | 🟢 free | any | both | Software Assurance Maturity Model; score and improve secure-development maturity. |
 | [Red Team Guide (redteam.guide)](https://redteam.guide/) | L3 | 🟢 free | any | red | Free red team methodology with rules-of-engagement, plan and report templates. |
 | [The Hacker Recipes](https://www.thehacker.recipes/) · [repo](https://github.com/The-Hacker-Recipes/The-Hacker-Recipes) 📥 | L3 | 🟢 free | windows | red | Best structured AD / Kerberos / NTLM attack reference. |
+| [The Twelve-Factor App](https://12factor.net/) | L3 | 🟢 free | any | both | The baseline methodology for building deployable, config-clean services; core FDE reading. |
+| [Brendan Gregg - Linux Performance](https://www.brendangregg.com/linuxperf.html) | L4 | 🟢 free | linux | both | The reference methodology and tools for debugging production Linux performance. |
 | [Certified Pre-Owned (SpecterOps ADCS whitepaper)](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf) | L4 | 🟢 free | windows | both | The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes. |
+| [Kubernetes - Debug](https://kubernetes.io/docs/tasks/debug/) | L4 | 🟢 free | cloud | both | Official troubleshooting guide for workloads and clusters that won't come up. |
 | [MITRE CTID Adversary Emulation Library](https://github.com/center-for-threat-informed-defense/adversary_emulation_library) | L4 | 🟢 free | both | purple | Full emulation plans of real groups (APT29, FIN6, ...), step by step with ATT&CK IDs. |
+| [Palantir open source & engineering](https://github.com/palantir) | L4 | 🟢 free | any | both | The company whose forward-deployed-engineer model popularised the role; open-source org. |
 | [TIBER-EU framework (ECB)](https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html) | L4 | 🟢 free | any | both | How regulators run intelligence-led red team tests; good model for scoping and control teams. |
 
 📥 = cloned for offline reading by `scripts/fetch_resources.py`.

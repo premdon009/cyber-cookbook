@@ -40,6 +40,12 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | P5 | Purple team, cloud & containers, specialties | ✅ |
 | P6 | AI track + AI lab | ✅ |
 | P7a | Case studies: the 36 famous CVEs & hacks | ✅ |
+| P8a | Enterprise SOC tooling: Sentinel/KQL + osquery | ✅ |
+| P8b | EDR/XDR internals, corporate egress & C2 stealth | ✅ |
+| P8c | PAM, data governance/DLP, email security gateways | ✅ |
+| P8d | Arsenal tool-card section, Bandit 0→34, resources audit | ✅ |
+| P8e | Compliance & product security primer (CSF, CRA, SSDLC) | ✅ |
+| P8f | Forward Deployed Engineering track + 45-day study sprint | ✅ |
 | P7b | Case studies: researched 2025–26 incidents + final cross-link pass | ⏳ |
 
 ## Ethics

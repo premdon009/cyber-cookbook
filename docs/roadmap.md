@@ -8,6 +8,9 @@ attack something *and* detect it.
     Roughly 1–3 months per level at 8–10 hours a week. Don't skip the capstones; they
     are where the notes turn into skill.
 
+Want a time-boxed version? Follow the [45-day study sprint](45-day-sprint.md) — a day-by-day run
+through these levels at ~3–4 hours a day.
+
 ```mermaid
 flowchart LR
   L0[L0 Foundations] --> L1[L1 Admin + networking]
@@ -120,7 +123,8 @@ flowchart LR
 
 - **Study:** [Specialties](70-specialties/index.md) ([RE with Ghidra](70-specialties/assembly-re-ghidra.md),
   [heap exploitation](70-specialties/heap-exploitation.md), [crypto attacks](70-specialties/applied-crypto-attacks.md)),
-  [case studies](90-case-studies/index.md) written in your own words, the AI security track.
+  [case studies](90-case-studies/index.md) written in your own words, the AI security track,
+  and the [Forward Deployed Engineering](70-specialties/forward-deployed-engineering.md) track.
 - **Labs:** how2heap, pwn.college advanced dojos, OST2 deep courses, reproducing CVEs in Vulhub
   and writing the detection for each.
 - **Capstone:** publish a technical write-up: a root-cause analysis of a real CVE, or a new

@@ -8,7 +8,7 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 
 | Category | Count |
 |---|---|
-| [Reference & reading](reference.md) | 50 |
+| [Reference & reading](reference.md) | 58 |
 | [Free courses & books](courses.md) | 12 |
 | [Awesome lists & link hubs](awesome.md) | 11 |
 | [Free online labs & wargames](online-labs.md) | 17 |
@@ -18,7 +18,7 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 | [Windows & Active Directory tooling (open source)](ad-tooling.md) | 9 |
 | [Logs, datasets & detection content](datasets.md) | 10 |
 | [Reverse engineering & binary exploitation](re-exploit.md) | 10 |
-| [AI - learning, building, securing](ai.md) | 32 |
+| [AI - learning, building, securing](ai.md) | 34 |
 | [Vulnerability & incident sources](case-sources.md) | 5 |
 
-**Total:** 275
+**Total:** 285

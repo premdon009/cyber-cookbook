@@ -182,6 +182,13 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
 - **P7 Case studies** (90), split into **P7a** (the 36 planned cases) and **P7b** (2025–26
   research + final cross-link pass): all the cases above, plus newly researched 2025–2026 incidents; each case
   links back to its topic notes (e.g. Zerologon → Windows/AD auth), then a final roadmap cross-link pass
+- **P8 Enterprise depth, arsenal & FDE** ✅ DONE 2026-12-10 (added after P7a, before P7b): an additive
+  enrichment pass in six sub-phases — P8a enterprise SOC tooling (Sentinel/KQL, osquery); P8b EDR/XDR
+  internals + corporate egress/C2 stealth (concept + detection only); P8c PAM, data governance/DLP, email
+  security gateways; P8d a new `docs/arsenal/` tool-card section (19 cards), Bandit extended 0→34, resources
+  audit; P8e compliance & product-security primer (NIST CSF 2.0, EU CRA, SSDLC via SSDF/SAMM); P8f a
+  Forward Deployed Engineering track, the 45-day study sprint, and a global integration pass. All
+  defender-first and free/self-hosted; no Cobalt Strike catalog entry.
 
 The case-study template and `watchlist.md` ship in P0, so the earlier phases can already link
 to case-study pages as placeholders.

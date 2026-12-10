@@ -2,6 +2,7 @@ nav:
   - Home: index.md
   - Start here:
       - roadmap.md
+      - 45-day-sprint.md
       - how-to-use.md
       - ethics-and-legal.md
   - Home lab: lab

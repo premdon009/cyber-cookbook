@@ -19,6 +19,7 @@ Deep skills for L4–L5.
 | [Applied cryptography attacks](applied-crypto-attacks.md) | L4 | ✅ |
 | [Mobile app security (Android)](android-app-security.md) | L3 | ✅ |
 | [OSINT deep dive](osint-deep-dive.md) | L3 | ✅ |
+| [Forward Deployed Engineering (FDE)](forward-deployed-engineering.md) | L4 | ✅ |
 
 ## Main labs for this section
 
