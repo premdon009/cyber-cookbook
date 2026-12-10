@@ -6,6 +6,7 @@ nav:
   - microsoft-sentinel-kql.md
   - detection-engineering-sigma.md
   - threat-hunting.md
+  - data-governance-dlp.md
   - incident-response-lifecycle.md
   - disk-forensics-timelines.md
   - memory-forensics-volatility.md
@@ -17,3 +18,4 @@ nav:
   - malware-analysis-dynamic.md
   - threat-intelligence.md
   - email-phishing-analysis.md
+  - email-security-gateways.md

@@ -18,6 +18,7 @@ Detect, respond and recover.
 | [Microsoft Sentinel & KQL](microsoft-sentinel-kql.md) | L2 | ✅ |
 | [Detection engineering with Sigma](detection-engineering-sigma.md) | L3 | ✅ |
 | [Threat hunting with hypotheses](threat-hunting.md) | L3 | ✅ |
+| [Data governance & DLP](data-governance-dlp.md) | L3 | ✅ |
 | [Incident response lifecycle & playbooks](incident-response-lifecycle.md) | L2 | ✅ |
 | [Disk forensics & timelines](disk-forensics-timelines.md) | L3 | ✅ |
 | [Memory forensics with Volatility 3](memory-forensics-volatility.md) | L3 | ✅ |
@@ -29,6 +30,7 @@ Detect, respond and recover.
 | [Malware analysis: dynamic & sandboxing](malware-analysis-dynamic.md) | L4 | ✅ |
 | [Threat intelligence: CTI, IOCs vs TTPs](threat-intelligence.md) | L3 | ✅ |
 | [Email & phishing analysis](email-phishing-analysis.md) | L2 | ✅ |
+| [Email security gateways](email-security-gateways.md) | L3 | ✅ |
 
 ## Main labs for this section
 

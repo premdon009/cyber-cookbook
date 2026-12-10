@@ -22,6 +22,8 @@ Windows internals, telemetry and the Active Directory attack/defence core.
 | [AD attacks: Kerberoasting, AS-REP, delegation, ACL abuse, ADCS](ad-attacks.md) | L3 | ✅ |
 | [Lateral movement: SMB, WinRM, WMI, RDP](lateral-movement.md) | L3 | ✅ |
 | [AD hardening: tiering, LAPS, Protected Users, ADCS hygiene](ad-hardening.md) | L3 | ✅ |
+| [EDR/XDR internals & detection](edr-xdr-internals-and-detection.md) | L4 | ✅ |
+| [Privileged Access Management (PAM)](privileged-access-management.md) | L4 | ✅ |
 | [Windows forensics artifacts](forensics-artifacts.md) | L3 | ✅ |
 
 ## Main labs for this section
