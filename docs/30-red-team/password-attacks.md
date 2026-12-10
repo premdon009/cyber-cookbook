@@ -145,4 +145,5 @@ Only against your own lab accounts and hashes; read [Ethics & legal](../ethics-a
 - [Have I Been Pwned - Pwned Passwords](https://haveibeenpwned.com/Passwords): breached-password API.
 - [Hashcat wiki](https://hashcat.net/wiki/) · [John the Ripper](https://www.openwall.com/john/): for your own lab hashes.
 - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/): how to store them right.
+- Case study: [RDP password spray → RansomHub](../90-case-studies/ransomware-worms/rdp-spray-ransomhub.md) — a four-hour spray against internet-facing RDP that ended in domain-wide ransomware
 - Next: [network attacks](network-attacks.md) · [AD attack paths](ad-attack-paths.md)

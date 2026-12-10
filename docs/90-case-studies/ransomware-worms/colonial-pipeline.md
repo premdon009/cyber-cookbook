@@ -174,7 +174,8 @@ The logs here are synthetic; the dates and accounts are invented.
 - Plan for IT ransomware stopping OT: know which business systems operations depend on before an
   incident forces the decision ([incident response](../../40-blue-team/incident-response-lifecycle.md)).
 - Shadow-copy deletion is a late but reliable ransomware warning; alert on it everywhere
-  ([detection engineering](../../40-blue-team/detection-engineering-sigma.md)).
+  ([detection engineering](../../40-blue-team/detection-engineering-sigma.md)). The
+  [RDP password spray → RansomHub](rdp-spray-ransomhub.md) case shows the earlier signals in the same playbook.
 
 ## Sources
 - [CISA/FBI AA21-131A: DarkSide ransomware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a) (2021-05-11, revised): TTPs, ATT&CK IDs, mitigations, no OT movement

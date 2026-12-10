@@ -256,7 +256,8 @@ There's nothing to exploit, so the lab is about finding the gap and the exfiltra
 - Concentration risk: one clearinghouse stalled a nation's claims. Map which of your suppliers are
   single points of failure ([log sources](../../40-blue-team/log-sources.md)).
 - Compare [Colonial Pipeline](colonial-pipeline.md), another ransomware entry through a VPN account
-  without MFA, and [Snowflake](../identity-cloud/snowflake.md), stolen passwords on accounts without MFA at scale.
+  without MFA, [RDP password spray → RansomHub](rdp-spray-ransomhub.md), the same playbook started
+  from guessed RDP passwords, and [Snowflake](../identity-cloud/snowflake.md), stolen passwords on accounts without MFA at scale.
 
 ## Sources
 - [Andrew Witty, written testimony to the House Energy & Commerce Committee](https://docs.house.gov/meetings/IF/IF02/20240501/117242/HHRG-118-IF02-Wstate-WittyS-20240501-U5.pdf) (2024-05-01): Citrix portal, no MFA, dates, decision to pay

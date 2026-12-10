@@ -220,6 +220,15 @@ Each case study confirms its facts from two or more primary sources. Where that 
 - **Attack-side details:** the ATT&CK mapping of the phishing lures is the cookbook's, as CrowdStrike's posts give no technique IDs. The Remcos C2 port is inconsistent in CrowdStrike's own post (433 in the text, 443 in the IOC table) and isn't quoted. Daolpu is confirmed for Chrome and Firefox only.
 - **All tests synthetic:** the DuckDB crash-storm query ran on generated `crashes.csv` and `inventory.csv`. `recovery_readiness.ps1` ran on Windows PowerShell 5.1 unelevated only, so its WinRE and BitLocker checks fall back to [CHECK]. The Sigma rule passed `sigma check` only.
 
+## [RDP password spray → RansomHub (DFIR Report)](ransomware-worms/rdp-spray-ransomhub.md)
+
+- **One primary source for the intrusion:** the timeline, counts (six accounts, about 2.03 GB, about 118 hours) and tools come from The DFIR Report alone. The victim isn't named, so no second account of this specific intrusion exists. CISA AA24-242A corroborates the RansomHub playbook (password spraying as initial access, Mimikatz, Rclone, RDP for lateral movement, shadow-copy deletion), not this case.
+- **Dates:** the report gives "late November 2024" and day numbers only, so the timeline uses days. Which day the Rclone clean-up fell on (about 20 hours after the exfiltration) isn't stated.
+- **Spray size:** the report gives the six successful accounts but not how many accounts were tried or how many 4625 events were logged. The lab's 27 accounts are synthetic.
+- **Tool differences:** CISA lists AnyDesk, Cobalt Strike, PsExec, WinSCP and Sliver for RansomHub affiliates; the DFIR case saw Atera, Splashtop, Advanced IP Scanner, NetScan and CredentialsFileView instead. The note treats this as affiliate variation.
+- **Detection rules:** several of the report's Sigma rules are private, so the note cites only the public SigmaHQ titles. The facts were read through summarised page fetches, with key strings confirmed on two passes.
+- **Detection testing:** `rdp_spray_hunt.py` and the DCSync rule (converted to SQLite) were tested on synthetic events only. `rdp_exposure_check.ps1` ran on Windows PowerShell 5.1 on a host with RDP off; the RDP-on and firewall branches were exercised by forcing those values in a test copy, and the audit-policy line was only seen in its non-elevated `[CHECK]` form.
+
 ## [EchoLeak in M365 Copilot (CVE-2025-32711)](ai/echoleak.md)
 
 - **Report and fix dates:** the January 2025 report and the April to May 2025 fix come only from an academic case study. MSRC says only that the issue was "already fully mitigated" when it published on 2025-06-11.

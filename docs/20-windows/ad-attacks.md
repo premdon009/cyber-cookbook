@@ -170,4 +170,5 @@ Only in GOAD or a lab you own; read [Ethics & legal](../ethics-and-legal.md) fir
 - [BloodHound CE docs](https://bloodhound.specterops.io/): every edge, with abuse and remediation notes.
 - [Orange Cyberdefense mindmaps](https://orange-cyberdefense.github.io/ocd-mindmaps/): the AD mindmap as a checklist.
 - [GOAD](https://orange-cyberdefense.github.io/GOAD/): the project's walkthroughs for each misconfiguration.
+- Case study: [RDP password spray → RansomHub](../90-case-studies/ransomware-worms/rdp-spray-ransomhub.md) — DCSync run from a sprayed admin account, with a tested 4662 Sigma rule
 - Next: [lateral movement](lateral-movement.md) · [AD hardening](ad-hardening.md)

@@ -25,6 +25,7 @@ Material and published to GitHub Pages: https://premdon009.github.io/cyber-cookb
 | P8e | Compliance & product security primer (NIST CSF, EU CRA, SSDLC) | ✅ 2026-12-10 |
 | P8f | FDE track, 45-day sprint, global integration pass | ✅ 2026-12-10 |
 | P7b | 2025–26 researched incidents (Citrix Bleed 2, Cisco ASA/ArcaneDoor, Shai-Hulud, Salesloft Drift) + cross-link pass | ✅ 2026-12-10 |
+| W1 | Watchlist case: RDP password spray → RansomHub (DFIR Report 2025) | ✅ 2026-12-10 |
 
 One phase per session. Each section's `index.md` lists the planned notes; flip "planned" to a
 link as each note is written. Keep `README.md`'s progress table in sync.
@@ -177,6 +178,12 @@ with `gh run list`.
     must match Enabled/Disabled explicitly and fall back to `[CHECK]`.
   - Facts the cases couldn't confirm are listed on `docs/90-case-studies/verification-notes.md`;
     keep it in step when a case is revised.
+- **Watchlist cases (W1+) lessons.** Number them W1, W2… in the phase table, README and PLAN.md.
+  T1219 is now "Remote Access Tools", with RMM/remote-desktop software at **T1219.002**. When piping
+  `uvx … sigma convert` output into a file, keep only the `SELECT` line, because uvx's "Installed N
+  packages" goes to the same stream. A DFIR Report case has one primary source for the intrusion
+  itself; corroborate the actor's playbook with a CISA #StopRansomware advisory and say so in
+  verification-notes.
 - **Commits carry no AI trailer** (PLAN.md's working method), even if a session reminder asks for one.
 - Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`;
   a migration is a future task, not urgent.

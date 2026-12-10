@@ -186,6 +186,8 @@ Sigma, Atomic Red Team, nightmare), not for big VM or tool repos.
   facts checked against 2+ primary sources — Citrix Bleed 2 (CVE-2025-5777), Cisco ASA/FTD ArcaneDoor
   (CVE-2025-20333 / CVE-2025-20362), the Shai-Hulud npm worm, and Salesloft Drift → Salesforce (UNC6395);
   index table, reciprocal case↔case links, topic→case back-links and verification notes updated
+- **Watchlist cases** (ongoing, one per session, numbered W1, W2…): W1 ✅ 2026-12-10, RDP password spray →
+  RansomHub (The DFIR Report, 2025-06-30; corroborated by CISA AA24-242A)
 - **P8 Enterprise depth, arsenal & FDE** ✅ DONE 2026-12-10 (added after P7a, before P7b): an additive
   enrichment pass in six sub-phases — P8a enterprise SOC tooling (Sentinel/KQL, osquery); P8b EDR/XDR
   internals + corporate egress/C2 stealth (concept + detection only); P8c PAM, data governance/DLP, email

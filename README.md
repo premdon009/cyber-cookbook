@@ -47,6 +47,7 @@ uv run python scripts/fetch_resources.py       # optional: offline clones into r
 | P8e | Compliance & product security primer (CSF, CRA, SSDLC) | ✅ |
 | P8f | Forward Deployed Engineering track + 45-day study sprint | ✅ |
 | P7b | Case studies: researched 2025–26 incidents + final cross-link pass | ✅ |
+| W1 | Watchlist case: RDP password spray → RansomHub (DFIR Report) | ✅ |
 
 ## Ethics
 

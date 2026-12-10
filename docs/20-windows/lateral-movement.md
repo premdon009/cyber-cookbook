@@ -153,4 +153,5 @@ Only in GOAD or a lab you own; read [Ethics & legal](../ethics-and-legal.md) fir
 - [Microsoft - Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview).
 - [Impacket](https://github.com/fortra/impacket): psexec/wmiexec/smbexec/atexec, to understand the protocols.
 - [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES): the lateral movement folder has recorded examples.
+- Case study: [RDP password spray → RansomHub](../90-case-studies/ransomware-worms/rdp-spray-ransomhub.md) — RDP, RMM tools (Atera, Splashtop) and ransomware pushed over SMB as services
 - Next: [AD hardening](ad-hardening.md) · [forensics artifacts](forensics-artifacts.md)
