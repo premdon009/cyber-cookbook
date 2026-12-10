@@ -8,7 +8,7 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 
 | Category | Count |
 |---|---|
-| [Reference & reading](reference.md) | 46 |
+| [Reference & reading](reference.md) | 50 |
 | [Free courses & books](courses.md) | 12 |
 | [Awesome lists & link hubs](awesome.md) | 11 |
 | [Free online labs & wargames](online-labs.md) | 17 |
@@ -21,4 +21,4 @@ Every external resource used in the cookbook, generated from [`resources.yml`](h
 | [AI - learning, building, securing](ai.md) | 32 |
 | [Vulnerability & incident sources](case-sources.md) | 5 |
 
-**Total:** 271
+**Total:** 275

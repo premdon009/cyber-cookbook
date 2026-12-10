@@ -2613,3 +2613,39 @@ resources:
     team: both
     clone: false
     note: Documented real-world campaigns mapped to techniques.
+  - name: NIST Cybersecurity Framework 2.0
+    url: https://www.nist.gov/cyberframework
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Outcome-based framework for organising a security program; v2.0 adds the Govern function.
+  - name: EU Cyber Resilience Act
+    url: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: EU law mandating secure-by-design, vuln handling and SBOMs for products with digital elements.
+  - name: NIST SSDF (SP 800-218)
+    url: https://csrc.nist.gov/pubs/sp/800/218/final
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Secure Software Development Framework; the PO/PS/PW/RV practices behind most SSDLC guidance.
+  - name: OWASP SAMM
+    url: https://owaspsamm.org/
+    category: reference
+    level: L3
+    cost: free
+    platform: any
+    team: both
+    clone: false
+    note: Software Assurance Maturity Model; score and improve secure-development maturity.

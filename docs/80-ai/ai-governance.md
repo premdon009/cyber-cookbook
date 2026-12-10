@@ -293,3 +293,4 @@ sys.exit(1 if findings else 0)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and the [AI 600-1 Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
 - [EU AI Act — Commission overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) — tiers and the current application dates
 - ISO/IEC 42001:2023 is a paid standard; the [ISO page](https://www.iso.org/standard/42001) summarises its scope
+- [Compliance & product security: CSF, CRA, SSDLC](../40-blue-team/compliance-standards.md) — the same governance discipline for non-AI systems and products

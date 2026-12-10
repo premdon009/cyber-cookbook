@@ -31,6 +31,7 @@ Detect, respond and recover.
 | [Threat intelligence: CTI, IOCs vs TTPs](threat-intelligence.md) | L3 | ✅ |
 | [Email & phishing analysis](email-phishing-analysis.md) | L2 | ✅ |
 | [Email security gateways](email-security-gateways.md) | L3 | ✅ |
+| [Compliance & product security: CSF, CRA, SSDLC](compliance-standards.md) | L3 | ✅ |
 
 ## Main labs for this section
 

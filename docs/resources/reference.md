@@ -2,7 +2,7 @@
 
 # Reference & reading
 
-46 resources.
+50 resources.
 
 | Resource | Level | Cost | Platform | Team | Why / when |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@
 | [Ultimate Windows Security - Event ID encyclopedia](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/) | L2 | 🟢 free | windows | blue | Look up what any Windows Security event ID means and which fields matter. |
 | [Active Directory Security (adsecurity.org)](https://adsecurity.org/) | L3 | 🟢 free | windows | both | Sean Metcalf's AD attack & defence articles; Kerberos, delegation, DCSync, hardening. |
 | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) | L3 | 🟢 free | any | purple | Build coverage heatmaps of techniques you can detect or emulate. |
+| [EU Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) | L3 | 🟢 free | any | both | EU law mandating secure-by-design, vuln handling and SBOMs for products with digital elements. |
 | [Hacking the Cloud](https://hackingthe.cloud/) | L3 | 🟢 free | cloud | red | Encyclopedia of cloud (AWS/Azure/GCP) attack techniques, each with a detection note. |
 | [InternalAllTheThings](https://swisskyrepo.github.io/InternalAllTheThings/) · [repo](https://github.com/swisskyrepo/InternalAllTheThings) 📥 | L3 | 🟢 free | both | red | Sister of PayloadsAllTheThings for internal networks, AD, pivoting and C2 concepts. |
 | [ired.team - Red Teaming Tactics and Techniques](https://www.ired.team/) · [repo](https://github.com/mantvydasb/RedTeaming-Tactics-and-Techniques) 📥 | L3 | 🟢 free | windows | red | Lab-style notes on Windows internals, AD abuse, code injection, mapped to ATT&CK. |
@@ -43,10 +44,13 @@
 | [Microsoft - Privileged access strategy (enterprise access model)](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) | L3 | 🟢 free | windows | blue | Microsoft's successor to the AD tier model: control, management and data planes, PAWs. |
 | [MITRE Cyber Analytics Repository (CAR)](https://car.mitre.org/) | L3 | 🟢 free | both | blue | Analytics mapped to ATT&CK with pseudocode and Sigma/EQL; a starting library for detection engineering. |
 | [MITRE D3FEND](https://d3fend.mitre.org/) | L3 | 🟢 free | any | blue | Defensive countermeasure knowledge graph mapped against ATT&CK. |
+| [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) | L3 | 🟢 free | any | both | Outcome-based framework for organising a security program; v2.0 adds the Govern function. |
+| [NIST SSDF (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final) | L3 | 🟢 free | any | both | Secure Software Development Framework; the PO/PS/PW/RV practices behind most SSDLC guidance. |
 | [Orange Cyberdefense mindmaps (AD, ...)](https://orange-cyberdefense.github.io/ocd-mindmaps/) · [repo](https://github.com/Orange-Cyberdefense/ocd-mindmaps) | L3 | 🟢 free | windows | red | The well-known AD pentest mindmap; great for planning attack paths in a lab. |
 | [OSSTMM 3 (ISECOM)](https://www.isecom.org/OSSTMM.3.pdf) | L3 | 🟢 free | any | both | Open Source Security Testing Methodology Manual; rigorous on scope, channels and metrics. |
 | [OWASP ASVS](https://asvs.owasp.org/) | L3 | 🟢 free | web | blue | Application Security Verification Standard; turns web findings into testable requirements. |
 | [OWASP Mobile Application Security (MAS)](https://mas.owasp.org/) | L3 | 🟢 free | both | both | The MASVS standard and MASTG testing guide for mobile apps. |
+| [OWASP SAMM](https://owaspsamm.org/) | L3 | 🟢 free | any | both | Software Assurance Maturity Model; score and improve secure-development maturity. |
 | [Red Team Guide (redteam.guide)](https://redteam.guide/) | L3 | 🟢 free | any | red | Free red team methodology with rules-of-engagement, plan and report templates. |
 | [The Hacker Recipes](https://www.thehacker.recipes/) · [repo](https://github.com/The-Hacker-Recipes/The-Hacker-Recipes) 📥 | L3 | 🟢 free | windows | red | Best structured AD / Kerberos / NTLM attack reference. |
 | [Certified Pre-Owned (SpecterOps ADCS whitepaper)](https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf) | L4 | 🟢 free | windows | both | The paper that defined ADCS abuse classes ESC1-ESC8 and their detections/fixes. |
